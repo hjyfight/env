@@ -1,0 +1,185 @@
+{
+  "checked_at": "2026-11-14T15:11:21.107576+08:00",
+  "status": "passed",
+  "scope": "Read-only HTTP page, profile, live state, JPEG decoding, image update and sensor metadata checks",
+  "browser_check": {
+    "status": "unavailable",
+    "reason": "Computer-use browser inventory is empty; iab is unavailable. Browser layout and click interactions were not verified in this continuation."
+  },
+  "results": [
+    {
+      "environment": "fusion",
+      "url": "http://127.0.0.1:8891",
+      "status": "passed",
+      "engine": "Gazebo Fortress 6",
+      "scene": "perimeter",
+      "simulation_time_seconds": [
+        520.4,
+        520.6
+      ],
+      "sequence": [
+        2603,
+        2604
+      ],
+      "images_advancing": true,
+      "distance_m": 231.404,
+      "base_height_m": 0.319,
+      "route_laps": 5,
+      "point_count": 3189,
+      "observed_map_cells": 0,
+      "sensor": {
+        "width": 424,
+        "height": 240,
+        "hz": 5,
+        "sync_error_seconds": 0.0,
+        "pose_error_seconds": 0.0,
+        "K": [
+          [
+            305.1225280761719,
+            0.0,
+            215.24105834960938
+          ],
+          [
+            0.0,
+            305.0332946777344,
+            123.0489501953125
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "intrinsics_source": "Gazebo CameraInfo",
+        "camera_hz": 5,
+        "lidar_hz": 10
+      },
+      "recording": false,
+      "images": {
+        "overview": {
+          "shape": [
+            540,
+            960,
+            3
+          ],
+          "bytes": 28023,
+          "path": "outputs/gazebo_handoff_20261114_151121/fusion_overview.jpg"
+        },
+        "fusion": {
+          "shape": [
+            240,
+            424,
+            3
+          ],
+          "bytes": 9144,
+          "path": "outputs/gazebo_handoff_20261114_151121/fusion_fusion.jpg"
+        },
+        "depth": {
+          "shape": [
+            240,
+            424,
+            3
+          ],
+          "bytes": 6505,
+          "path": "outputs/gazebo_handoff_20261114_151121/fusion_depth.jpg"
+        },
+        "map": {
+          "shape": [
+            87,
+            140,
+            3
+          ],
+          "bytes": 844,
+          "path": "outputs/gazebo_handoff_20261114_151121/fusion_map.jpg"
+        }
+      }
+    },
+    {
+      "environment": "modeling",
+      "url": "http://127.0.0.1:8892",
+      "status": "passed",
+      "engine": "Gazebo Fortress 6",
+      "scene": "building_rooms",
+      "simulation_time_seconds": [
+        520.8,
+        521.0
+      ],
+      "sequence": [
+        2605,
+        2606
+      ],
+      "images_advancing": true,
+      "distance_m": 216.223,
+      "base_height_m": 0.306,
+      "route_laps": 4,
+      "point_count": 4325,
+      "observed_map_cells": 10011,
+      "sensor": {
+        "width": 424,
+        "height": 240,
+        "hz": 5,
+        "sync_error_seconds": 0.0,
+        "pose_error_seconds": 0.0,
+        "K": [
+          [
+            305.1225280761719,
+            0.0,
+            215.24105834960938
+          ],
+          [
+            0.0,
+            305.0332946777344,
+            123.0489501953125
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "intrinsics_source": "Gazebo CameraInfo",
+        "camera_hz": 5,
+        "lidar_hz": 10
+      },
+      "recording": false,
+      "images": {
+        "overview": {
+          "shape": [
+            540,
+            960,
+            3
+          ],
+          "bytes": 41437,
+          "path": "outputs/gazebo_handoff_20261114_151121/modeling_overview.jpg"
+        },
+        "fusion": {
+          "shape": [
+            240,
+            424,
+            3
+          ],
+          "bytes": 13682,
+          "path": "outputs/gazebo_handoff_20261114_151121/modeling_fusion.jpg"
+        },
+        "depth": {
+          "shape": [
+            240,
+            424,
+            3
+          ],
+          "bytes": 7627,
+          "path": "outputs/gazebo_handoff_20261114_151121/modeling_depth.jpg"
+        },
+        "map": {
+          "shape": [
+            87,
+            140,
+            3
+          ],
+          "bytes": 3423,
+          "path": "outputs/gazebo_handoff_20261114_151121/modeling_map.jpg"
+        }
+      }
+    }
+  ]
+}

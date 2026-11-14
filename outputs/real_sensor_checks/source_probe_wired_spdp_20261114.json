@@ -1,0 +1,1693 @@
+{
+  "schema_version": 2,
+  "captured_at_utc": "2026-11-14T07:42:32.060750+00:00",
+  "probe_host": "jyfight-ThinkStation-P360-Tower",
+  "measurement_seconds": 10.0,
+  "sources": [
+    {
+      "topic": "/camera/aligned_depth_to_color/camera_info",
+      "types": [
+        "sensor_msgs/msg/CameraInfo"
+      ],
+      "publishers": 0,
+      "subscribers": 0,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/camera/aligned_depth_to_color/image_raw",
+      "types": [
+        "sensor_msgs/msg/Image"
+      ],
+      "publishers": 0,
+      "subscribers": 0,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/camera/color/camera_info",
+      "types": [
+        "sensor_msgs/msg/CameraInfo"
+      ],
+      "publishers": 1,
+      "subscribers": 1,
+      "received": 60,
+      "last_message": {
+        "frame_id": "camera_color_optical_frame",
+        "stamp_seconds": 1794642106.261093,
+        "width": 424,
+        "height": 240,
+        "k": [
+          305.1225280761719,
+          0.0,
+          215.24105834960938,
+          0.0,
+          305.0332946777344,
+          123.0489501953125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          305.1225280761719,
+          0.0,
+          215.24105834960938,
+          0.0,
+          0.0,
+          305.0332946777344,
+          123.0489501953125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "distortion_model": "plumb_bob",
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "width": 0,
+          "height": 0,
+          "do_rectify": false
+        }
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "camera",
+          "namespace": "/camera"
+        }
+      ],
+      "measured_hz": 6.0,
+      "timestamp_statistics": {
+        "samples": 60,
+        "first_seconds": 1794642096.4062574,
+        "last_seconds": 1794642106.261093,
+        "duplicate_count": 0,
+        "backward_count": 0,
+        "median_period_seconds": 0.16703248023986816,
+        "min_period_seconds": 0.1670231819152832,
+        "max_period_seconds": 0.16703486442565918,
+        "rate_from_median_period_hz": 5.986859553087776,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/camera/color/image_raw",
+      "types": [
+        "sensor_msgs/msg/Image"
+      ],
+      "publishers": 1,
+      "subscribers": 1,
+      "received": 60,
+      "last_message": {
+        "frame_id": "camera_color_optical_frame",
+        "stamp_seconds": 1794642106.261093,
+        "width": 424,
+        "height": 240,
+        "encoding": "rgb8",
+        "bytes": 305280,
+        "step": 1272
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "camera",
+          "namespace": "/camera"
+        }
+      ],
+      "measured_hz": 6.0,
+      "timestamp_statistics": {
+        "samples": 60,
+        "first_seconds": 1794642096.4062574,
+        "last_seconds": 1794642106.261093,
+        "duplicate_count": 0,
+        "backward_count": 0,
+        "median_period_seconds": 0.16703248023986816,
+        "min_period_seconds": 0.1670231819152832,
+        "max_period_seconds": 0.16703486442565918,
+        "rate_from_median_period_hz": 5.986859553087776,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/camera/depth/camera_info",
+      "types": [
+        "sensor_msgs/msg/CameraInfo"
+      ],
+      "publishers": 1,
+      "subscribers": 0,
+      "received": 60,
+      "last_message": {
+        "frame_id": "camera_depth_optical_frame",
+        "stamp_seconds": 1794642106.4277437,
+        "width": 640,
+        "height": 480,
+        "k": [
+          391.4443054199219,
+          0.0,
+          325.62677001953125,
+          0.0,
+          391.4443054199219,
+          236.0286102294922,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          391.4443054199219,
+          0.0,
+          325.62677001953125,
+          0.0,
+          0.0,
+          391.4443054199219,
+          236.0286102294922,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "distortion_model": "plumb_bob",
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "width": 0,
+          "height": 0,
+          "do_rectify": false
+        }
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "camera",
+          "namespace": "/camera"
+        }
+      ],
+      "measured_hz": 6.0,
+      "timestamp_statistics": {
+        "samples": 60,
+        "first_seconds": 1794642096.5729074,
+        "last_seconds": 1794642106.4277437,
+        "duplicate_count": 0,
+        "backward_count": 0,
+        "median_period_seconds": 0.16703271865844727,
+        "min_period_seconds": 0.1670234203338623,
+        "max_period_seconds": 0.16703486442565918,
+        "rate_from_median_period_hz": 5.986851007585079,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/camera/depth/image_rect_raw",
+      "types": [
+        "sensor_msgs/msg/Image"
+      ],
+      "publishers": 1,
+      "subscribers": 0,
+      "received": 60,
+      "last_message": {
+        "frame_id": "camera_depth_optical_frame",
+        "stamp_seconds": 1794642106.4277437,
+        "width": 640,
+        "height": 480,
+        "encoding": "16UC1",
+        "bytes": 614400,
+        "step": 1280
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "camera",
+          "namespace": "/camera"
+        }
+      ],
+      "measured_hz": 6.0,
+      "timestamp_statistics": {
+        "samples": 60,
+        "first_seconds": 1794642096.5729074,
+        "last_seconds": 1794642106.4277437,
+        "duplicate_count": 0,
+        "backward_count": 0,
+        "median_period_seconds": 0.16703271865844727,
+        "min_period_seconds": 0.1670234203338623,
+        "max_period_seconds": 0.16703486442565918,
+        "rate_from_median_period_hz": 5.986851007585079,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/camera/imu",
+      "types": [
+        "sensor_msgs/msg/Imu"
+      ],
+      "publishers": 1,
+      "subscribers": 0,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "camera",
+          "namespace": "/camera"
+        }
+      ],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/camera/infra1/camera_info",
+      "types": [
+        "sensor_msgs/msg/CameraInfo"
+      ],
+      "publishers": 1,
+      "subscribers": 0,
+      "received": 60,
+      "last_message": {
+        "frame_id": "camera_infra1_optical_frame",
+        "stamp_seconds": 1794642106.4277437,
+        "width": 640,
+        "height": 480,
+        "k": [
+          391.4443054199219,
+          0.0,
+          325.62677001953125,
+          0.0,
+          391.4443054199219,
+          236.0286102294922,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          391.4443054199219,
+          0.0,
+          325.62677001953125,
+          0.0,
+          0.0,
+          391.4443054199219,
+          236.0286102294922,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "distortion_model": "plumb_bob",
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "width": 0,
+          "height": 0,
+          "do_rectify": false
+        }
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "camera",
+          "namespace": "/camera"
+        }
+      ],
+      "measured_hz": 6.0,
+      "timestamp_statistics": {
+        "samples": 60,
+        "first_seconds": 1794642096.5729074,
+        "last_seconds": 1794642106.4277437,
+        "duplicate_count": 0,
+        "backward_count": 0,
+        "median_period_seconds": 0.16703271865844727,
+        "min_period_seconds": 0.1670234203338623,
+        "max_period_seconds": 0.16703486442565918,
+        "rate_from_median_period_hz": 5.986851007585079,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/camera/infra1/image_rect_raw",
+      "types": [
+        "sensor_msgs/msg/Image"
+      ],
+      "publishers": 1,
+      "subscribers": 0,
+      "received": 60,
+      "last_message": {
+        "frame_id": "camera_infra1_optical_frame",
+        "stamp_seconds": 1794642106.4277437,
+        "width": 640,
+        "height": 480,
+        "encoding": "mono8",
+        "bytes": 307200,
+        "step": 640
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "camera",
+          "namespace": "/camera"
+        }
+      ],
+      "measured_hz": 6.0,
+      "timestamp_statistics": {
+        "samples": 60,
+        "first_seconds": 1794642096.5729074,
+        "last_seconds": 1794642106.4277437,
+        "duplicate_count": 0,
+        "backward_count": 0,
+        "median_period_seconds": 0.16703271865844727,
+        "min_period_seconds": 0.1670234203338623,
+        "max_period_seconds": 0.16703486442565918,
+        "rate_from_median_period_hz": 5.986851007585079,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/camera/infra2/camera_info",
+      "types": [
+        "sensor_msgs/msg/CameraInfo"
+      ],
+      "publishers": 1,
+      "subscribers": 1,
+      "received": 60,
+      "last_message": {
+        "frame_id": "camera_infra1_optical_frame",
+        "stamp_seconds": 1794642106.4277437,
+        "width": 640,
+        "height": 480,
+        "k": [
+          391.4443054199219,
+          0.0,
+          325.62677001953125,
+          0.0,
+          391.4443054199219,
+          236.0286102294922,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          391.4443054199219,
+          0.0,
+          325.62677001953125,
+          -19.577301025390625,
+          0.0,
+          391.4443054199219,
+          236.0286102294922,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "distortion_model": "plumb_bob",
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "width": 0,
+          "height": 0,
+          "do_rectify": false
+        }
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "camera",
+          "namespace": "/camera"
+        }
+      ],
+      "measured_hz": 6.0,
+      "timestamp_statistics": {
+        "samples": 60,
+        "first_seconds": 1794642096.5729074,
+        "last_seconds": 1794642106.4277437,
+        "duplicate_count": 0,
+        "backward_count": 0,
+        "median_period_seconds": 0.16703271865844727,
+        "min_period_seconds": 0.1670234203338623,
+        "max_period_seconds": 0.16703486442565918,
+        "rate_from_median_period_hz": 5.986851007585079,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/camera/infra2/image_rect_raw",
+      "types": [
+        "sensor_msgs/msg/Image"
+      ],
+      "publishers": 1,
+      "subscribers": 1,
+      "received": 60,
+      "last_message": {
+        "frame_id": "camera_infra2_optical_frame",
+        "stamp_seconds": 1794642106.4277437,
+        "width": 640,
+        "height": 480,
+        "encoding": "mono8",
+        "bytes": 307200,
+        "step": 640
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "camera",
+          "namespace": "/camera"
+        }
+      ],
+      "measured_hz": 6.0,
+      "timestamp_statistics": {
+        "samples": 60,
+        "first_seconds": 1794642096.5729074,
+        "last_seconds": 1794642106.4277437,
+        "duplicate_count": 0,
+        "backward_count": 0,
+        "median_period_seconds": 0.16703271865844727,
+        "min_period_seconds": 0.1670234203338623,
+        "max_period_seconds": 0.16703486442565918,
+        "rate_from_median_period_hz": 5.986851007585079,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/icp_odom",
+      "types": [
+        "nav_msgs/msg/Odometry"
+      ],
+      "publishers": 0,
+      "subscribers": 1,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/lio_sam_ros2/mapping/odometry",
+      "types": [
+        "nav_msgs/msg/Odometry"
+      ],
+      "publishers": 0,
+      "subscribers": 1,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/livox/imu",
+      "types": [
+        "sensor_msgs/msg/Imu"
+      ],
+      "publishers": 1,
+      "subscribers": 0,
+      "received": 2003,
+      "last_message": {
+        "frame_id": "livox_frame",
+        "stamp_seconds": 1794642106.467955
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "livox_lidar_publisher",
+          "namespace": "/"
+        }
+      ],
+      "measured_hz": 200.29,
+      "timestamp_statistics": {
+        "samples": 2003,
+        "first_seconds": 1794642096.458215,
+        "last_seconds": 1794642106.467955,
+        "duplicate_count": 0,
+        "backward_count": 0,
+        "median_period_seconds": 0.0050106048583984375,
+        "min_period_seconds": 0.0021753311157226562,
+        "max_period_seconds": 0.007898569107055664,
+        "rate_from_median_period_hz": 199.57670346402742,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/livox/lidar",
+      "types": [
+        "sensor_msgs/msg/PointCloud2"
+      ],
+      "publishers": 1,
+      "subscribers": 0,
+      "received": 100,
+      "last_message": {
+        "frame_id": "livox_frame",
+        "stamp_seconds": 1794642106.2875457,
+        "points": 20064,
+        "fields": [
+          "x",
+          "y",
+          "z",
+          "intensity",
+          "tag",
+          "line",
+          "timestamp"
+        ],
+        "bytes": 521664,
+        "width": 20064,
+        "height": 1,
+        "point_step": 26,
+        "row_step": 521664,
+        "is_bigendian": false,
+        "is_dense": true,
+        "field_layout": [
+          {
+            "name": "x",
+            "offset": 0,
+            "datatype": 7,
+            "count": 1
+          },
+          {
+            "name": "y",
+            "offset": 4,
+            "datatype": 7,
+            "count": 1
+          },
+          {
+            "name": "z",
+            "offset": 8,
+            "datatype": 7,
+            "count": 1
+          },
+          {
+            "name": "intensity",
+            "offset": 12,
+            "datatype": 7,
+            "count": 1
+          },
+          {
+            "name": "tag",
+            "offset": 16,
+            "datatype": 2,
+            "count": 1
+          },
+          {
+            "name": "line",
+            "offset": 17,
+            "datatype": 2,
+            "count": 1
+          },
+          {
+            "name": "timestamp",
+            "offset": 18,
+            "datatype": 8,
+            "count": 1
+          }
+        ]
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "livox_lidar_publisher",
+          "namespace": "/"
+        }
+      ],
+      "measured_hz": 10.0,
+      "timestamp_statistics": {
+        "samples": 100,
+        "first_seconds": 1794642096.3879228,
+        "last_seconds": 1794642106.2875457,
+        "duplicate_count": 0,
+        "backward_count": 0,
+        "median_period_seconds": 0.10000085830688477,
+        "min_period_seconds": 0.09887337684631348,
+        "max_period_seconds": 0.10110068321228027,
+        "rate_from_median_period_hz": 9.999914170048207,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/livox/lidar/deskewed",
+      "types": [
+        "sensor_msgs/msg/PointCloud2"
+      ],
+      "publishers": 0,
+      "subscribers": 1,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/lowstate",
+      "types": [
+        "unitree_go/msg/LowState"
+      ],
+      "publishers": 1,
+      "subscribers": 1,
+      "received": 4994,
+      "last_message": {
+        "joint_positions": [
+          -0.052720606327056885,
+          1.240999460220337,
+          -2.759850025177002,
+          0.060289978981018066,
+          1.2575006484985352,
+          -2.753310203552246,
+          -0.31202244758605957,
+          1.3012160062789917,
+          -2.8245701789855957,
+          0.324557363986969,
+          1.3087247610092163,
+          -2.751209259033203
+        ],
+        "quaternion_xyzw": [
+          0.0014353548176586628,
+          -0.05222705751657486,
+          0.01439681090414524,
+          0.9985303282737732
+        ]
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "_CREATED_BY_BARE_DDS_APP_",
+          "namespace": "_CREATED_BY_BARE_DDS_APP_"
+        }
+      ],
+      "measured_hz": 499.37,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/miti/aligned_depth/camera_info",
+      "types": [
+        "sensor_msgs/msg/CameraInfo"
+      ],
+      "publishers": 1,
+      "subscribers": 1,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "miti_scene_adapter",
+          "namespace": "/"
+        }
+      ],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/miti/aligned_depth/image_raw",
+      "types": [
+        "sensor_msgs/msg/Image"
+      ],
+      "publishers": 1,
+      "subscribers": 1,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "miti_scene_adapter",
+          "namespace": "/"
+        }
+      ],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/robot_pose",
+      "types": [
+        "geometry_msgs/msg/PoseStamped"
+      ],
+      "publishers": 1,
+      "subscribers": 2,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/sportmodestate",
+      "types": [
+        "unitree_go/msg/SportModeState"
+      ],
+      "publishers": 1,
+      "subscribers": 1,
+      "received": 3003,
+      "last_message": {
+        "quaternion_xyzw": [
+          0.0009957595029845834,
+          -0.052228111773729324,
+          0.005827877204865217,
+          0.9986175894737244
+        ],
+        "position": [
+          -0.008575644344091415,
+          -0.0026802977081388235,
+          0.058345336467027664
+        ]
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "_CREATED_BY_BARE_DDS_APP_",
+          "namespace": "_CREATED_BY_BARE_DDS_APP_"
+        }
+      ],
+      "measured_hz": 300.28,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/tf",
+      "types": [
+        "tf2_msgs/msg/TFMessage"
+      ],
+      "publishers": 0,
+      "subscribers": 2,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/tf_static",
+      "types": [
+        "tf2_msgs/msg/TFMessage"
+      ],
+      "publishers": 1,
+      "subscribers": 2,
+      "received": 1,
+      "last_message": {
+        "transforms": [
+          {
+            "parent": "camera_link",
+            "child": "camera_infra1_frame",
+            "translation": [
+              0.0,
+              -0.0,
+              -0.0
+            ],
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "parent": "camera_aligned_depth_to_infra1_frame",
+            "child": "camera_infra1_optical_frame",
+            "translation": [
+              0.0,
+              -0.0,
+              -0.0
+            ],
+            "quaternion_xyzw": [
+              -0.5,
+              0.4999999999999999,
+              -0.5,
+              0.5000000000000001
+            ]
+          },
+          {
+            "parent": "camera_link",
+            "child": "camera_aligned_depth_to_infra1_frame",
+            "translation": [
+              0.0,
+              -0.0,
+              -0.0
+            ],
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "parent": "camera_link",
+            "child": "camera_infra2_frame",
+            "translation": [
+              0.0,
+              -0.050012990832328796,
+              -0.0
+            ],
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "parent": "camera_infra2_frame",
+            "child": "camera_infra2_optical_frame",
+            "translation": [
+              0.0,
+              -0.0,
+              -0.0
+            ],
+            "quaternion_xyzw": [
+              -0.5,
+              0.4999999999999999,
+              -0.5,
+              0.5000000000000001
+            ]
+          },
+          {
+            "parent": "camera_link",
+            "child": "camera_depth_frame",
+            "translation": [
+              0.0,
+              -0.0,
+              -0.0
+            ],
+            "quaternion_xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "parent": "camera_depth_frame",
+            "child": "camera_depth_optical_frame",
+            "translation": [
+              0.0,
+              -0.0,
+              -0.0
+            ],
+            "quaternion_xyzw": [
+              -0.5,
+              0.4999999999999999,
+              -0.5,
+              0.5000000000000001
+            ]
+          },
+          {
+            "parent": "camera_link",
+            "child": "camera_color_frame",
+            "translation": [
+              -0.00010174128692597151,
+              0.014847438782453537,
+              -9.419807611266151e-05
+            ],
+            "quaternion_xyzw": [
+              0.011059818789362907,
+              0.002581549109891057,
+              -0.00392131507396698,
+              0.999927818775177
+            ]
+          },
+          {
+            "parent": "camera_color_frame",
+            "child": "camera_color_optical_frame",
+            "translation": [
+              0.0,
+              -0.0,
+              -0.0
+            ],
+            "quaternion_xyzw": [
+              -0.5,
+              0.4999999999999999,
+              -0.5,
+              0.5000000000000001
+            ]
+          }
+        ]
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "camera",
+          "namespace": "/camera"
+        }
+      ],
+      "transforms": {
+        "camera_infra1_frame": {
+          "parent": "camera_link",
+          "child": "camera_infra1_frame",
+          "translation": [
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "camera_infra1_optical_frame": {
+          "parent": "camera_aligned_depth_to_infra1_frame",
+          "child": "camera_infra1_optical_frame",
+          "translation": [
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "quaternion_xyzw": [
+            -0.5,
+            0.4999999999999999,
+            -0.5,
+            0.5000000000000001
+          ]
+        },
+        "camera_aligned_depth_to_infra1_frame": {
+          "parent": "camera_link",
+          "child": "camera_aligned_depth_to_infra1_frame",
+          "translation": [
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "camera_infra2_frame": {
+          "parent": "camera_link",
+          "child": "camera_infra2_frame",
+          "translation": [
+            0.0,
+            -0.050012990832328796,
+            -0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "camera_infra2_optical_frame": {
+          "parent": "camera_infra2_frame",
+          "child": "camera_infra2_optical_frame",
+          "translation": [
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "quaternion_xyzw": [
+            -0.5,
+            0.4999999999999999,
+            -0.5,
+            0.5000000000000001
+          ]
+        },
+        "camera_depth_frame": {
+          "parent": "camera_link",
+          "child": "camera_depth_frame",
+          "translation": [
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "camera_depth_optical_frame": {
+          "parent": "camera_depth_frame",
+          "child": "camera_depth_optical_frame",
+          "translation": [
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "quaternion_xyzw": [
+            -0.5,
+            0.4999999999999999,
+            -0.5,
+            0.5000000000000001
+          ]
+        },
+        "camera_color_frame": {
+          "parent": "camera_link",
+          "child": "camera_color_frame",
+          "translation": [
+            -0.00010174128692597151,
+            0.014847438782453537,
+            -9.419807611266151e-05
+          ],
+          "quaternion_xyzw": [
+            0.011059818789362907,
+            0.002581549109891057,
+            -0.00392131507396698,
+            0.999927818775177
+          ]
+        },
+        "camera_color_optical_frame": {
+          "parent": "camera_color_frame",
+          "child": "camera_color_optical_frame",
+          "translation": [
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "quaternion_xyzw": [
+            -0.5,
+            0.4999999999999999,
+            -0.5,
+            0.5000000000000001
+          ]
+        }
+      },
+      "measured_hz": 0.1,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/uslam/cloud_map",
+      "types": [
+        "sensor_msgs/msg/PointCloud2"
+      ],
+      "publishers": 1,
+      "subscribers": 0,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "_CREATED_BY_BARE_DDS_APP_",
+          "namespace": "_CREATED_BY_BARE_DDS_APP_"
+        }
+      ],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/uslam/frontend/cloud_world_ds",
+      "types": [
+        "sensor_msgs/msg/PointCloud2"
+      ],
+      "publishers": 0,
+      "subscribers": 1,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/uslam/frontend/odom",
+      "types": [
+        "nav_msgs/msg/Odometry"
+      ],
+      "publishers": 0,
+      "subscribers": 1,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/uslam/localization/cloud_world",
+      "types": [
+        "sensor_msgs/msg/PointCloud2"
+      ],
+      "publishers": 0,
+      "subscribers": 1,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/uslam/localization/odom",
+      "types": [
+        "nav_msgs/msg/Odometry"
+      ],
+      "publishers": 0,
+      "subscribers": 1,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/uslam/navigation/global_path",
+      "types": [
+        "sensor_msgs/msg/PointCloud2"
+      ],
+      "publishers": 0,
+      "subscribers": 1,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/utlidar/cloud",
+      "types": [
+        "sensor_msgs/msg/PointCloud2"
+      ],
+      "publishers": 1,
+      "subscribers": 1,
+      "received": 129,
+      "last_message": {
+        "frame_id": "utlidar_lidar",
+        "stamp_seconds": 1794641570.5327196,
+        "points": 1378,
+        "fields": [
+          "x",
+          "y",
+          "z",
+          "intensity",
+          "ring",
+          "time"
+        ],
+        "bytes": 44096,
+        "width": 1378,
+        "height": 1,
+        "point_step": 32,
+        "row_step": 44096,
+        "is_bigendian": false,
+        "is_dense": true,
+        "field_layout": [
+          {
+            "name": "x",
+            "offset": 0,
+            "datatype": 7,
+            "count": 1
+          },
+          {
+            "name": "y",
+            "offset": 4,
+            "datatype": 7,
+            "count": 1
+          },
+          {
+            "name": "z",
+            "offset": 8,
+            "datatype": 7,
+            "count": 1
+          },
+          {
+            "name": "intensity",
+            "offset": 16,
+            "datatype": 7,
+            "count": 1
+          },
+          {
+            "name": "ring",
+            "offset": 20,
+            "datatype": 4,
+            "count": 1
+          },
+          {
+            "name": "time",
+            "offset": 24,
+            "datatype": 7,
+            "count": 1
+          }
+        ]
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "_CREATED_BY_BARE_DDS_APP_",
+          "namespace": "_CREATED_BY_BARE_DDS_APP_"
+        }
+      ],
+      "measured_hz": 12.9,
+      "timestamp_statistics": {
+        "samples": 129,
+        "first_seconds": 1794641560.6091907,
+        "last_seconds": 1794641570.5327196,
+        "duplicate_count": 0,
+        "backward_count": 0,
+        "median_period_seconds": 0.07773697376251221,
+        "min_period_seconds": 0.06482601165771484,
+        "max_period_seconds": 0.1109926700592041,
+        "rate_from_median_period_hz": 12.863891551207244,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/utlidar/cloud_base",
+      "types": [
+        "sensor_msgs/msg/PointCloud2"
+      ],
+      "publishers": 1,
+      "subscribers": 0,
+      "received": 129,
+      "last_message": {
+        "frame_id": "base_link",
+        "stamp_seconds": 1794641570.5327196,
+        "points": 177,
+        "fields": [
+          "x",
+          "y",
+          "z",
+          "intensity",
+          "ring",
+          "time"
+        ],
+        "bytes": 5664,
+        "width": 177,
+        "height": 1,
+        "point_step": 32,
+        "row_step": 5664,
+        "is_bigendian": false,
+        "is_dense": true,
+        "field_layout": [
+          {
+            "name": "x",
+            "offset": 0,
+            "datatype": 7,
+            "count": 1
+          },
+          {
+            "name": "y",
+            "offset": 4,
+            "datatype": 7,
+            "count": 1
+          },
+          {
+            "name": "z",
+            "offset": 8,
+            "datatype": 7,
+            "count": 1
+          },
+          {
+            "name": "intensity",
+            "offset": 16,
+            "datatype": 7,
+            "count": 1
+          },
+          {
+            "name": "ring",
+            "offset": 20,
+            "datatype": 4,
+            "count": 1
+          },
+          {
+            "name": "time",
+            "offset": 24,
+            "datatype": 7,
+            "count": 1
+          }
+        ]
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "_CREATED_BY_BARE_DDS_APP_",
+          "namespace": "_CREATED_BY_BARE_DDS_APP_"
+        }
+      ],
+      "measured_hz": 12.9,
+      "timestamp_statistics": {
+        "samples": 129,
+        "first_seconds": 1794641560.6091907,
+        "last_seconds": 1794641570.5327196,
+        "duplicate_count": 0,
+        "backward_count": 0,
+        "median_period_seconds": 0.07773697376251221,
+        "min_period_seconds": 0.06482601165771484,
+        "max_period_seconds": 0.1109926700592041,
+        "rate_from_median_period_hz": 12.863891551207244,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/utlidar/cloud_deskewed",
+      "types": [
+        "sensor_msgs/msg/PointCloud2"
+      ],
+      "publishers": 1,
+      "subscribers": 1,
+      "received": 129,
+      "last_message": {
+        "frame_id": "odom",
+        "stamp_seconds": 1794641570.6019661,
+        "points": 10177,
+        "fields": [
+          "x",
+          "y",
+          "z",
+          "intensity"
+        ],
+        "bytes": 325664,
+        "width": 10177,
+        "height": 1,
+        "point_step": 32,
+        "row_step": 325664,
+        "is_bigendian": false,
+        "is_dense": true,
+        "field_layout": [
+          {
+            "name": "x",
+            "offset": 0,
+            "datatype": 7,
+            "count": 1
+          },
+          {
+            "name": "y",
+            "offset": 4,
+            "datatype": 7,
+            "count": 1
+          },
+          {
+            "name": "z",
+            "offset": 8,
+            "datatype": 7,
+            "count": 1
+          },
+          {
+            "name": "intensity",
+            "offset": 16,
+            "datatype": 7,
+            "count": 1
+          }
+        ]
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "_CREATED_BY_BARE_DDS_APP_",
+          "namespace": "_CREATED_BY_BARE_DDS_APP_"
+        }
+      ],
+      "measured_hz": 12.9,
+      "timestamp_statistics": {
+        "samples": 129,
+        "first_seconds": 1794641560.6729736,
+        "last_seconds": 1794641570.6019661,
+        "duplicate_count": 0,
+        "backward_count": 0,
+        "median_period_seconds": 0.07759976387023926,
+        "min_period_seconds": 0.06593060493469238,
+        "max_period_seconds": 0.10579872131347656,
+        "rate_from_median_period_hz": 12.886637151012208,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/utlidar/grid_map",
+      "types": [
+        "sensor_msgs/msg/PointCloud2"
+      ],
+      "publishers": 1,
+      "subscribers": 0,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "_CREATED_BY_BARE_DDS_APP_",
+          "namespace": "_CREATED_BY_BARE_DDS_APP_"
+        }
+      ],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/utlidar/height_map",
+      "types": [
+        "sensor_msgs/msg/PointCloud2"
+      ],
+      "publishers": 1,
+      "subscribers": 0,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "_CREATED_BY_BARE_DDS_APP_",
+          "namespace": "_CREATED_BY_BARE_DDS_APP_"
+        }
+      ],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/utlidar/imu",
+      "types": [
+        "sensor_msgs/msg/Imu"
+      ],
+      "publishers": 1,
+      "subscribers": 0,
+      "received": 2497,
+      "last_message": {
+        "frame_id": "utlidar_imu",
+        "stamp_seconds": 1794641570.638515
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "_CREATED_BY_BARE_DDS_APP_",
+          "namespace": "_CREATED_BY_BARE_DDS_APP_"
+        }
+      ],
+      "measured_hz": 249.69,
+      "timestamp_statistics": {
+        "samples": 2497,
+        "first_seconds": 1794641560.645987,
+        "last_seconds": 1794641570.638515,
+        "duplicate_count": 0,
+        "backward_count": 0,
+        "median_period_seconds": 0.004001021385192871,
+        "min_period_seconds": 0.0008537769317626953,
+        "max_period_seconds": 0.007646083831787109,
+        "rate_from_median_period_hz": 249.93617972171737,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/utlidar/range_map",
+      "types": [
+        "sensor_msgs/msg/PointCloud2"
+      ],
+      "publishers": 1,
+      "subscribers": 0,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "_CREATED_BY_BARE_DDS_APP_",
+          "namespace": "_CREATED_BY_BARE_DDS_APP_"
+        }
+      ],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    },
+    {
+      "topic": "/utlidar/robot_odom",
+      "types": [
+        "nav_msgs/msg/Odometry"
+      ],
+      "publishers": 1,
+      "subscribers": 0,
+      "received": 1507,
+      "last_message": {
+        "frame_id": "odom",
+        "stamp_seconds": 1794641570.6380012,
+        "child_frame_id": "base_link",
+        "position": [
+          -0.008576451800763607,
+          -0.002680814126506448,
+          0.05834517627954483
+        ],
+        "quaternion_xyzw": [
+          0.0010015920270234346,
+          -0.052231185138225555,
+          0.005824935156852007,
+          0.9986174702644348
+        ]
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "_CREATED_BY_BARE_DDS_APP_",
+          "namespace": "_CREATED_BY_BARE_DDS_APP_"
+        }
+      ],
+      "measured_hz": 150.69,
+      "timestamp_statistics": {
+        "samples": 1507,
+        "first_seconds": 1794641560.6456378,
+        "last_seconds": 1794641570.6380012,
+        "duplicate_count": 0,
+        "backward_count": 0,
+        "median_period_seconds": 0.006664395332336426,
+        "min_period_seconds": 0.0040285587310791016,
+        "max_period_seconds": 0.00868678092956543,
+        "rate_from_median_period_hz": 150.05112243985332,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/utlidar/robot_pose",
+      "types": [
+        "geometry_msgs/msg/PoseStamped"
+      ],
+      "publishers": 1,
+      "subscribers": 2,
+      "received": 189,
+      "last_message": {
+        "frame_id": "odom",
+        "stamp_seconds": 1794641570.6247523,
+        "position": [
+          -0.008574803359806538,
+          -0.002679454628378153,
+          0.05834544077515602
+        ],
+        "quaternion_xyzw": [
+          0.0009932126849889755,
+          -0.0522269606590271,
+          0.005845334380865097,
+          0.9986176490783691
+        ]
+      },
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "_CREATED_BY_BARE_DDS_APP_",
+          "namespace": "_CREATED_BY_BARE_DDS_APP_"
+        }
+      ],
+      "measured_hz": 18.9,
+      "timestamp_statistics": {
+        "samples": 189,
+        "first_seconds": 1794641560.6723883,
+        "last_seconds": 1794641570.6247523,
+        "duplicate_count": 1,
+        "backward_count": 0,
+        "median_period_seconds": 0.05332446098327637,
+        "min_period_seconds": 0.05000162124633789,
+        "max_period_seconds": 0.056700944900512695,
+        "rate_from_median_period_hz": 18.75311970455023,
+        "note": "Header intervals for received messages; missing samples can lower the apparent rate. Not a hardware exposure-rate measurement."
+      }
+    },
+    {
+      "topic": "/utlidar/voxel_map",
+      "types": [
+        "sensor_msgs/msg/PointCloud2"
+      ],
+      "publishers": 1,
+      "subscribers": 0,
+      "received": 0,
+      "last_message": null,
+      "sampled": true,
+      "publisher_nodes": [
+        {
+          "name": "_CREATED_BY_BARE_DDS_APP_",
+          "namespace": "_CREATED_BY_BARE_DDS_APP_"
+        }
+      ],
+      "measured_hz": 0.0,
+      "timestamp_statistics": null
+    }
+  ]
+}

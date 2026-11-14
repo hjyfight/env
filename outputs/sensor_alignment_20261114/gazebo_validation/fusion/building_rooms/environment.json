@@ -1,0 +1,29 @@
+{
+  "id": "fusion",
+  "title": "具身智能多源异构感知融合",
+  "short_title": "多源异构感知融合验证环境",
+  "subtitle": "可见光 / 深度 / 激光雷达 · 统一表达、关联与融合结果验证",
+  "module": "fusion",
+  "port": 8891,
+  "ros_domain_id": 43,
+  "default_scene": "perimeter",
+  "scenes": [
+    "perimeter",
+    "building_corridor",
+    "building_rooms"
+  ],
+  "sensor_config": "configs/sensors_gazebo.yaml",
+  "output_root": "outputs/fusion",
+  "primary_view": "fusion",
+  "spatial_view": "cloud",
+  "required_artifacts": [
+    "demo.mp4",
+    "fusion_results.jsonl",
+    "sensors_latest.npz",
+    "environment.json",
+    "summary.json",
+    "run_report.md",
+    "scene_layout.json"
+  ],
+  "engine": "gazebo"
+}

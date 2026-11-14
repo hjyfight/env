@@ -1,0 +1,34 @@
+{
+  "environment": "fusion",
+  "scene": "perimeter",
+  "module": "fusion",
+  "simulation_seconds": 20.0,
+  "recorded_frames": 101,
+  "metrics": {
+    "frames": 101,
+    "distance_m": 8.536,
+    "min_base_height_m": 0.304,
+    "max_tilt_deg": 3.37,
+    "max_observed_tracks": 5,
+    "fused_detections": 214
+  },
+  "scene_events": 0,
+  "observed_map_cells": 0,
+  "error": null,
+  "map_bounds": [
+    -10.5,
+    10.5,
+    -6.5,
+    6.5
+  ],
+  "map_resolution": 0.15,
+  "physical_sensor_calibration": "not_verified",
+  "engine": "Gazebo Fortress 6",
+  "scene_provenance": {
+    "status": "example",
+    "site": null,
+    "evidence": [],
+    "note": "按用户确认的任务类型构建；尚未取得真实场地尺寸及照片。"
+  },
+  "scene_sha256": "1dc6e899751d673d97132cb3fae6122a0898c2d521d0d2f2ab36ca2426faedce"
+}

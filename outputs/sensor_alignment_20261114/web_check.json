@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "checks": [
+    "four live pages",
+    "sensor page links",
+    "live parameter API",
+    "downloadable evidence",
+    "scene preservation",
+    "new simulation parameters active",
+    "real sensor input active"
+  ],
+  "pages": [
+    {
+      "port": 8891,
+      "status": "running",
+      "scene": "building_rooms",
+      "record_downloads": 5,
+      "runtime_matches": true,
+      "rgb_live": null,
+      "lidar_live": null
+    },
+    {
+      "port": 8892,
+      "status": "running",
+      "scene": "building_corridor",
+      "record_downloads": 5,
+      "runtime_matches": true,
+      "rgb_live": null,
+      "lidar_live": null
+    },
+    {
+      "port": 8991,
+      "status": "running",
+      "scene": null,
+      "record_downloads": 5,
+      "runtime_matches": "real_source",
+      "rgb_live": true,
+      "lidar_live": true
+    },
+    {
+      "port": 8992,
+      "status": "running",
+      "scene": null,
+      "record_downloads": 5,
+      "runtime_matches": "real_source",
+      "rgb_live": true,
+      "lidar_live": true
+    }
+  ]
+}

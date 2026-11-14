@@ -1,0 +1,765 @@
+{
+  "scope": "Selected repository evidence; full telemetry and runtime caches omitted",
+  "files": [
+    {
+      "path": "outputs/collision_clearance_20261114/building_corridor/config.json",
+      "bytes": 4352,
+      "sha256": "888a47d45229119e502b7bd7ebc183ae6704c7fc561ce4147e6fd356bc620eda"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_corridor/demo.mp4",
+      "bytes": 15618957,
+      "sha256": "cd84890551c59e893be147cfbab5fc1f4d010db48f0246b06cfa26a1e5ba1caf"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_corridor/dynamic_tracks.jsonl",
+      "bytes": 1660377,
+      "sha256": "6e347816e4527eb56830ed8c5dbd0815535b2ffee9a37fc8d2e0bd401daaadf7"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_corridor/environment.json",
+      "bytes": 806,
+      "sha256": "d9dfac97d78bd53a0617bedf84a92b637a9c4df4ea26337d28e9b70eda181f18"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_corridor/map.png",
+      "bytes": 2488,
+      "sha256": "22bc2f8bd461e7c082dccfff467ee8be6bb7c4fca163115b163076f9e1263fb5"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_corridor/occupancy.npy",
+      "bytes": 12308,
+      "sha256": "bbacb847a6e03d90ec34ba3c3cb601029ffac954dbd8b3133dadc14a7de27fa3"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_corridor/preview.jpg",
+      "bytes": 119509,
+      "sha256": "0d0d5aee26fc2e087a3fe7d43f68cb3d9b574e167c6d80986e87516e27188158"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_corridor/run_report.md",
+      "bytes": 612,
+      "sha256": "8a2fb10461d36542e796ff3ec800c4593d3b7e65db4fd80006157141878e3f6b"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_corridor/scene_changes.jsonl",
+      "bytes": 71517,
+      "sha256": "90250e975bde4a9787e3afa3f96ca71111aee2344b48affd47b86894e1ef7e23"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_corridor/scene_layout.json",
+      "bytes": 13685,
+      "sha256": "34c22fc64513ad522c0b1e1e89782fd6b6fd7048d17e590b6c4658dd073db3f4"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_corridor/sensor_comparison.json",
+      "bytes": 10574,
+      "sha256": "c983108307b57e3213b71ed304f601a86988e69eeb91c553c5a873b2babe2f02"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_corridor/sensors_latest.npz",
+      "bytes": 785288,
+      "sha256": "ec8e61a362f1c7c7843bce87c29083eb0e97dcf7b352d3939c3356f9ee33f7c9"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_corridor/separation_7_6s.jpg",
+      "bytes": 116770,
+      "sha256": "fa1d6a3951390bcb22b9fc3604542960234e9a9cd91dc602f698d8998e84b481"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_corridor/summary.json",
+      "bytes": 1162,
+      "sha256": "8e6e6b2a55f0c31d7f96c91830863109c1dd40122b910be8d546826c87a55e79"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_rooms/config.json",
+      "bytes": 4352,
+      "sha256": "888a47d45229119e502b7bd7ebc183ae6704c7fc561ce4147e6fd356bc620eda"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_rooms/demo.mp4",
+      "bytes": 20894758,
+      "sha256": "316cf99d8ad36fc8d1b3ef77d7c8db9586391b502f94229f79043aa0a052dd88"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_rooms/dynamic_tracks.jsonl",
+      "bytes": 2074462,
+      "sha256": "551947b9e651621ef54c7465c7c0ddd6fd3cab4a4ae2b08c2039df47275c93cb"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_rooms/environment.json",
+      "bytes": 806,
+      "sha256": "d9dfac97d78bd53a0617bedf84a92b637a9c4df4ea26337d28e9b70eda181f18"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_rooms/map.png",
+      "bytes": 2598,
+      "sha256": "0d9d4ddfb9ae79d0b66da679182f28e8328a955c985b0fc9da289ccbb0681155"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_rooms/occupancy.npy",
+      "bytes": 12308,
+      "sha256": "a8cb38cf2d146d0c19415592112e82e95473700121d78a8272c6b99f254d7ef4"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_rooms/preview.jpg",
+      "bytes": 120016,
+      "sha256": "6644fac9be98e7161908f4f6173fca61280587833e2df2593f6a171088af8635"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_rooms/run_report.md",
+      "bytes": 610,
+      "sha256": "a7b855de4a81b43090ef226ad1f794e41526404797495f0ba6da3c411fbbf6e4"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_rooms/scene_changes.jsonl",
+      "bytes": 97822,
+      "sha256": "9701ca05c406e7d2f9ca9bdd47f0d674798b7a3a272748799cfd3b252472a1bf"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_rooms/scene_layout.json",
+      "bytes": 14099,
+      "sha256": "4fd74a861995bf879ea15a96d4e3b6eeda72560d5df9356b8d406f09ddaa87e3"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_rooms/sensor_comparison.json",
+      "bytes": 10573,
+      "sha256": "2d1b5ed1b05cdd7eefa06046f84c521998eac567f23a2b01081c074f1cf9f5f1"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_rooms/sensors_latest.npz",
+      "bytes": 808032,
+      "sha256": "9ce3ca4661f99668ca6ca5e221835e2b6d5d86ea07b62fe4f55baa8957ac17c2"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_rooms/separation_7_6s.jpg",
+      "bytes": 118060,
+      "sha256": "09664223232c0c4a1834cee9b6ec95472fc85366805616764ded81a34f0fc34b"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/building_rooms/summary.json",
+      "bytes": 1159,
+      "sha256": "0bfe791ecc85edacd2ab4b6394f8b2ddccbfa530f0a445570c150e0e5ef09075"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/perimeter/config.json",
+      "bytes": 4352,
+      "sha256": "888a47d45229119e502b7bd7ebc183ae6704c7fc561ce4147e6fd356bc620eda"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/perimeter/demo.mp4",
+      "bytes": 24143512,
+      "sha256": "0930ea39e71a982875e2d866bd193aeb030639ed0eb1e5572082a649ee04525e"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/perimeter/environment.json",
+      "bytes": 752,
+      "sha256": "b2f1d3706765f10be83b6e4454d7b79c3bc4b50db794ecc0bfcc71fa408711c5"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/perimeter/fusion_results.jsonl",
+      "bytes": 168178,
+      "sha256": "4c0990e5c7b53c46edfefbe5660f083eb7f94f72615199b3133940ea3a420fba"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/perimeter/preview.jpg",
+      "bytes": 119525,
+      "sha256": "8fb8211b3dacfe743951c78392635b19bab4553af6cc4962a4029b7c406f2905"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/perimeter/run_report.md",
+      "bytes": 602,
+      "sha256": "c7ac001541af9559c518febac98e781ac1bf32d3a50df4a6c91bb743b45571c0"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/perimeter/scene_layout.json",
+      "bytes": 7271,
+      "sha256": "a6f32f0a1286cd7db7482d14bb953d804fb907988e5501b11f8245319e979574"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/perimeter/sensor_comparison.json",
+      "bytes": 10574,
+      "sha256": "c983108307b57e3213b71ed304f601a86988e69eeb91c553c5a873b2babe2f02"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/perimeter/sensors_latest.npz",
+      "bytes": 579669,
+      "sha256": "b22f592bb85334032f4a085d4001838bcb7696ebe9dcac5eba0b836f190161b4"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/perimeter/separation_7_6s.jpg",
+      "bytes": 116244,
+      "sha256": "ecd6d9f31acd25f7b921b1b4ee612f9f8fb3f9d207dc46d738910a0fb3889e32"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/perimeter/summary.json",
+      "bytes": 1146,
+      "sha256": "74974ce45af3d0f49aa03992e7c2660430edb27a87977c7d52122f9f5befa0c2"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/validation.json",
+      "bytes": 11733,
+      "sha256": "747cb6c6992a90d9f6419828259eecfd0b1c2056f4339db043b221a0deffc4b1"
+    },
+    {
+      "path": "outputs/collision_clearance_20261114/web_final_check.json",
+      "bytes": 998,
+      "sha256": "1f070acbb4300e30bd6e9672be36c2ab55a6e32196548de088e0e0a831e3f9d7"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/building_corridor/demo.mp4",
+      "bytes": 3284550,
+      "sha256": "d3ff6f765d2d128cadb4fc813ffc156462366b224e4c2701e3a081352518ec11"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/building_corridor/preview.jpg",
+      "bytes": 130988,
+      "sha256": "9ed16db6bba4a73268b13381a91622095c680e045b386b79ceeba8ed863c89e2"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/building_corridor/run_report.md",
+      "bytes": 609,
+      "sha256": "01446125ffbe8db0b1249dc27e1cfd943e0985b5450c560852edae386cc3b5d2"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/building_corridor/scene_layout.json",
+      "bytes": 11191,
+      "sha256": "fe9073578ac11869a4a3eab87e9ff65280875cf736fea250244eb7bd7aac6347"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/building_corridor/sensor_comparison.json",
+      "bytes": 3864,
+      "sha256": "d9b47083c6c9177e758c8ed72d7e165a08b766e71ffe58ed64acef322e4b1347"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/building_corridor/summary.json",
+      "bytes": 828,
+      "sha256": "a9f216b7e04620912a5b411f458205cdbea4a7626efdf5b252a409f7c41c68a5"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/building_rooms/demo.mp4",
+      "bytes": 3268142,
+      "sha256": "048da44ecce2f23c4538dd56d115a84d5355842ad3323f1a4c6c8b5f57e0c7a7"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/building_rooms/preview.jpg",
+      "bytes": 132202,
+      "sha256": "5b48e1815683df2cc397153be30a2812bea41d84065bf59f3ae6633a6f680a0f"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/building_rooms/run_report.md",
+      "bytes": 606,
+      "sha256": "c0a2872df7d3a9a97bf2508fccf500feeda8161267ccbc8a995b1fad0561cd19"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/building_rooms/scene_layout.json",
+      "bytes": 11605,
+      "sha256": "b868231490a156b5e3bb3430c23a900bc72747ce66bb3c8721f63d95e411fac0"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/building_rooms/sensor_comparison.json",
+      "bytes": 3864,
+      "sha256": "d9b47083c6c9177e758c8ed72d7e165a08b766e71ffe58ed64acef322e4b1347"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/building_rooms/summary.json",
+      "bytes": 825,
+      "sha256": "63bc8318f2e8431efbd8b8ececa367a9233a80d83de42f9e120d2b41a80d3816"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/perimeter/demo.mp4",
+      "bytes": 3258567,
+      "sha256": "3b8b02c15b28c4e8e2ae13d778df2c5141acd3eb30bfd0217cd7b3cf19e2d3b9"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/perimeter/preview.jpg",
+      "bytes": 121024,
+      "sha256": "22ae1e9fea85d6f1951bc2fdbe6db5f4d6cfc1a79953034526e8b15db77dd6b6"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/perimeter/run_report.md",
+      "bytes": 601,
+      "sha256": "00a44a3d42b747ca71342cc8e9f024d176737a5863113d40a0ae258baf1d41df"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/perimeter/scene_layout.json",
+      "bytes": 4777,
+      "sha256": "64b4f4aa9f9cd9c289909317140f13d6bdbd95f2160489ebd789a7c1df755477"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/perimeter/sensor_comparison.json",
+      "bytes": 3864,
+      "sha256": "d9b47083c6c9177e758c8ed72d7e165a08b766e71ffe58ed64acef322e4b1347"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/fusion/perimeter/summary.json",
+      "bytes": 820,
+      "sha256": "26694d94c1194e942b22c9a069e8151a2614f9893f48bcfb08892a3eca57efde"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/building_corridor/demo.mp4",
+      "bytes": 2152770,
+      "sha256": "ef7b45a8d0cfed8cba5e198536cc7133c278869ca8158569d577c734736a6304"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/building_corridor/preview.jpg",
+      "bytes": 126751,
+      "sha256": "bba8fe42ba4ddb9fa2ef72f32bb6dfd09cbf94623bbdf015f7436b335f20f7ad"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/building_corridor/run_report.md",
+      "bytes": 610,
+      "sha256": "6ae54d8dcaddf517f0764d5df88490b0a4c34376e159b5995da548244bc72302"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/building_corridor/scene_layout.json",
+      "bytes": 11191,
+      "sha256": "fe9073578ac11869a4a3eab87e9ff65280875cf736fea250244eb7bd7aac6347"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/building_corridor/sensor_comparison.json",
+      "bytes": 3864,
+      "sha256": "d9b47083c6c9177e758c8ed72d7e165a08b766e71ffe58ed64acef322e4b1347"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/building_corridor/summary.json",
+      "bytes": 835,
+      "sha256": "19407f1a04dc1262a8e6ac6640344f9182ae270fe1c3b4273e81301ccd74fce4"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/building_rooms/demo.mp4",
+      "bytes": 2123860,
+      "sha256": "1a3cb125bc07670e7a83dc400243cbd58cbd9e4eaba5792405bf790399f92611"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/building_rooms/preview.jpg",
+      "bytes": 125743,
+      "sha256": "adecaf34fb5c1934e3fcb3c7dc479b2aeca80ebe90cd875cb3a00a4c77dc8c7d"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/building_rooms/run_report.md",
+      "bytes": 607,
+      "sha256": "3dcf04c9750c7361a01191bba4a31f00e2d64358410f4250fae6be1257c02fd2"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/building_rooms/scene_layout.json",
+      "bytes": 11605,
+      "sha256": "b868231490a156b5e3bb3430c23a900bc72747ce66bb3c8721f63d95e411fac0"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/building_rooms/sensor_comparison.json",
+      "bytes": 3864,
+      "sha256": "d9b47083c6c9177e758c8ed72d7e165a08b766e71ffe58ed64acef322e4b1347"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/building_rooms/summary.json",
+      "bytes": 832,
+      "sha256": "cda7347669201a90d5f2bead114483fcf876dd17274599669a6081c0253e40d4"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/perimeter/demo.mp4",
+      "bytes": 1936972,
+      "sha256": "6704fc22ce68561626b07d93723412ab478ee30a5c925cb313c742fcc999f095"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/perimeter/preview.jpg",
+      "bytes": 115188,
+      "sha256": "8799b799f9e5cfac078b2c4e516f2780464f0d1f8df72be215fb486c912416e1"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/perimeter/run_report.md",
+      "bytes": 602,
+      "sha256": "09ea0ee2aeb4dd6e2daf620dc20e5d5907cf1c0806d3cfb21f06a08370bffba9"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/perimeter/scene_layout.json",
+      "bytes": 4777,
+      "sha256": "64b4f4aa9f9cd9c289909317140f13d6bdbd95f2160489ebd789a7c1df755477"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/perimeter/sensor_comparison.json",
+      "bytes": 3864,
+      "sha256": "d9b47083c6c9177e758c8ed72d7e165a08b766e71ffe58ed64acef322e4b1347"
+    },
+    {
+      "path": "outputs/gazebo/20261114_145529/modeling/perimeter/summary.json",
+      "bytes": 827,
+      "sha256": "aa999d745d5d31e29b0bc67ea74a1f05f06fc1b68cc440e47e7169384dc42ba0"
+    },
+    {
+      "path": "outputs/gazebo_handoff_20261114_151121/check.json",
+      "bytes": 4323,
+      "sha256": "a942be9577eca9d5e243716b3284cff8098728209e569677e190470f07de134a"
+    },
+    {
+      "path": "outputs/gazebo_interface_check.json",
+      "bytes": 509,
+      "sha256": "1755969c55623e5c5f28e00e18e432c6b454981ac41edb9af2d1f39bb2594481"
+    },
+    {
+      "path": "outputs/gazebo_ros_interface_check.json",
+      "bytes": 396,
+      "sha256": "17fd117d7e2059dd02829890e0cf90bf09528398451e9190bcacc656c246e443"
+    },
+    {
+      "path": "outputs/gazebo_route_rooms_20261114/demo.mp4",
+      "bytes": 14149927,
+      "sha256": "fe179f4ed277b38b78b9c20d0375ddd951dd988facff73ff4cecd937a7900ab3"
+    },
+    {
+      "path": "outputs/gazebo_route_rooms_20261114/route_validation.json",
+      "bytes": 434,
+      "sha256": "a9a12a2125d230e1893ff8ed3d05cc120abb1a715a4c08ec513974a72f0a1ea7"
+    },
+    {
+      "path": "outputs/gazebo_validation.json",
+      "bytes": 4105,
+      "sha256": "b49407caa185021ae6e685d62d13ee6468116bac71bffaed6e4b7f8011bb6d2b"
+    },
+    {
+      "path": "outputs/real_sensor_checks/driver_parameters_driverenv_20261114_1541.json",
+      "bytes": 11723,
+      "sha256": "510fe33a8fa7ba1751bb5d08417ddc84ab4375d65a01da8acd272ebc1cabac95"
+    },
+    {
+      "path": "outputs/real_sensor_checks/source_probe_robot_driverenv_20261114_1541.json",
+      "bytes": 43036,
+      "sha256": "a69848346b472854f4aa494377060c3b3f9580bda8f278df1a287bd1f895c435"
+    },
+    {
+      "path": "outputs/real_sensor_checks/source_probe_wired_spdp_20261114.json",
+      "bytes": 42966,
+      "sha256": "dcc4093534e10a180dc5021e1ff0a944d017a7ce667bd7c36c75c25abc5ef914"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_corridor/config.json",
+      "bytes": 4352,
+      "sha256": "888a47d45229119e502b7bd7ebc183ae6704c7fc561ce4147e6fd356bc620eda"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_corridor/demo.mp4",
+      "bytes": 1840787,
+      "sha256": "b853c6df9b4a8fcc0787614cb1b241bc2418937cb6e27f7ec40ab7eccf2e954b"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_corridor/environment.json",
+      "bytes": 752,
+      "sha256": "b2f1d3706765f10be83b6e4454d7b79c3bc4b50db794ecc0bfcc71fa408711c5"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_corridor/preview.jpg",
+      "bytes": 133167,
+      "sha256": "807dc180903f8a7c6dea61fc59f0d3ed15e17878bc1c6546c5a63bfcd2343613"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_corridor/run_report.md",
+      "bytes": 607,
+      "sha256": "9685966ddefb5053d86072372b1312b0d8a9814a05c2dc6913f3133912110fb9"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_corridor/scene_layout.json",
+      "bytes": 11191,
+      "sha256": "fe9073578ac11869a4a3eab87e9ff65280875cf736fea250244eb7bd7aac6347"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_corridor/sensor_comparison.json",
+      "bytes": 10573,
+      "sha256": "a4d89bf1b8a7bffac0105fbc89d7fb139350d1e7a68e0e4218b7a0a85675b99a"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_corridor/sensors_latest.npz",
+      "bytes": 766783,
+      "sha256": "3405cc4018daa1622f3269bfa2afed8e7965d44a6ee4ad1d6568b112ca90d535"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_corridor/summary.json",
+      "bytes": 827,
+      "sha256": "ad1de3e6b96615bb41ed0cc7a9fc50f651de10002bfa7146762daf7aaf5183f0"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_rooms/config.json",
+      "bytes": 4352,
+      "sha256": "888a47d45229119e502b7bd7ebc183ae6704c7fc561ce4147e6fd356bc620eda"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_rooms/demo.mp4",
+      "bytes": 1849165,
+      "sha256": "70fc19e8d919a61d52226834a6df08e06e38de3fa0ebb0a34001174aa73f4f7a"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_rooms/environment.json",
+      "bytes": 752,
+      "sha256": "b2f1d3706765f10be83b6e4454d7b79c3bc4b50db794ecc0bfcc71fa408711c5"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_rooms/preview.jpg",
+      "bytes": 133828,
+      "sha256": "131a80792e80dcb995f99bf70ba9ded0774807f79e1fbe796651f60031c51625"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_rooms/run_report.md",
+      "bytes": 604,
+      "sha256": "b66ea170603d6575008d06cd33eea34d84c4d7e4398e8be6097e29adeb6abd46"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_rooms/scene_layout.json",
+      "bytes": 11605,
+      "sha256": "b868231490a156b5e3bb3430c23a900bc72747ce66bb3c8721f63d95e411fac0"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_rooms/sensor_comparison.json",
+      "bytes": 10573,
+      "sha256": "a4d89bf1b8a7bffac0105fbc89d7fb139350d1e7a68e0e4218b7a0a85675b99a"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_rooms/sensors_latest.npz",
+      "bytes": 786429,
+      "sha256": "ca245029ee01eee7cad0d450bebe297be0f0b5d8aecdac70b359578c8f1a830d"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_rooms/summary.json",
+      "bytes": 823,
+      "sha256": "c51a2f26895e9f5abd176a23f1d3487f639009ca39b332c788303ed5a28b2a4c"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/perimeter/config.json",
+      "bytes": 4352,
+      "sha256": "888a47d45229119e502b7bd7ebc183ae6704c7fc561ce4147e6fd356bc620eda"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/perimeter/demo.mp4",
+      "bytes": 1781958,
+      "sha256": "a05f4cd206c1cd53ecde70a2687778a55062c93e96a96954a4420e4f5e9beee4"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/perimeter/environment.json",
+      "bytes": 752,
+      "sha256": "b2f1d3706765f10be83b6e4454d7b79c3bc4b50db794ecc0bfcc71fa408711c5"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/perimeter/preview.jpg",
+      "bytes": 121922,
+      "sha256": "6cc62e0cf956dbadc7cdeb9809608ffdd8fbf16b813809d914f6272f0a40c1ce"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/perimeter/run_report.md",
+      "bytes": 599,
+      "sha256": "208ea03375b7797e6a5986353712ab8e325d54fdad02d1ef58fcc60c9ea043ac"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/perimeter/scene_layout.json",
+      "bytes": 4777,
+      "sha256": "64b4f4aa9f9cd9c289909317140f13d6bdbd95f2160489ebd789a7c1df755477"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/perimeter/sensor_comparison.json",
+      "bytes": 10573,
+      "sha256": "a4d89bf1b8a7bffac0105fbc89d7fb139350d1e7a68e0e4218b7a0a85675b99a"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/perimeter/sensors_latest.npz",
+      "bytes": 560771,
+      "sha256": "3a707af89782d50b2d4e683090bbadab87bdce9c99e0128a53016807437feb70"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/fusion/perimeter/summary.json",
+      "bytes": 819,
+      "sha256": "104e1525f1f57c2a41e3deedb96f2a2f7cf88ddd39bc3b06cffe65b9ed685a20"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_corridor/config.json",
+      "bytes": 4352,
+      "sha256": "888a47d45229119e502b7bd7ebc183ae6704c7fc561ce4147e6fd356bc620eda"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_corridor/demo.mp4",
+      "bytes": 1238435,
+      "sha256": "031a5099287b15f96bc471a286a1c01104c2ef1bdfcfd0fcfbd3ee7584f2706e"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_corridor/environment.json",
+      "bytes": 806,
+      "sha256": "d9dfac97d78bd53a0617bedf84a92b637a9c4df4ea26337d28e9b70eda181f18"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_corridor/map.png",
+      "bytes": 1954,
+      "sha256": "1e78f688fe3b2d0642c2ef12e8925eb1fd0b7a5f4bfcc0493cd9f650af2747a8"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_corridor/occupancy.npy",
+      "bytes": 12308,
+      "sha256": "5091f3b90427f980a88376529ba7f29f495bec1270e4b34a56fa8ff71d588e5e"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_corridor/preview.jpg",
+      "bytes": 133304,
+      "sha256": "6bf5ac383968a6ec59a87714c115d5d961326a93c287576f2359603c048d56d2"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_corridor/run_report.md",
+      "bytes": 608,
+      "sha256": "ca622ab261fde257cf9f83e9533f5b5b3ff4e80e3c8f1c110a7ef70b78bb6ed3"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_corridor/scene_layout.json",
+      "bytes": 11191,
+      "sha256": "fe9073578ac11869a4a3eab87e9ff65280875cf736fea250244eb7bd7aac6347"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_corridor/sensor_comparison.json",
+      "bytes": 10573,
+      "sha256": "a4d89bf1b8a7bffac0105fbc89d7fb139350d1e7a68e0e4218b7a0a85675b99a"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_corridor/sensors_latest.npz",
+      "bytes": 766752,
+      "sha256": "d5571b88bde6f75d7ae02b3b76064021cdf271738add883c1aeeed1d3644cf4c"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_corridor/summary.json",
+      "bytes": 834,
+      "sha256": "b3744c8ce052d753edf3a94a95b44fb14fb08fd559cdbd203e4087133e29ed06"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_rooms/config.json",
+      "bytes": 4352,
+      "sha256": "888a47d45229119e502b7bd7ebc183ae6704c7fc561ce4147e6fd356bc620eda"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_rooms/demo.mp4",
+      "bytes": 1253502,
+      "sha256": "d55ea52424d28f45e287a2f7d5efc696a3ae9cf2650969c51c5c7ba02563f952"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_rooms/environment.json",
+      "bytes": 806,
+      "sha256": "d9dfac97d78bd53a0617bedf84a92b637a9c4df4ea26337d28e9b70eda181f18"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_rooms/map.png",
+      "bytes": 2235,
+      "sha256": "3e4b36e0a4869842d8b988e25b18cc3cc03d3bbcc44c086859504a5759348ddf"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_rooms/occupancy.npy",
+      "bytes": 12308,
+      "sha256": "d1baed36aea4d1e470d4cfc78686c75aa3b46142d8f4e26b651fe42c697eb50e"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_rooms/preview.jpg",
+      "bytes": 132722,
+      "sha256": "06265e499d8ac3ad9fe9dc7e6098962283405f83424a1511ca68ce295fff4c93"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_rooms/run_report.md",
+      "bytes": 605,
+      "sha256": "b2452a6910b4dbac06166ecb89c9fb350c193650ebe37346a97f076e71f2b789"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_rooms/scene_layout.json",
+      "bytes": 11605,
+      "sha256": "b868231490a156b5e3bb3430c23a900bc72747ce66bb3c8721f63d95e411fac0"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_rooms/sensor_comparison.json",
+      "bytes": 10573,
+      "sha256": "a4d89bf1b8a7bffac0105fbc89d7fb139350d1e7a68e0e4218b7a0a85675b99a"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_rooms/sensors_latest.npz",
+      "bytes": 786458,
+      "sha256": "650b1635ac18b07f8049d27eaeb84e7c51d7d62f99d29abd3d58774c734bb48d"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_rooms/summary.json",
+      "bytes": 830,
+      "sha256": "8a8e04453b21c9a2146be9abb836dabd928ac38c641047bd8b72ef39ae62ff0b"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/perimeter/config.json",
+      "bytes": 4352,
+      "sha256": "888a47d45229119e502b7bd7ebc183ae6704c7fc561ce4147e6fd356bc620eda"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/perimeter/demo.mp4",
+      "bytes": 1113477,
+      "sha256": "af817959115921681809809db851d641e51590a79a8dc5c54646b83e726435a6"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/perimeter/environment.json",
+      "bytes": 806,
+      "sha256": "d9dfac97d78bd53a0617bedf84a92b637a9c4df4ea26337d28e9b70eda181f18"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/perimeter/map.png",
+      "bytes": 1817,
+      "sha256": "9e03b5053ea182fc7391db0831f39d5508c4fd8813334ff1ed6227e93a8a6898"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/perimeter/occupancy.npy",
+      "bytes": 12308,
+      "sha256": "6cef0302ceed1e1066fed26b92b72dd61ad1779019b9fcd99030787f813f3c1b"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/perimeter/preview.jpg",
+      "bytes": 124318,
+      "sha256": "d8a753494084b4d4ecce94b0fb8bcd97a0f962745854f3084a41a6f045bcf384"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/perimeter/run_report.md",
+      "bytes": 600,
+      "sha256": "bb8f779d072f21ba449c5c936fa0644510721472d5977b4fd4ca8b5cf107a106"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/perimeter/scene_layout.json",
+      "bytes": 4777,
+      "sha256": "64b4f4aa9f9cd9c289909317140f13d6bdbd95f2160489ebd789a7c1df755477"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/perimeter/sensor_comparison.json",
+      "bytes": 10573,
+      "sha256": "a4d89bf1b8a7bffac0105fbc89d7fb139350d1e7a68e0e4218b7a0a85675b99a"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/perimeter/sensors_latest.npz",
+      "bytes": 560770,
+      "sha256": "11bca695e9311772e557a57643e41190b20c06b6ce085c7624f083f95a60f829"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/gazebo_validation/modeling/perimeter/summary.json",
+      "bytes": 826,
+      "sha256": "6f718842260988944dbfefca0daf58bd62b1c28522bdaa6b75316dc2a9215d0b"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/real_projection/00_projection.jpg",
+      "bytes": 63764,
+      "sha256": "5573ba0806814a691aa874f0a01063c9b9fc6d50077c25c60d3151864c1775ec"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/real_projection/report.json",
+      "bytes": 4146,
+      "sha256": "97d3a639e4309e29577395213184b34651673ec3f775e4aff7f1cf3ed322c96c"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/ros_check.json",
+      "bytes": 768,
+      "sha256": "509b642e070de6d71d7bd893cf91f8963f4614d30639a0b0befe5f4283a2578f"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/user_mounting_transform.json",
+      "bytes": 456,
+      "sha256": "bb2346d0e75658093137634495415706842997fd196c8a36dc444b3c366420e3"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/validation.json",
+      "bytes": 4308,
+      "sha256": "8bf59052abbdfa8249fd371b80f61241e1f727a9120e578c32abdc18ee7d6cb6"
+    },
+    {
+      "path": "outputs/sensor_alignment_20261114/web_check.json",
+      "bytes": 1065,
+      "sha256": "684bad4028d70584e97c49380e908fec62e08e605000c83f785034dddec5e7f8"
+    }
+  ]
+}

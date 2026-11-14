@@ -1,0 +1,34 @@
+{
+  "environment": "fusion",
+  "scene": "building_rooms",
+  "module": "fusion",
+  "simulation_seconds": 20.0,
+  "recorded_frames": 101,
+  "metrics": {
+    "frames": 101,
+    "distance_m": 8.414,
+    "min_base_height_m": 0.283,
+    "max_tilt_deg": 5.38,
+    "max_observed_tracks": 5,
+    "fused_detections": 185
+  },
+  "scene_events": 0,
+  "observed_map_cells": 0,
+  "error": null,
+  "map_bounds": [
+    -10.5,
+    10.5,
+    -6.5,
+    6.5
+  ],
+  "map_resolution": 0.15,
+  "physical_sensor_calibration": "not_verified",
+  "engine": "Gazebo Fortress 6",
+  "scene_provenance": {
+    "status": "example",
+    "site": null,
+    "evidence": [],
+    "note": "按用户确认的任务类型构建；尚未取得真实场地尺寸及照片。"
+  },
+  "scene_sha256": "b704754a42e93dd2b1be40798f7aba44b266a5765382bd8f28a742c876aaeef3"
+}

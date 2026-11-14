@@ -1,0 +1,29 @@
+# 单位：米、度、秒；外参均相对 Go2 base。安装尺寸待实机测量后校准。
+camera:
+  model: RealSense D435i (ideal aligned RGB-D approximation)
+  width: 640
+  height: 360
+  vertical_fov_deg: 43.0
+  position: [0.32, 0.0, 0.10]
+  rpy_deg: [0.0, 0.0, 0.0]
+  near: 0.15
+  far: 20.0
+  depth_noise_std: 0.008
+lidar:
+  model: Livox MID360 (generic raycast approximation, not exact scanning pattern)
+  position: [0.05, 0.0, 0.20]
+  rpy_deg: [0.0, 0.0, 0.0]
+  horizontal_samples: 360
+  vertical_samples: 24
+  vertical_fov_deg: [-7.0, 52.0]
+  min_range: 0.20
+  max_range: 20.0
+  noise_std: 0.01
+simulation:
+  timestep: 0.005
+  sensor_hz: 10
+  seed: 42
+  robot_speed: 0.45
+mapping:
+  resolution: 0.15
+  bounds: [-10.5, 10.5, -6.5, 6.5]

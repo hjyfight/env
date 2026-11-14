@@ -1,0 +1,20 @@
+{
+  "model": "YOLOv8n-seg",
+  "source_url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n-seg.pt",
+  "source_local": "/home/jyfight/Project/rtabmap_slam/models/yolov8n-seg.pt",
+  "export": {
+    "format": "TorchScript",
+    "imgsz": [
+      640,
+      640
+    ],
+    "ultralytics": "8.3.40",
+    "torch": "2.5.1+cpu",
+    "runtime_torch": "2.6.0+cpu"
+  },
+  "license": "AGPL-3.0",
+  "files": {
+    "yolov8n-seg.pt": "a7cd8f929e1903d78a12a48efecab430209f18dc46cb96c3599a5980c63c423c",
+    "yolov8n-seg.torchscript": "6fd82368aa1676fd0466f41d8f8ce0b7d410d98dde6140fbf35e14e338f6cf75"
+  }
+}

@@ -1,0 +1,71 @@
+# 用户已确认 livox_frame -> camera_link 的安装参数；投影精度尚待实验核验。
+topics:
+  rgb: /camera/color/image_raw
+  color_info: /camera/color/camera_info
+  depth: /camera/depth/image_rect_raw
+  depth_info: /camera/depth/camera_info
+  lidar: /livox/lidar
+  odom: /utlidar/robot_odom
+  map_cloud: /utlidar/cloud_deskewed
+  joints: /lowstate
+  sport: /sportmodestate
+depth_scale: 0.001
+depth_rectified: true
+freshness_seconds: 1.5
+sync_tolerance_seconds: 0.2
+buffer_seconds: 3.0
+display_hz: 6
+max_cloud_points: 80000
+map:
+  resolution: 0.15
+  retain_seconds: 30
+  max_voxels: 30000
+  bounds:
+  - -15
+  - 15
+  - -15
+  - 15
+detector:
+  kind: yolov8_torchscript
+  model: assets/perception/yolov8n-seg.torchscript
+  image_size: 640
+  threads: 2
+  min_score: 0.35
+  iou_threshold: 0.45
+extrinsics:
+- parent: livox_frame
+  child: camera_link
+  translation:
+  - 0.0
+  - -0.12
+  - -0.03
+  rpy_rad:
+  - 0.0
+  - 0.0
+  - -1.5708
+  quaternion_xyzw:
+  - 0.0
+  - 0.0
+  - 0.7071080798594735
+  - -0.7071054825112363
+  source: user_confirmed_2026-11-14
+  axes: camera_link x forward, y left, z up
+  confirmed: true
+  calibrated: false
+  validation: Projection/measurement accuracy not yet validated
+candidate_camera_lidar:
+  translation:
+  - 0.0
+  - -0.12
+  - -0.03
+  rpy:
+  - 0.0
+  - 0.0
+  - -1.5708
+  units:
+  - meters
+  - radians
+  parent: livox_frame
+  child: camera_link
+  confirmed: true
+  calibrated: false

@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(go2_twin LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(ignition-gazebo6 REQUIRED)
+find_package(ignition-transport11 REQUIRED)
+find_package(ignition-msgs8 REQUIRED)
+add_library(go2_twin SHARED TwinSystem.cc)
+target_link_libraries(go2_twin ignition-gazebo6::ignition-gazebo6 ignition-transport11::ignition-transport11 ignition-msgs8::ignition-msgs8)

@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "scene": "building_rooms",
+  "seconds": 150.0,
+  "laps": 1,
+  "waypoints_visited": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "minimum_y": -4.295694374335963,
+  "maximum_y": 4.281332792586715,
+  "metrics": {
+    "frames": 751,
+    "distance_m": 62.085,
+    "min_base_height_m": 0.271,
+    "max_tilt_deg": 5.8,
+    "max_observed_tracks": 5,
+    "fused_detections": 609
+  }
+}

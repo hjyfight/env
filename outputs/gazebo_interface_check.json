@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "concurrent_environments": 2,
+  "scenes_per_environment": 3,
+  "checks": [
+    "distinct profiles/pages/ports",
+    "independent pause/time",
+    "independent scene switching",
+    "fixed module boundary",
+    "separate output roots",
+    "required artifacts"
+  ],
+  "recordings": {
+    "fusion": "/home/jyfight/virtual_env/outputs/fusion/20261114_145833_450012_building_rooms",
+    "modeling": "/home/jyfight/virtual_env/outputs/modeling/20261114_145847_455293_building_rooms"
+  }
+}

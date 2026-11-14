@@ -1,0 +1,449 @@
+{
+  "status": "passed",
+  "engine": "Gazebo Fortress 6",
+  "scope": "Three maps with unchanged robot routes; conservative simulator-pose clearance, not sensor-based autonomous avoidance",
+  "results": [
+    {
+      "environment": "fusion",
+      "scene": "perimeter",
+      "status": "passed",
+      "seconds": 130.145,
+      "frames": 785,
+      "distance_m": 58.014,
+      "min_base_height_m": 0.257,
+      "max_tilt_deg": 4.31,
+      "max_observed_tracks": 5,
+      "fused_detections": 581,
+      "scene_events": 0,
+      "observed_map_cells": 0,
+      "position_error_p95_m": 0.3942,
+      "actor_displacement_m": [
+        0.9,
+        1.0343,
+        0.9976,
+        1.4134,
+        1.1663
+      ],
+      "simultaneous_five_target_fusion": false,
+      "sync_error_max_seconds": 0.05000000000000071,
+      "output": "outputs/collision_clearance_20261114/perimeter",
+      "laps": 1,
+      "recorded_frames": 785,
+      "separation": {
+        "enabled": true,
+        "source": "Simulator entity poses; scenario guard, not sensor-based autonomous avoidance",
+        "checked_physics_steps": 26060,
+        "minimum_robot_actor_clearance_m": 0.35496996170362993,
+        "minimum_actor_actor_clearance_m": 0.5776668795082843,
+        "stop_clearance_m": 0.2
+      },
+      "planned_separation": {
+        "method": "All-phase axis-aligned path bounds plus conservative body radii and robot tracking allowance",
+        "minimum_robot_route_clearance_m": 0.2999999999999996,
+        "minimum_actor_clearance_m": 0.5299999999999999,
+        "robot_route": [
+          {
+            "actor": "person_1",
+            "clearance_m": 0.32999999999999985
+          },
+          {
+            "actor": "person_2",
+            "clearance_m": 0.32999999999999985
+          },
+          {
+            "actor": "person_3",
+            "clearance_m": 0.32999999999999985
+          },
+          {
+            "actor": "cart_1",
+            "clearance_m": 0.2999999999999996
+          },
+          {
+            "actor": "cart_2",
+            "clearance_m": 0.2999999999999996
+          }
+        ],
+        "actor_pairs": [
+          {
+            "actors": [
+              "person_1",
+              "person_2"
+            ],
+            "clearance_m": 1.1
+          },
+          {
+            "actors": [
+              "person_1",
+              "person_3"
+            ],
+            "clearance_m": 3.9499999999999997
+          },
+          {
+            "actors": [
+              "person_1",
+              "cart_1"
+            ],
+            "clearance_m": 0.5299999999999999
+          },
+          {
+            "actors": [
+              "person_1",
+              "cart_2"
+            ],
+            "clearance_m": 2.712362625409996
+          },
+          {
+            "actors": [
+              "person_2",
+              "person_3"
+            ],
+            "clearance_m": 1.0499999999999994
+          },
+          {
+            "actors": [
+              "person_2",
+              "cart_1"
+            ],
+            "clearance_m": 1.743120866207085
+          },
+          {
+            "actors": [
+              "person_2",
+              "cart_2"
+            ],
+            "clearance_m": 0.5969001260585635
+          },
+          {
+            "actors": [
+              "person_3",
+              "cart_1"
+            ],
+            "clearance_m": 4.360404880986007
+          },
+          {
+            "actors": [
+              "person_3",
+              "cart_2"
+            ],
+            "clearance_m": 0.5299999999999999
+          },
+          {
+            "actors": [
+              "cart_1",
+              "cart_2"
+            ],
+            "clearance_m": 2.5999999999999996
+          }
+        ]
+      },
+      "closest_waypoints_m": [
+        0.0,
+        0.3262434906813614,
+        0.3383396907585258,
+        0.37693891862819956
+      ],
+      "visited_y_range_m": [
+        -2.8226084419966573,
+        2.73251994467729
+      ]
+    },
+    {
+      "environment": "modeling",
+      "scene": "building_corridor",
+      "status": "passed",
+      "seconds": 130.145,
+      "frames": 785,
+      "distance_m": 58.014,
+      "min_base_height_m": 0.257,
+      "max_tilt_deg": 4.31,
+      "max_observed_tracks": 5,
+      "fused_detections": 580,
+      "scene_events": 108,
+      "observed_map_cells": 9722,
+      "position_error_p95_m": 0.4025,
+      "actor_displacement_m": [
+        0.9,
+        1.0343,
+        0.9976,
+        1.4134,
+        1.1663
+      ],
+      "simultaneous_five_target_fusion": false,
+      "sync_error_max_seconds": 0.05000000000000071,
+      "output": "outputs/collision_clearance_20261114/building_corridor",
+      "laps": 1,
+      "recorded_frames": 785,
+      "separation": {
+        "enabled": true,
+        "source": "Simulator entity poses; scenario guard, not sensor-based autonomous avoidance",
+        "checked_physics_steps": 26061,
+        "minimum_robot_actor_clearance_m": 0.35496996170362993,
+        "minimum_actor_actor_clearance_m": 0.5776668795082843,
+        "stop_clearance_m": 0.2
+      },
+      "planned_separation": {
+        "method": "All-phase axis-aligned path bounds plus conservative body radii and robot tracking allowance",
+        "minimum_robot_route_clearance_m": 0.2999999999999996,
+        "minimum_actor_clearance_m": 0.5299999999999999,
+        "robot_route": [
+          {
+            "actor": "person_1",
+            "clearance_m": 0.32999999999999985
+          },
+          {
+            "actor": "person_2",
+            "clearance_m": 0.32999999999999985
+          },
+          {
+            "actor": "person_3",
+            "clearance_m": 0.32999999999999985
+          },
+          {
+            "actor": "cart_1",
+            "clearance_m": 0.2999999999999996
+          },
+          {
+            "actor": "cart_2",
+            "clearance_m": 0.2999999999999996
+          }
+        ],
+        "actor_pairs": [
+          {
+            "actors": [
+              "person_1",
+              "person_2"
+            ],
+            "clearance_m": 1.1
+          },
+          {
+            "actors": [
+              "person_1",
+              "person_3"
+            ],
+            "clearance_m": 3.9499999999999997
+          },
+          {
+            "actors": [
+              "person_1",
+              "cart_1"
+            ],
+            "clearance_m": 0.5299999999999999
+          },
+          {
+            "actors": [
+              "person_1",
+              "cart_2"
+            ],
+            "clearance_m": 2.712362625409996
+          },
+          {
+            "actors": [
+              "person_2",
+              "person_3"
+            ],
+            "clearance_m": 1.0499999999999994
+          },
+          {
+            "actors": [
+              "person_2",
+              "cart_1"
+            ],
+            "clearance_m": 1.743120866207085
+          },
+          {
+            "actors": [
+              "person_2",
+              "cart_2"
+            ],
+            "clearance_m": 0.5969001260585635
+          },
+          {
+            "actors": [
+              "person_3",
+              "cart_1"
+            ],
+            "clearance_m": 4.360404880986007
+          },
+          {
+            "actors": [
+              "person_3",
+              "cart_2"
+            ],
+            "clearance_m": 0.5299999999999999
+          },
+          {
+            "actors": [
+              "cart_1",
+              "cart_2"
+            ],
+            "clearance_m": 2.5999999999999996
+          }
+        ]
+      },
+      "closest_waypoints_m": [
+        0.0,
+        0.3262434906813614,
+        0.3383396907585258,
+        0.37693891862819956
+      ],
+      "visited_y_range_m": [
+        -2.8226084419966573,
+        2.73251994467729
+      ]
+    },
+    {
+      "environment": "modeling",
+      "scene": "building_rooms",
+      "status": "passed",
+      "seconds": 170.15,
+      "frames": 1026,
+      "distance_m": 70.964,
+      "min_base_height_m": 0.268,
+      "max_tilt_deg": 6.28,
+      "max_observed_tracks": 5,
+      "fused_detections": 866,
+      "scene_events": 178,
+      "observed_map_cells": 9998,
+      "position_error_p95_m": 0.4106,
+      "actor_displacement_m": [
+        0.9,
+        1.0343,
+        0.9976,
+        1.4134,
+        1.1663
+      ],
+      "simultaneous_five_target_fusion": false,
+      "sync_error_max_seconds": 0.05000000000001137,
+      "output": "outputs/collision_clearance_20261114/building_rooms",
+      "laps": 1,
+      "recorded_frames": 1026,
+      "separation": {
+        "enabled": true,
+        "source": "Simulator entity poses; scenario guard, not sensor-based autonomous avoidance",
+        "checked_physics_steps": 34052,
+        "minimum_robot_actor_clearance_m": 0.5239191080526073,
+        "minimum_actor_actor_clearance_m": 0.5776668795082843,
+        "stop_clearance_m": 0.2
+      },
+      "planned_separation": {
+        "method": "All-phase axis-aligned path bounds plus conservative body radii and robot tracking allowance",
+        "minimum_robot_route_clearance_m": 0.2999999999999996,
+        "minimum_actor_clearance_m": 0.5299999999999999,
+        "robot_route": [
+          {
+            "actor": "person_1",
+            "clearance_m": 0.32999999999999985
+          },
+          {
+            "actor": "person_2",
+            "clearance_m": 0.32999999999999985
+          },
+          {
+            "actor": "person_3",
+            "clearance_m": 0.32999999999999985
+          },
+          {
+            "actor": "cart_1",
+            "clearance_m": 0.2999999999999996
+          },
+          {
+            "actor": "cart_2",
+            "clearance_m": 0.2999999999999996
+          }
+        ],
+        "actor_pairs": [
+          {
+            "actors": [
+              "person_1",
+              "person_2"
+            ],
+            "clearance_m": 1.1
+          },
+          {
+            "actors": [
+              "person_1",
+              "person_3"
+            ],
+            "clearance_m": 3.9499999999999997
+          },
+          {
+            "actors": [
+              "person_1",
+              "cart_1"
+            ],
+            "clearance_m": 0.5299999999999999
+          },
+          {
+            "actors": [
+              "person_1",
+              "cart_2"
+            ],
+            "clearance_m": 2.712362625409996
+          },
+          {
+            "actors": [
+              "person_2",
+              "person_3"
+            ],
+            "clearance_m": 1.0499999999999994
+          },
+          {
+            "actors": [
+              "person_2",
+              "cart_1"
+            ],
+            "clearance_m": 1.743120866207085
+          },
+          {
+            "actors": [
+              "person_2",
+              "cart_2"
+            ],
+            "clearance_m": 0.5969001260585635
+          },
+          {
+            "actors": [
+              "person_3",
+              "cart_1"
+            ],
+            "clearance_m": 4.360404880986007
+          },
+          {
+            "actors": [
+              "person_3",
+              "cart_2"
+            ],
+            "clearance_m": 0.5299999999999999
+          },
+          {
+            "actors": [
+              "cart_1",
+              "cart_2"
+            ],
+            "clearance_m": 2.5999999999999996
+          }
+        ]
+      },
+      "closest_waypoints_m": [
+        0.0,
+        0.32639737324543183,
+        0.4052187610174255,
+        0.32639737324543183,
+        0.3162207139044448,
+        0.3401143303668717,
+        0.33041282999049354,
+        0.42423630071842205,
+        0.33041282999049354,
+        0.3426297938850328
+      ],
+      "visited_y_range_m": [
+        -4.296094634239638,
+        4.280617730216006
+      ]
+    }
+  ],
+  "frontend_javascript_syntax": "passed",
+  "regression_tests": {
+    "passed": 47
+  }
+}

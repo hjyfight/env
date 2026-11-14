@@ -1,0 +1,42 @@
+{
+  "environment": "modeling",
+  "scene": "building_corridor",
+  "module": "mapping",
+  "simulation_seconds": 130.145,
+  "recorded_frames": 785,
+  "metrics": {
+    "frames": 785,
+    "distance_m": 58.014,
+    "min_base_height_m": 0.257,
+    "max_tilt_deg": 4.31,
+    "max_observed_tracks": 5,
+    "fused_detections": 580
+  },
+  "scene_events": 108,
+  "observed_map_cells": 9722,
+  "error": null,
+  "map_bounds": [
+    -10.5,
+    10.5,
+    -6.5,
+    6.5
+  ],
+  "map_resolution": 0.15,
+  "physical_sensor_calibration": "not_verified",
+  "engine": "Gazebo Fortress 6",
+  "scene_provenance": {
+    "status": "example",
+    "site": null,
+    "evidence": [],
+    "note": "按用户确认的任务类型构建；尚未取得真实场地尺寸及照片。"
+  },
+  "scene_sha256": "716d3b01b9ed5ca8799ee18140d1d6aa4fd010ee9839ed02e17cfdd807f888de",
+  "separation": {
+    "enabled": true,
+    "source": "Simulator entity poses; scenario guard, not sensor-based autonomous avoidance",
+    "checked_physics_steps": 26061,
+    "minimum_robot_actor_clearance_m": 0.35496996170362993,
+    "minimum_actor_actor_clearance_m": 0.5776668795082843,
+    "stop_clearance_m": 0.2
+  }
+}

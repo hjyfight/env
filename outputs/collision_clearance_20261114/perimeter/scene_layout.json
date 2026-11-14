@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "id": "perimeter",
+  "name": "周界巡逻",
+  "provenance": {
+    "status": "example",
+    "site": null,
+    "evidence": [],
+    "note": "按用户确认的任务类型构建；尚未取得真实场地尺寸及照片。"
+  },
+  "bounds_m": [
+    -10.5,
+    10.5,
+    -6.5,
+    6.5
+  ],
+  "robot_route_m": [
+    [
+      -7.4,
+      -2.8
+    ],
+    [
+      7.4,
+      -2.8
+    ],
+    [
+      7.4,
+      2.8
+    ],
+    [
+      -7.4,
+      2.8
+    ]
+  ],
+  "geometries": [
+    {
+      "name": "floor",
+      "kind": "plane",
+      "position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        12.0,
+        8.0,
+        0.1
+      ],
+      "rgba": [
+        0.29,
+        0.36,
+        0.28,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "wall_0",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        -5.6,
+        0.65
+      ],
+      "size_m": [
+        10.0,
+        0.12,
+        0.65
+      ],
+      "rgba": [
+        0.38,
+        0.43,
+        0.47,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "wall_1",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        5.6,
+        0.65
+      ],
+      "size_m": [
+        10.0,
+        0.12,
+        0.65
+      ],
+      "rgba": [
+        0.38,
+        0.43,
+        0.47,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "wall_2",
+      "kind": "box",
+      "position_m": [
+        -10.0,
+        0.0,
+        0.65
+      ],
+      "size_m": [
+        0.12,
+        5.6,
+        0.65
+      ],
+      "rgba": [
+        0.38,
+        0.43,
+        0.47,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "wall_3",
+      "kind": "box",
+      "position_m": [
+        10.0,
+        0.0,
+        0.65
+      ],
+      "size_m": [
+        0.12,
+        5.6,
+        0.65
+      ],
+      "rgba": [
+        0.38,
+        0.43,
+        0.47,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "service_building",
+      "kind": "box",
+      "position_m": [
+        0,
+        4.15,
+        1.3
+      ],
+      "size_m": [
+        3.8,
+        1.1,
+        1.3
+      ],
+      "rgba": [
+        0.51,
+        0.57,
+        0.62,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "guard_booth",
+      "kind": "box",
+      "position_m": [
+        -8.6,
+        4.1,
+        1.1
+      ],
+      "size_m": [
+        0.65,
+        0.9,
+        1.1
+      ],
+      "rgba": [
+        0.29,
+        0.4,
+        0.47,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "perimeter_bollard_0",
+      "kind": "box",
+      "position_m": [
+        -5,
+        -4.6,
+        0.55
+      ],
+      "size_m": [
+        0.12,
+        0.12,
+        0.55
+      ],
+      "rgba": [
+        0.87,
+        0.65,
+        0.16,
+        1
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "perimeter_bollard_1",
+      "kind": "box",
+      "position_m": [
+        0,
+        -4.6,
+        0.55
+      ],
+      "size_m": [
+        0.12,
+        0.12,
+        0.55
+      ],
+      "rgba": [
+        0.87,
+        0.65,
+        0.16,
+        1
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "perimeter_bollard_2",
+      "kind": "box",
+      "position_m": [
+        5,
+        -4.6,
+        0.55
+      ],
+      "size_m": [
+        0.12,
+        0.12,
+        0.55
+      ],
+      "rgba": [
+        0.87,
+        0.65,
+        0.16,
+        1
+      ],
+      "role": "fixed_obstacle"
+    }
+  ],
+  "actors": [
+    {
+      "name": "person_1",
+      "kind": "person",
+      "center": [
+        -1.0,
+        0.95
+      ],
+      "radius": [
+        0.45,
+        0.12
+      ],
+      "period": 23.0,
+      "phase": 3.141592653589793
+    },
+    {
+      "name": "person_2",
+      "kind": "person",
+      "center": [
+        1.8,
+        0.95
+      ],
+      "radius": [
+        0.55,
+        0.12
+      ],
+      "period": 29.0,
+      "phase": 0.5
+    },
+    {
+      "name": "person_3",
+      "kind": "person",
+      "center": [
+        4.6,
+        0.95
+      ],
+      "radius": [
+        0.5,
+        0.12
+      ],
+      "period": 25.0,
+      "phase": 0.1
+    },
+    {
+      "name": "cart_1",
+      "kind": "cart",
+      "center": [
+        -1.8,
+        -0.75
+      ],
+      "radius": [
+        0.8,
+        0.1
+      ],
+      "period": 31.0,
+      "phase": 0.7
+    },
+    {
+      "name": "cart_2",
+      "kind": "cart",
+      "center": [
+        3.6,
+        -0.75
+      ],
+      "radius": [
+        0.8,
+        0.1
+      ],
+      "period": 37.0,
+      "phase": 1.1
+    }
+  ],
+  "separation": {
+    "robot_radius_m": 0.8,
+    "actor_radius_m": {
+      "person": 0.35,
+      "cart": 0.6
+    },
+    "robot_tracking_allowance_m": 0.25,
+    "route_clearance_m": 0.3,
+    "actor_clearance_m": 0.35,
+    "stop_clearance_m": 0.2,
+    "description": "Separate moving-target envelopes from each other and from the Go2 route. Distances use conservative horizontal body envelopes; runtime guard uses simulation entity poses only."
+  },
+  "source_file": "/home/jyfight/virtual_env/configs/scenes/perimeter.json",
+  "sha256": "81a0f4781e48f591161200a75f84ec3596b8e45aafc789b8f3aa3e2b722f3c8b",
+  "separation_check": {
+    "method": "All-phase axis-aligned path bounds plus conservative body radii and robot tracking allowance",
+    "minimum_robot_route_clearance_m": 0.2999999999999996,
+    "minimum_actor_clearance_m": 0.5299999999999999,
+    "robot_route": [
+      {
+        "actor": "person_1",
+        "clearance_m": 0.32999999999999985
+      },
+      {
+        "actor": "person_2",
+        "clearance_m": 0.32999999999999985
+      },
+      {
+        "actor": "person_3",
+        "clearance_m": 0.32999999999999985
+      },
+      {
+        "actor": "cart_1",
+        "clearance_m": 0.2999999999999996
+      },
+      {
+        "actor": "cart_2",
+        "clearance_m": 0.2999999999999996
+      }
+    ],
+    "actor_pairs": [
+      {
+        "actors": [
+          "person_1",
+          "person_2"
+        ],
+        "clearance_m": 1.1
+      },
+      {
+        "actors": [
+          "person_1",
+          "person_3"
+        ],
+        "clearance_m": 3.9499999999999997
+      },
+      {
+        "actors": [
+          "person_1",
+          "cart_1"
+        ],
+        "clearance_m": 0.5299999999999999
+      },
+      {
+        "actors": [
+          "person_1",
+          "cart_2"
+        ],
+        "clearance_m": 2.712362625409996
+      },
+      {
+        "actors": [
+          "person_2",
+          "person_3"
+        ],
+        "clearance_m": 1.0499999999999994
+      },
+      {
+        "actors": [
+          "person_2",
+          "cart_1"
+        ],
+        "clearance_m": 1.743120866207085
+      },
+      {
+        "actors": [
+          "person_2",
+          "cart_2"
+        ],
+        "clearance_m": 0.5969001260585635
+      },
+      {
+        "actors": [
+          "person_3",
+          "cart_1"
+        ],
+        "clearance_m": 4.360404880986007
+      },
+      {
+        "actors": [
+          "person_3",
+          "cart_2"
+        ],
+        "clearance_m": 0.5299999999999999
+      },
+      {
+        "actors": [
+          "cart_1",
+          "cart_2"
+        ],
+        "clearance_m": 2.5999999999999996
+      }
+    ]
+  }
+}

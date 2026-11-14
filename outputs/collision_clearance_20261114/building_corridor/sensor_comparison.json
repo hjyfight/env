@@ -1,0 +1,488 @@
+{
+  "overall": "partial_not_calibrated",
+  "source": "outputs/real_sensor_checks/source_probe_wired_spdp_20261114.json",
+  "rows": [
+    {
+      "parameter": "RGB resolution",
+      "simulated": [
+        424,
+        240
+      ],
+      "measured": [
+        424,
+        240
+      ],
+      "status": "matched_record",
+      "note": ""
+    },
+    {
+      "parameter": "RGB intrinsics K",
+      "simulated": [
+        [
+          305.1225280761719,
+          0,
+          215.24105834960938
+        ],
+        [
+          0,
+          305.0332946777344,
+          123.0489501953125
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "measured": [
+        [
+          305.1225280761719,
+          0.0,
+          215.24105834960938
+        ],
+        [
+          0.0,
+          305.0332946777344,
+          123.0489501953125
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "matched_record",
+      "note": "outputs/real_sensor_checks/source_probe_wired_spdp_20261114.json"
+    },
+    {
+      "parameter": "Gazebo CameraInfo K",
+      "simulated": [
+        [
+          305.1225280761719,
+          0.0,
+          215.24105834960938
+        ],
+        [
+          0.0,
+          305.0332946777344,
+          123.0489501953125
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "measured": [
+        [
+          305.1225280761719,
+          0.0,
+          215.24105834960938
+        ],
+        [
+          0.0,
+          305.0332946777344,
+          123.0489501953125
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "runtime_verified",
+      "note": ""
+    },
+    {
+      "parameter": "RGB rate Hz",
+      "simulated": 6,
+      "measured": 6.0,
+      "status": "matched_driver_parameter",
+      "note": "Active RGB profile; receiver frequency and packet loss are separate observations"
+    },
+    {
+      "parameter": "Native RGB measured rate Hz",
+      "simulated": 6.024513005724823,
+      "measured": 6.0,
+      "status": "runtime_observation",
+      "note": ""
+    },
+    {
+      "parameter": "RGB distortion",
+      "simulated": {
+        "model": "plumb_bob",
+        "D": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "measured": {
+        "model": "plumb_bob",
+        "D": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "status": "matched_record",
+      "note": "Ideal pinhole matches the zero distortion coefficients reported by this driver; not a lens-error calibration"
+    },
+    {
+      "parameter": "Raw depth resolution",
+      "simulated": [
+        640,
+        480
+      ],
+      "measured": [
+        640,
+        480
+      ],
+      "status": "matched_record",
+      "note": ""
+    },
+    {
+      "parameter": "Raw depth intrinsics K",
+      "simulated": [
+        [
+          391.4443054199219,
+          0.0,
+          325.62677001953125
+        ],
+        [
+          0.0,
+          391.4443054199219,
+          236.0286102294922
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "measured": [
+        [
+          391.4443054199219,
+          0.0,
+          325.62677001953125
+        ],
+        [
+          0.0,
+          391.4443054199219,
+          236.0286102294922
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "matched_record",
+      "note": ""
+    },
+    {
+      "parameter": "Gazebo raw depth CameraInfo K",
+      "simulated": [
+        [
+          391.4443054199219,
+          0.0,
+          325.62677001953125
+        ],
+        [
+          0.0,
+          391.4443054199219,
+          236.0286102294922
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "measured": [
+        [
+          391.4443054199219,
+          0.0,
+          325.62677001953125
+        ],
+        [
+          0.0,
+          391.4443054199219,
+          236.0286102294922
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "runtime_verified",
+      "note": ""
+    },
+    {
+      "parameter": "Camera internal transforms",
+      "simulated": {
+        "color": {
+          "translation": [
+            -0.00010174128692597151,
+            0.014847438782453537,
+            -9.419807611266151e-05
+          ],
+          "quaternion_xyzw": [
+            0.011059818789362907,
+            0.002581549109891057,
+            -0.00392131507396698,
+            0.999927818775177
+          ]
+        },
+        "depth": {
+          "translation": [
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "measured": {
+        "color": {
+          "translation": [
+            -0.00010174128692597151,
+            0.014847438782453537,
+            -9.419807611266151e-05
+          ],
+          "quaternion_xyzw": [
+            0.011059818789362907,
+            0.002581549109891057,
+            -0.00392131507396698,
+            0.999927818775177
+          ]
+        },
+        "depth": {
+          "translation": [
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "status": "matched_record",
+      "note": ""
+    },
+    {
+      "parameter": "Depth alignment transform",
+      "simulated": [
+        [
+          0.9997246073938272,
+          0.022097794744860018,
+          -0.007899166960656564,
+          0.014840464666428728
+        ],
+        [
+          -0.02213828701447513,
+          0.9997420320259719,
+          -0.005075987455198416,
+          -0.0004233870747177269
+        ],
+        [
+          0.007784961099646755,
+          0.005249463591134502,
+          0.9999559177847204,
+          0.00021682904592453745
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "measured": [
+        [
+          0.9997246073938272,
+          0.022097794744860018,
+          -0.007899166960656564,
+          0.014840464666428728
+        ],
+        [
+          -0.02213828701447513,
+          0.9997420320259719,
+          -0.005075987455198416,
+          -0.0004233870747177269
+        ],
+        [
+          0.007784961099646755,
+          0.005249463591134502,
+          0.9999559177847204,
+          0.00021682904592453745
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "runtime_verified",
+      "note": ""
+    },
+    {
+      "parameter": "Raw depth encoding / scale",
+      "simulated": {
+        "encoding": "16UC1",
+        "metres_per_unit": 0.001
+      },
+      "measured": "16UC1",
+      "status": "encoding_matched_scale_convention",
+      "note": "ROS 16UC1 millimetre convention; device scale not separately queried"
+    },
+    {
+      "parameter": "Depth physical response",
+      "simulated": "ideal rendered raw depth projected into RGB",
+      "measured": null,
+      "status": "approximation",
+      "note": "Stereo failures, holes, exposure and noise have not been calibrated"
+    },
+    {
+      "parameter": "Camera pose relative to base",
+      "simulated": {
+        "position": [
+          0.32,
+          0.0,
+          0.1
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "measured": null,
+      "status": "pending",
+      "note": "Approximate camera_link anchor; requires measured Go2 mounting transform"
+    },
+    {
+      "parameter": "LiDAR pose relative to base",
+      "simulated": {
+        "position": [
+          0.20000000000080956,
+          -4.4078461239660524e-07,
+          0.13
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          90.00021045914971
+        ]
+      },
+      "measured": null,
+      "status": "pending",
+      "note": "Derived from approximate camera anchor and user-confirmed relative mounting transform"
+    },
+    {
+      "parameter": "LiDAR to camera_link mounting",
+      "simulated": {
+        "translation": [
+          -5.293955920339377e-23,
+          -0.12,
+          -0.029999999999999995
+        ],
+        "rotation_matrix": [
+          [
+            -3.673205103305044e-06,
+            0.9999999999932537,
+            0.0
+          ],
+          [
+            -0.9999999999932537,
+            -3.673205103305044e-06,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.9999999999999999
+          ]
+        ]
+      },
+      "measured": {
+        "translation": [
+          0.0,
+          -0.12,
+          -0.03
+        ],
+        "rotation_matrix": [
+          [
+            -3.673205103360555e-06,
+            0.999999999993254,
+            0.0
+          ],
+          [
+            -0.999999999993254,
+            -3.673205103360555e-06,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0000000000000002
+          ]
+        ]
+      },
+      "status": "user_confirmed_config_matched",
+      "note": "Parent livox_frame, child camera_link; metres, radians, x-forward/y-left/z-up. Projection accuracy not yet calibrated."
+    },
+    {
+      "parameter": "LiDAR scan",
+      "simulated": [
+        360,
+        24
+      ],
+      "measured": "Livox MID360 non-repetitive scan",
+      "status": "approximation",
+      "note": "Uniform GPU ray grid; not the Livox scan trajectory"
+    },
+    {
+      "parameter": "LiDAR rate Hz",
+      "simulated": 10,
+      "measured": 10.0,
+      "status": "matched_driver_parameter",
+      "note": "Native sensor rate; fusion/ROS stream selects scans at RGB cadence. Scan pattern/packet details remain approximate."
+    },
+    {
+      "parameter": "Native LiDAR measured rate Hz",
+      "simulated": 10.000768108149627,
+      "measured": 10.0,
+      "status": "runtime_observation",
+      "note": ""
+    },
+    {
+      "parameter": "Sensor timestamp difference seconds",
+      "simulated": 0.045000000000015916,
+      "measured": null,
+      "status": "runtime_observation",
+      "note": ""
+    }
+  ],
+  "missing": [
+    "Measured camera/LiDAR mounting in Go2 base_link",
+    "Experimental validation of user-provided relative extrinsics",
+    "Depth/stereo physical-response calibration",
+    "MID360 scan pattern, point fields and noise validation"
+  ]
+}

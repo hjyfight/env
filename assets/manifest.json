@@ -1,0 +1,117 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/LICENSE",
+    "destination": "assets/unitree_go2/LICENSE",
+    "git_blob_sha1": "b646a94d1e171bc58d5761c1bcaadaa579a4d757"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/README.md",
+    "destination": "assets/unitree_go2/README.md",
+    "git_blob_sha1": "a1c7451dd564861ca2a50625badfe158c189ca36"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/base_0.obj",
+    "destination": "assets/unitree_go2/assets/base_0.obj",
+    "git_blob_sha1": "f2e688236f56bd2738468a213ea61fd2f69baf0b"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/base_1.obj",
+    "destination": "assets/unitree_go2/assets/base_1.obj",
+    "git_blob_sha1": "e9a44eb668902b7f934f8328e4d33c6e38df8db9"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/base_2.obj",
+    "destination": "assets/unitree_go2/assets/base_2.obj",
+    "git_blob_sha1": "bc661591f01c760072cb9f3fb6d80b2545bb1d53"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/base_3.obj",
+    "destination": "assets/unitree_go2/assets/base_3.obj",
+    "git_blob_sha1": "5c98393efeb90c26bef36279e000d738dff8ff9d"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/base_4.obj",
+    "destination": "assets/unitree_go2/assets/base_4.obj",
+    "git_blob_sha1": "1f45bc4fa84604cd8e69124084805104b96be188"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/calf_0.obj",
+    "destination": "assets/unitree_go2/assets/calf_0.obj",
+    "git_blob_sha1": "1d9be4c392ba62a96a07043096d96d0a981fb9e9"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/calf_1.obj",
+    "destination": "assets/unitree_go2/assets/calf_1.obj",
+    "git_blob_sha1": "01197551ce8ad7d7118590f949897c72a57b0e11"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/calf_mirror_0.obj",
+    "destination": "assets/unitree_go2/assets/calf_mirror_0.obj",
+    "git_blob_sha1": "710bbe9ee5190e182e31730acb0e9ec6ed4c87db"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/calf_mirror_1.obj",
+    "destination": "assets/unitree_go2/assets/calf_mirror_1.obj",
+    "git_blob_sha1": "6b27378a4e44d27bf974ec7ba311f5725c4dc2da"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/foot.obj",
+    "destination": "assets/unitree_go2/assets/foot.obj",
+    "git_blob_sha1": "edc559eeb5b385e3df55573074e35ce1ef227a46"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/hip_0.obj",
+    "destination": "assets/unitree_go2/assets/hip_0.obj",
+    "git_blob_sha1": "551f12437a92cf72206aa56dca412c88220b6c4a"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/hip_1.obj",
+    "destination": "assets/unitree_go2/assets/hip_1.obj",
+    "git_blob_sha1": "ed2bebfc4c2febfef45a1c67c40397964a6df6e4"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/thigh_0.obj",
+    "destination": "assets/unitree_go2/assets/thigh_0.obj",
+    "git_blob_sha1": "0b99756ffd7d3391abeff66fc510a1ae7c5a4c8b"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/thigh_1.obj",
+    "destination": "assets/unitree_go2/assets/thigh_1.obj",
+    "git_blob_sha1": "5005be1de988534d0f4b94ec51eaf1ff41ba7970"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/thigh_mirror_0.obj",
+    "destination": "assets/unitree_go2/assets/thigh_mirror_0.obj",
+    "git_blob_sha1": "7c2fd2ce44ed9e4f1d550ca1847c7c9e58f91be1"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/assets/thigh_mirror_1.obj",
+    "destination": "assets/unitree_go2/assets/thigh_mirror_1.obj",
+    "git_blob_sha1": "fb7e0b4963b9889fe6b1127bbca03844163b1bc7"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/370c43965323c0944b433b202aac5058b5f907a9/unitree_go2/go2.xml",
+    "destination": "assets/unitree_go2/go2.xml",
+    "git_blob_sha1": "78657f2a5ba464cab1fbf7a7aebb21579110df34"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/376d42c9b128f963ab08579762d5a216a976ce39/LICENSE",
+    "destination": "assets/rl_sar/LICENSE",
+    "git_blob_sha1": "d6da63e87835f0f96c2da2d2d93923a1bfa4e6b8"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/376d42c9b128f963ab08579762d5a216a976ce39/policy/go2/base.yaml",
+    "destination": "assets/rl_sar/policy/go2/base.yaml",
+    "git_blob_sha1": "913f19700a230e73790a81086f112035e76d7371"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/376d42c9b128f963ab08579762d5a216a976ce39/policy/go2/robot_lab/config.yaml",
+    "destination": "assets/rl_sar/policy/go2/robot_lab/config.yaml",
+    "git_blob_sha1": "fdd28948033f9e958a29e893e3f1a4a2d59a2de0"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/fan-ziqi/rl_sar/376d42c9b128f963ab08579762d5a216a976ce39/policy/go2/robot_lab/policy.pt",
+    "destination": "assets/rl_sar/policy/go2/robot_lab/policy.pt",
+    "git_blob_sha1": "1a4be7f7b56f22282acdbd728917416b69107399"
+  }
+]

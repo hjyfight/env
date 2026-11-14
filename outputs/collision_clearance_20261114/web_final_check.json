@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "pages": [
+    {
+      "port": 8891,
+      "status": "running",
+      "scene": "building_rooms",
+      "simulation_time": 213.645,
+      "separation": {
+        "enabled": true,
+        "source": "Simulator entity poses; scenario guard, not sensor-based autonomous avoidance",
+        "checked_physics_steps": 42748,
+        "minimum_robot_actor_clearance_m": 0.5239191080526073,
+        "minimum_actor_actor_clearance_m": 0.5701804389891582,
+        "stop_clearance_m": 0.2
+      }
+    },
+    {
+      "port": 8892,
+      "status": "running",
+      "scene": "building_corridor",
+      "simulation_time": 16.6,
+      "separation": {
+        "enabled": true,
+        "source": "Simulator entity poses; scenario guard, not sensor-based autonomous avoidance",
+        "checked_physics_steps": 3331,
+        "minimum_robot_actor_clearance_m": 0.6491016527290114,
+        "minimum_actor_actor_clearance_m": 0.5891933549132783,
+        "stop_clearance_m": 0.2
+      }
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "status": "captured",
+  "frames": [
+    {
+      "rgb_stamp": 1794642627.0581658,
+      "depth_stamp": 1794642627.0577848,
+      "lidar_stamp": 1794642627.0888824,
+      "lidar_minus_rgb_seconds": 0.030716657638549805,
+      "depth_minus_rgb_seconds": -0.0003809928894042969,
+      "lidar_points": 19968,
+      "projected_points": 1497,
+      "valid_depth_pairs": 1385,
+      "median_absolute_depth_delta_m": 0.09799068591125604,
+      "p95_absolute_depth_delta_m": 2.042605035994808
+    },
+    {
+      "rgb_stamp": 1794642627.2251945,
+      "depth_stamp": 1794642627.2248135,
+      "lidar_stamp": 1794642627.188852,
+      "lidar_minus_rgb_seconds": -0.03634238243103027,
+      "depth_minus_rgb_seconds": -0.0003809928894042969,
+      "lidar_points": 19872,
+      "projected_points": 1558,
+      "valid_depth_pairs": 1442,
+      "median_absolute_depth_delta_m": 0.12400292900301024,
+      "p95_absolute_depth_delta_m": 2.1479723984356562
+    },
+    {
+      "rgb_stamp": 1794642627.392223,
+      "depth_stamp": 1794642627.3918421,
+      "lidar_stamp": 1794642627.3885708,
+      "lidar_minus_rgb_seconds": -0.0036520957946777344,
+      "depth_minus_rgb_seconds": -0.0003807544708251953,
+      "lidar_points": 20064,
+      "projected_points": 1513,
+      "valid_depth_pairs": 1412,
+      "median_absolute_depth_delta_m": 0.10708525030111793,
+      "p95_absolute_depth_delta_m": 2.0144670971800007
+    },
+    {
+      "rgb_stamp": 1794642627.5592523,
+      "depth_stamp": 1794642627.5588703,
+      "lidar_stamp": 1794642627.588762,
+      "lidar_minus_rgb_seconds": 0.029509782791137695,
+      "depth_minus_rgb_seconds": -0.0003819465637207031,
+      "lidar_points": 19968,
+      "projected_points": 1476,
+      "valid_depth_pairs": 1369,
+      "median_absolute_depth_delta_m": 0.09940521758635645,
+      "p95_absolute_depth_delta_m": 2.0905609532120026
+    },
+    {
+      "rgb_stamp": 1794642627.7262802,
+      "depth_stamp": 1794642627.7258995,
+      "lidar_stamp": 1794642627.6887589,
+      "lidar_minus_rgb_seconds": -0.0375213623046875,
+      "depth_minus_rgb_seconds": -0.0003807544708251953,
+      "lidar_points": 20064,
+      "projected_points": 1491,
+      "valid_depth_pairs": 1366,
+      "median_absolute_depth_delta_m": 0.11945032146153367,
+      "p95_absolute_depth_delta_m": 2.1861641140691463
+    },
+    {
+      "rgb_stamp": 1794642627.8933084,
+      "depth_stamp": 1794642627.8929272,
+      "lidar_stamp": 1794642627.8885772,
+      "lidar_minus_rgb_seconds": -0.004731178283691406,
+      "depth_minus_rgb_seconds": -0.00038123130798339844,
+      "lidar_points": 20160,
+      "projected_points": 1507,
+      "valid_depth_pairs": 1385,
+      "median_absolute_depth_delta_m": 0.12186434374429611,
+      "p95_absolute_depth_delta_m": 2.5123541808798855
+    }
+  ],
+  "missing_transform_frames": [],
+  "interpretation": "Scene projection/depth-consistency diagnostic using user-confirmed mounting. Occlusion and different surfaces affect residuals. This is not an extrinsic calibration accuracy certificate.",
+  "live_sources": {
+    "rgb": {
+      "received": 8,
+      "live": true,
+      "age_seconds": 0.049,
+      "stamp": 1794642628.060335,
+      "frame": "camera_color_optical_frame",
+      "hz": 5.99,
+      "persistent": false,
+      "error": null
+    },
+    "depth": {
+      "received": 8,
+      "live": true,
+      "age_seconds": 0.026,
+      "stamp": 1794642628.2269807,
+      "frame": "camera_depth_optical_frame",
+      "hz": 6.0,
+      "persistent": false,
+      "error": null
+    },
+    "lidar": {
+      "received": 13,
+      "live": true,
+      "age_seconds": 0.081,
+      "stamp": 1794642628.0888107,
+      "frame": "livox_frame",
+      "hz": 10.03,
+      "persistent": false,
+      "error": null
+    },
+    "odom": {
+      "received": 191,
+      "live": true,
+      "age_seconds": 0.006,
+      "stamp": 1794642092.4591753,
+      "frame": "odom",
+      "hz": 149.5,
+      "persistent": false,
+      "error": null
+    },
+    "tf_static": {
+      "received": 1,
+      "live": true,
+      "age_seconds": 1.275,
+      "stamp": null,
+      "frame": "",
+      "hz": 0.0,
+      "persistent": true,
+      "error": null
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "topics": [
+    "/camera/aligned_depth_to_color/image_raw",
+    "/camera/color/camera_info",
+    "/camera/color/image_raw",
+    "/clock",
+    "/joint_states",
+    "/livox/lidar",
+    "/map",
+    "/odom",
+    "/sim/tracks",
+    "/tf",
+    "/tf_static"
+  ],
+  "rgb_shape": [
+    240,
+    424
+  ],
+  "depth_encoding": "32FC1",
+  "lidar_points": 2658,
+  "clock_seconds": 4
+}

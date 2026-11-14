@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "topics": [
+    "/camera/aligned_depth_to_color/image_raw",
+    "/camera/color/camera_info",
+    "/camera/color/image_raw",
+    "/camera/depth/camera_info",
+    "/camera/depth/image_rect_raw",
+    "/clock",
+    "/joint_states",
+    "/livox/lidar",
+    "/map",
+    "/odom",
+    "/sim/tracks",
+    "/tf",
+    "/tf_static"
+  ],
+  "rgb_shape": [
+    240,
+    424
+  ],
+  "depth_encoding": "32FC1",
+  "raw_depth_shape": [
+    480,
+    640
+  ],
+  "raw_depth_encoding": "16UC1",
+  "raw_depth_K": [
+    391.4443054199219,
+    0.0,
+    325.62677001953125,
+    0.0,
+    391.4443054199219,
+    236.0286102294922,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "lidar_camera_stamp_difference_seconds": 0.04999999999999982,
+  "lidar_points": 2745,
+  "clock_seconds": 4
+}

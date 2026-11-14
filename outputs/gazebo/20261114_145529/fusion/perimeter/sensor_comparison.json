@@ -1,0 +1,184 @@
+{
+  "overall": "partial_not_calibrated",
+  "source": "outputs/real_sensor_checks/source_probe.json",
+  "rows": [
+    {
+      "parameter": "RGB resolution",
+      "simulated": [
+        424,
+        240
+      ],
+      "measured": [
+        424,
+        240
+      ],
+      "status": "matched_record",
+      "note": ""
+    },
+    {
+      "parameter": "RGB intrinsics K",
+      "simulated": [
+        [
+          305.1225280761719,
+          0,
+          215.24105834960938
+        ],
+        [
+          0,
+          305.0332946777344,
+          123.0489501953125
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "measured": [
+        [
+          305.1225280761719,
+          0.0,
+          215.24105834960938
+        ],
+        [
+          0.0,
+          305.0332946777344,
+          123.0489501953125
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "matched_record",
+      "note": "outputs/real_sensor_checks/source_probe.json"
+    },
+    {
+      "parameter": "Gazebo CameraInfo K",
+      "simulated": [
+        [
+          305.1225280761719,
+          0.0,
+          215.24105834960938
+        ],
+        [
+          0.0,
+          305.0332946777344,
+          123.0489501953125
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "measured": [
+        [
+          305.1225280761719,
+          0.0,
+          215.24105834960938
+        ],
+        [
+          0.0,
+          305.0332946777344,
+          123.0489501953125
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "status": "runtime_verified",
+      "note": ""
+    },
+    {
+      "parameter": "RGB rate Hz",
+      "simulated": 5,
+      "measured": 5.0,
+      "status": "receiver_reference",
+      "note": "Short workstation reception sample; hardware exposure rate and jitter not calibrated"
+    },
+    {
+      "parameter": "RGB distortion",
+      "simulated": "ideal pinhole",
+      "measured": null,
+      "status": "approximation",
+      "note": "Real distortion coefficients not recorded"
+    },
+    {
+      "parameter": "Depth",
+      "simulated": "ideal depth aligned to RGB",
+      "measured": "raw depth 640x480; separately projected to RGB",
+      "status": "approximation",
+      "note": ""
+    },
+    {
+      "parameter": "Camera pose relative to base",
+      "simulated": {
+        "position": [
+          0.32,
+          0.0,
+          0.1
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "measured": null,
+      "status": "pending",
+      "note": "Requires measured mounting transform"
+    },
+    {
+      "parameter": "LiDAR pose relative to base",
+      "simulated": {
+        "position": [
+          0.05,
+          0.0,
+          0.2
+        ],
+        "rpy_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "measured": null,
+      "status": "pending",
+      "note": "Requires measured mounting transform"
+    },
+    {
+      "parameter": "LiDAR scan",
+      "simulated": [
+        360,
+        24
+      ],
+      "measured": "Livox MID360 non-repetitive scan",
+      "status": "approximation",
+      "note": "Uniform GPU ray grid; not the Livox scan trajectory"
+    },
+    {
+      "parameter": "LiDAR rate Hz",
+      "simulated": 10,
+      "measured": null,
+      "status": "configured",
+      "note": "10 Hz target; exact scan timing and packet aggregation not replicated"
+    },
+    {
+      "parameter": "Sensor timestamp difference seconds",
+      "simulated": 0.0,
+      "measured": null,
+      "status": "runtime_observation",
+      "note": ""
+    }
+  ],
+  "missing": [
+    "Measured scene dimensions/photos",
+    "Camera and LiDAR mounting transforms",
+    "Depth/stereo and distortion model",
+    "MID360 scan timing/noise validation"
+  ]
+}
