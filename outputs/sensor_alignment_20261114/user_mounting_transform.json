@@ -21,5 +21,25 @@
   "axes": "camera_link x forward, y left, z up",
   "confirmed": true,
   "calibrated": false,
-  "validation": "Projection/measurement accuracy not yet validated"
+  "validation": "Projection/measurement accuracy not yet validated",
+  "installation_confirmation": {
+    "confirmed": true,
+    "confirmed_on": "2026-12-08",
+    "source": "user_confirmation",
+    "statement": "用户确认当前相机、雷达及 Go2 机身安装参数与现实安装一致。",
+    "camera_to_base": {
+      "position": [0.32, 0.0, 0.1],
+      "rpy_deg": [0.0, 0.0, 0.0]
+    },
+    "lidar_to_base": {
+      "position": [0.20000000000080956, -4.4078461239660524e-07, 0.13],
+      "rpy_deg": [0.0, 0.0, 90.00021045914971]
+    },
+    "relative_camera_lidar": {
+      "parent": "livox_frame",
+      "child": "camera_link",
+      "translation": [0.0, -0.12, -0.03],
+      "rpy_rad": [0.0, 0.0, -1.5708]
+    }
+  }
 }

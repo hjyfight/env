@@ -4,13 +4,3 @@ __pycache__/
 outputs/
 *.egg-info/
 gazebo/build/
-
-# Local credentials, agent metadata, tools and editor state
-.codex/
-.agents/
-.aws/
-.tools/
-.env
-.env.*
-!.env.example
-*.py[cod]
