@@ -5,28 +5,23 @@
   "subtitle": "静态空间结构 / 固定障碍布局 / 动态目标与时序变化",
   "module": "mapping",
   "port": 8892,
-  "ros_domain_id": 44,
   "default_scene": "building_rooms",
   "scenes": [
-    "perimeter",
-    "building_corridor",
     "building_rooms"
   ],
-  "sensor_config": "configs/sensors_gazebo.yaml",
+  "sensor_config": "configs/sensors.yaml",
   "output_root": "outputs/modeling",
   "primary_view": "map",
   "spatial_view": "map",
   "required_artifacts": [
     "demo.mp4",
+    "telemetry.jsonl",
     "occupancy.npy",
     "map.png",
-    "scene_reference.json",
-    "dynamic_tracks.jsonl",
-    "scene_changes.jsonl",
     "environment.json",
     "summary.json",
     "run_report.md",
     "scene_layout.json"
   ],
-  "engine": "gazebo"
+  "engine": "mujoco"
 }

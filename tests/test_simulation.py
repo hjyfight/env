@@ -4,15 +4,15 @@ from scipy.optimize import linear_sum_assignment
 from go2sim.simulation import Simulation
 from go2sim.world import actor_specs, actor_pose
 
-@pytest.mark.parametrize('scene',['corridor','warehouse','hall'])
-def test_scene_has_five_moving_targets_and_sensor_derived_tracks(scene):
+@pytest.mark.parametrize('scene',['perimeter','building_rooms'])
+def test_scene_has_basic_moving_targets_and_sensor_derived_tracks(scene):
     sim=Simulation(scene)
     try:
         for _ in range(5):
             frame,state,_=sim.tick()
-        assert sim.model.nu==12 and sim.model.nmocap==5
-        assert len(state['tracks'])==5
-        assert state['fused']==5
+        assert sim.model.nu==12 and sim.model.nmocap==2
+        assert len(state['tracks'])==2
+        assert state['fused']==2
         assert len(frame.points)>1000
         assert frame.rgb.shape==(360,640,3)
         assert np.isfinite(frame.depth).all()

@@ -12,7 +12,6 @@ def test_named_environments_have_distinct_identity_and_reject_module_override():
     assert (a.port,b.port)==(8891,8892)
     assert (a.module,b.module)==('fusion','mapping')
     assert a.profile['output_root']!=b.profile['output_root']
-    assert a.profile['ros_domain_id']!=b.profile['ros_domain_id']
     assert a.config==b.config  # Same intended physical sensor arrangement.
     with pytest.raises(SystemExit):parse_args(['--environment','fusion','--module','mapping'])
 
@@ -30,7 +29,7 @@ def test_scene_history_reports_measured_motion_and_cleared_occupancy():
     assert history.last_changes['events'][0]['event']=='lost'
 
 @pytest.mark.parametrize('name',['fusion','modeling'])
-@pytest.mark.parametrize('scene',['corridor','warehouse','hall'])
+@pytest.mark.parametrize('scene',['perimeter','building_rooms'])
 def test_each_environment_records_its_own_outputs_in_all_scenes(tmp_path,name,scene):
     profile=load_environment(name)
     sim=Simulation(scene,profile['module'],environment=profile)
@@ -41,16 +40,16 @@ def test_each_environment_records_its_own_outputs_in_all_scenes(tmp_path,name,sc
             frame,state,images=sim.tick();recorder.write(frame,state,images,sim)
         output=recorder.close(sim);recorder=None
         assert state['environment']['id']==name
-        assert len(state['tracks'])==5 and state['fused']==5
+        assert len(state['tracks'])==2 and state['fused']==2
         for filename in profile['required_artifacts']:
             assert (output/filename).is_file(),filename
         if name=='fusion':
             assert state['changes'] is None and state['map']['observed_cells']==0
             assert not (output/'occupancy.npy').exists()
             observations=json.loads((output/'fusion_results.jsonl').read_text().splitlines()[-1])['observations']
-            assert len(observations)==5 and all(o['source']=='rgbd+lidar' for o in observations)
+            assert len(observations)==2 and all(o['source']=='rgbd+lidar' for o in observations)
         else:
-            assert state['map']['observed_cells']>100 and state['changes']['total_events']>=5
+            assert state['map']['observed_cells']>50 and state['changes']['total_events']>=2
             assert not (output/'fusion_results.jsonl').exists()
             reference=json.loads((output/'scene_reference.json').read_text())
             assert {o['role'] for o in reference['objects']}=={'structure','fixed_obstacle'}

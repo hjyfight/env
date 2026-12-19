@@ -10,17 +10,4 @@ export PYTHONUNBUFFERED=1
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export MUJOCO_GL="${MUJOCO_GL:-egl}"
-if [[ " $* " == *" --ros "* ]]; then
-  if [ -f /opt/ros/humble/setup.bash ]; then
-    source /opt/ros/humble/setup.bash
-  else
-    echo '未找到 ROS 2 Humble：普通演示请去掉 --ros。'
-    exit 1
-  fi
-  export ROS_LOCALHOST_ONLY=1
-  export ROS_DOMAIN_ID=42
-  export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
-  export ROS_LOG_DIR="$PROJECT_DIR/outputs/ros_logs"
-  unset CYCLONEDDS_URI FASTRTPS_DEFAULT_PROFILES_FILE FASTDDS_DEFAULT_PROFILES_FILE
-fi
 exec .venv/bin/python -m go2sim.app "$@"

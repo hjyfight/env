@@ -8,7 +8,7 @@ sys.path.insert(0,str(ROOT))
 from go2sim.simulation import Simulation
 
 results=[]
-for scene in ['corridor','warehouse','hall']:
+for scene in ['perimeter','building_rooms']:
     sim=Simulation(scene,render=False)
     try:
         for _ in range(1400):

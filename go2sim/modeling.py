@@ -30,12 +30,12 @@ class SceneHistory:
             elif np.linalg.norm(pos-prior)>.15:
                 event='moved'
             if event:
-                events.append(dict(time=t,event=event,id=tr['id'],kind=tr['kind'],position=pos.tolist()))
+                events.append(dict(event=event,id=tr['id'],kind=tr['kind'],position=pos.tolist()))
                 self.anchors[tr['id']]=pos
         for identity in list(self.anchors):
             if identity not in ids:
-                events.append(dict(time=t,event='lost',id=identity,position=self.anchors.pop(identity).tolist()))
+                events.append(dict(event='lost',id=identity,position=self.anchors.pop(identity).tolist()))
         self.total_events+=len(events)
         self.recent=(self.recent+events)[-12:]
-        self.last_changes=dict(time=t,new_occupied_cells=added,cleared_cells=cleared,events=events)
+        self.last_changes=dict(new_occupied_cells=added,cleared_cells=cleared,events=events)
         return dict(new_occupied_cells=added,cleared_cells=cleared,total_events=self.total_events,recent_events=self.recent.copy())

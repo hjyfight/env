@@ -10,7 +10,6 @@ from .perception import detect_rgb, fuse, Tracker, annotate
 from .mapping import OccupancyMap
 from .modeling import SceneHistory
 from .layouts import load_scene, scene_summary
-from .separation import SeparationMonitor
 
 class Simulation:
     def __init__(self, scene='corridor', module='all', config=None, render=True, environment=None, scene_directory=None):
@@ -30,7 +29,6 @@ class Simulation:
         initial_yaw = math.atan2(initial_direction[1], initial_direction[0])
         self.data.qpos[3:7] = [math.cos(initial_yaw/2), 0, 0, math.sin(initial_yaw/2)]
         self.actors = self.layout['actors']
-        self.separation=SeparationMonitor(self.layout)
         self.mocap_ids = [self.model.body_mocapid[self.model.body(s['name']).id] for s in self.actors]
         self._update_actors()
         mujoco.mj_forward(self.model, self.data)
@@ -59,7 +57,6 @@ class Simulation:
             yaw = math.atan2(2*(q[0]*q[3]+q[1]*q[2]), 1-2*(q[2]**2+q[3]**2))
             command = self.route.command(self.data.qpos, yaw) if self.data.time > 1 else np.zeros(3)
             self.control.step(command)
-            self.separation.check(self.data.qpos[:2],self.data.mocap_pos[self.mocap_ids])
             height = float(self.data.qpos[2])
             tilt = math.acos(np.clip(1-2*(q[1]**2+q[2]**2), -1, 1))
             self.min_height = min(self.min_height, height); self.max_tilt = max(self.max_tilt, tilt)
@@ -94,15 +91,14 @@ class Simulation:
         # Truth is exposed only as an explicitly labelled evaluation channel.
         truth = [dict(name=s['name'], kind=s['kind'], position=actor_pose(s, frame.time)[0].tolist()) for s in self.actors]
         observations=[dict(kind=d.kind,bbox=d.bbox,position=d.position.tolist() if d.position is not None else None,source=d.source,lidar_points=d.lidar_count,track_id=d.track_id) for d in detections]
-        state = dict(scene=self.scene, scene_name=self.layout['name'], module=self.module, time=frame.time,environment=self.environment,
+        state = dict(scene=self.scene, scene_name=self.layout['name'], module=self.module, environment=self.environment,
             scene_layout=scene_summary(self.layout),
             robot=dict(position=self.data.qpos[:3].tolist(), quaternion=q.tolist(), yaw=yaw, distance=self.distance, trail=self.robot_trail.copy(), route=self.route.points.tolist(), waypoint=self.route.index, laps=self.route.laps),
             tracks=tracks, observations=observations, detections=len(detections), fused=fused_count, point_count=len(frame.points), actor_count=len(self.actors),changes=changes,
             map=dict(bounds=self.mapping.bounds, resolution=self.mapping.resolution, observed_cells=int(self.mapping.observed.sum())),
-            evaluation_truth=truth, sensor=dict(width=frame.rgb.shape[1], height=frame.rgb.shape[0], hz=self.cfg['simulation']['sensor_hz']),
+            evaluation_truth=truth, sensor=dict(width=frame.rgb.shape[1], height=frame.rgb.shape[0]),
             point_preview=frame.points[::max(1, len(frame.points)//1800)].round(3).tolist(),
             metrics=self.metrics())
-        state['separation']=self.separation.status()
         return frame, state, {'overview': overview, 'rgb': frame.rgb, 'fusion': annotate(frame, detections), 'map': self.mapping.image()}
 
     def metrics(self):

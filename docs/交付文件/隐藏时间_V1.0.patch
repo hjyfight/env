@@ -1,0 +1,142 @@
+--- a/web/index.html
++++ b/web/index.html
+@@ -13,7 +13,7 @@
+ <div class="toolbar"><label>场景 <select id="scene"></select></label><button id="pause">暂停</button><button id="reset">重置</button><button id="view">切换全景 / 机载视图</button><button id="record">● 录制数据</button><a href="/sensors">传感器参数与记录 ↗</a></div>
+ <div class="message" id="message" role="alert"></div>
+ <div class="metrics">
+-<div class="metric"><small>仿真时间</small><div class="value"><span id="time">—</span> <small>秒</small></div><small id="engine">正在加载</small></div>
++<div class="metric"><small>运行引擎</small><div class="value" id="engine" style="font-size:20px">正在加载</div><small id="rtf">等待运行状态</small></div>
+ <div class="metric"><small>机器人行程</small><div class="value"><span id="distance">—</span> <small>米</small></div><small id="pose">等待位姿</small></div>
+ <div class="metric"><small>当前跟踪 / 融合观测</small><div class="value" id="counts">—</div><small id="actors">等待目标</small></div>
+ <div class="metric"><small>雷达点数</small><div class="value" id="points">—</div><small id="rate">等待采样</small></div>
+@@ -24,7 +24,7 @@
+ <section class="card" id="mapCard"><div class="cardhead"><b>环境占据地图</b><small id="mapInfo"></small></div><img class="picture" id="map" alt="环境占据地图"><div class="caption" id="changes">等待地图更新</div></section>
+ <section class="card"><div class="cardhead"><b>激光点云与机器人轨迹</b><small>世界坐标</small></div><div class="cloud"><canvas id="cloud" aria-label="可旋转的仿真点云"></canvas><span class="hint">拖动旋转 · 滚轮缩放 · 黄色为机器人</span></div></section>
+ <section class="card"><div class="cardhead"><b>相机深度</b><small>颜色范围 0–12 米</small></div><img class="picture" id="depth" alt="相机深度图"></section>
+-<section class="card"><div class="cardhead"><b>目标跟踪</b><small>位置和速度来自感知结果</small></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>类别</th><th>位置 x/y，米</th><th>速度，米/秒</th></tr></thead><tbody id="tracks"></tbody></table></div><div class="caption" id="output">尚未录制</div></section>
++<section class="card"><div class="cardhead"><b>目标跟踪</b><small>位置和速度来自感知结果</small></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>类别</th><th>位置 x/y，米</th><th>速度，米/秒</th></tr></thead><tbody id="tracks"></tbody></table></div><div class="caption"><span id="output">尚未录制</span> <button id="copyOutput" hidden>复制录制目录</button></div></section>
+ </div>
+ </main>
+ <script>
+@@ -37,6 +37,7 @@
+ async function control(action,extra={}){try{const response=await fetch('/api/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra})});if(!response.ok)throw Error(await response.text());$('message').textContent=''}catch(error){$('message').textContent=error.message}}
+ $('pause').onclick=()=>control(state?.status==='paused'?'resume':'pause');
+ for(const action of ['reset','view','record'])$(action).onclick=()=>control(action);
++$('copyOutput').onclick=async()=>{try{await navigator.clipboard.writeText(state.output||state.last_output);$('message').textContent='录制目录已复制'}catch(error){$('message').textContent='复制失败，请在 outputs 目录中查看录制结果'}};
+ $('scene').onchange=()=>control('scene',{scene:$('scene').value,module:env?.module||state?.module||'all'});
+ const canvas=$('cloud'),ctx=canvas.getContext('2d');
+ canvas.onpointerdown=e=>{pointer=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+@@ -50,13 +51,13 @@
+ for(const p of state.point_preview||[]){const[x,y]=project(p);ctx.fillStyle=`hsl(${160-Math.max(0,Math.min(1,(p[2]+1)/4))*90} 65% 65%)`;ctx.fillRect(x,y,2,2)}
+ line(state.robot?.trail,'#80deb9');if(state.robot?.position){const[x,y]=project(state.robot.position);ctx.fillStyle='#fff1a3';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill()}}
+ function render(s){state=s;$('status').textContent=({starting:'正在加载',running:'仿真运行中',paused:'已暂停',error:'运行异常'})[s.status]||s.status;if(s.status==='error'){$('message').textContent=s.message||'仿真运行异常';return}if(!s.robot)return;
+-$('time').textContent=s.time.toFixed(1);$('engine').textContent=`${s.engine||'仿真'} · 实时倍率 ${s.real_time_factor??'—'}`;
++$('engine').textContent=s.engine||'仿真';$('rtf').textContent=`实时倍率 ${s.real_time_factor??'—'}`;
+ $('distance').textContent=s.robot.distance.toFixed(2);$('pose').textContent=s.robot.position.map(v=>v.toFixed(2)).join(' / ')+' m';
+ $('counts').textContent=`${s.tracks.length} / ${s.fused}`;$('actors').textContent=`场景运动目标 ${s.actor_count} 个`;$('points').textContent=s.point_count.toLocaleString();$('rate').textContent=`相机 ${s.sensor.camera_hz??s.sensor.hz} Hz · 雷达 ${s.sensor.lidar_hz??'—'} Hz`;
+ $('sceneName').textContent=s.scene_name;$('scene').value=s.scene;$('pause').textContent=s.status==='paused'?'继续':'暂停';
+ $('mapInfo').textContent=`已观测 ${s.map.observed_cells.toLocaleString()} 格 · 分辨率 ${s.map.resolution} m`;
+ $('changes').textContent=s.changes?`新增占据 ${s.changes.new_occupied_cells} 格 · 清空 ${s.changes.cleared_cells} 格 · 累计变化事件 ${s.changes.total_events}`:'地图随机器人观测持续更新';
+-$('record').textContent=s.recording?'■ 停止录制':'● 录制数据';$('record').classList.toggle('recording',s.recording);$('output').textContent=s.output||s.last_output||'尚未录制';
++$('record').textContent=s.recording?'■ 停止录制':'● 录制数据';$('record').classList.toggle('recording',s.recording);const hasOutput=Boolean(s.output||s.last_output);$('output').textContent=hasOutput?(s.recording?'录制中 · 结果保存在 outputs 目录':'录制结果已保存到 outputs 目录'):'尚未录制';$('copyOutput').hidden=!hasOutput;
+ const tbody=$('tracks');tbody.replaceChildren();for(const track of s.tracks){const row=tbody.insertRow();for(const value of ['#'+track.id,({person:'行人',cart:'推车'})[track.kind]||track.kind,track.position.map(v=>v.toFixed(2)).join(' / '),Math.hypot(...track.velocity).toFixed(2)])row.insertCell().textContent=value}if(!s.tracks.length){const cell=tbody.insertRow().insertCell();cell.colSpan=4;cell.textContent='当前没有已确认目标'}
+ if(s.seq!==lastSeq){for(const key of ['overview','fusion','map','depth'])$(key).src=`/image/${key}.jpg?s=${s.seq}`;lastSeq=s.seq}draw()}
+ async function poll(){try{const response=await fetch('/api/state');if(!response.ok)throw Error('HTTP '+response.status);render(await response.json())}catch(error){$('status').textContent='连接或数据异常';$('message').textContent=error.message}finally{setTimeout(poll,350)}}poll();
+--- a/web/real.html
++++ b/web/real.html
+@@ -26,19 +26,19 @@
+ <section class="card" id="cloudCard"><div class="cardhead"><b>实际点云</b><div><button class="active" id="rawCloud">MID360 原始</button><button id="mapCloud">里程计累计</button></div></div><div class="cloud"><canvas id="cloud" aria-label="可旋转的实际点云"></canvas><span class="hint">拖动旋转 · 滚轮缩放</span></div><div class="caption" id="cloudFrame">等待点云</div></section>
+ <section class="card" id="depthCard"><div class="cardhead"><b>实际深度</b><small id="depthMode">等待数据</small></div><img class="picture" id="depth" alt="实际深度图"><div class="caption">颜色范围 0–10 米；黑色表示无效深度。对齐由实际相机内参与 D435i 内部 TF 计算。</div></section>
+ <section class="card"><div class="cardhead"><b>输入状态</b><small id="domain">DDS 域 0</small></div><div class="tablewrap"><table><thead><tr><th>来源</th><th>频率</th><th>接收延迟</th><th>坐标系</th><th>状态</th></tr></thead><tbody id="streams"></tbody></table></div></section>
+-<section class="card"><div class="cardhead"><b>坐标、时钟与保存</b><small id="elapsed">0 秒</small></div><div class="details"><div>RGB ↔ 深度：<strong id="depthDelta">等待</strong></div><div>RGB ↔ MID360：<strong id="lidarDelta">等待</strong></div><div>MID360 ↔ 里程计：<strong id="odomDelta">等待</strong></div><div>累计点云：<strong id="mapInfo">等待</strong></div><div>录制目录：<div class="path" id="output"></div></div><div>相机与雷达的相对安装参数由用户确认；实际投影检查和待标定项可在“传感器参数与记录”中查看。</div></div></section>
++<section class="card"><div class="cardhead"><b>坐标、时钟与保存</b></div><div class="details"><div>RGB ↔ 深度：<strong id="depthDelta">等待</strong></div><div>RGB ↔ MID360：<strong id="lidarDelta">等待</strong></div><div>MID360 ↔ 里程计：<strong id="odomDelta">等待</strong></div><div>累计点云：<strong id="mapInfo">等待</strong></div><div>录制目录：<div class="path" id="output"></div><button id="copyOutput" hidden>复制录制目录</button></div><div>相机与雷达的相对安装参数由用户确认；实际投影检查和待标定项可在“传感器参数与记录”中查看。</div></div></section>
+ <section class="card"><div class="cardhead"><b>实际图像检测结果</b><small>位置标注所属坐标系</small></div><div class="tablewrap"><table><thead><tr><th>类别</th><th>置信度</th><th>图像框 x/y/w/h</th><th>空间位置，米</th><th>来源</th></tr></thead><tbody id="observations"></tbody></table></div></section>
+ <section class="card"><div class="cardhead"><b>世界坐标跟踪</b><small id="trackingState">等待坐标与时钟</small></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>类别</th><th>位置 x/y，米</th><th>速度，米/秒</th></tr></thead><tbody id="tracks"></tbody></table></div></section>
+ </div>
+ <div class="footer">本页操作用于本地展示、清空估计和录制。仿真入口：8891 / 8892；实机入口：8991 / 8992。</div>
+ </main><div class="toast hidden" id="toast"></div>
+-<script>
+-window.GO2_ENV = null;
++<script>window.GO2_ENV = null;
+ const env=window.GO2_ENV,$=id=>document.getElementById(id);let state=null,mode='raw',angle=.7,pitch=.7,zoom=22,lastSeq=-1;
+ if(env){document.body.dataset.environment=env.id;$('title').textContent=env.title;document.title=env.short_title}
+ function toast(message){$('toast').textContent=message;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),4000)}
+ async function control(action){try{const r=await fetch('/api/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action})});if(!r.ok)throw Error(await r.text())}catch(e){toast(e.message)}}
+ for(const action of ['view','reset','record'])$(action).onclick=()=>control(action);
++$('copyOutput').onclick=async()=>{try{await navigator.clipboard.writeText(state.output||state.last_output);toast('录制目录已复制')}catch(error){toast('复制失败，请在 outputs/real 目录中查看录制结果')}};
+ const canvas=$('cloud'),ctx=canvas.getContext('2d');let pointer=null;
+ canvas.onpointerdown=e=>{pointer=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(!pointer)return;angle+=(e.clientX-pointer[0])*.008;pitch=Math.max(.1,Math.min(1.5,pitch+(e.clientY-pointer[1])*.008));pointer=[e.clientX,e.clientY];draw()};canvas.onpointerup=()=>pointer=null;canvas.onpointercancel=()=>pointer=null;
+ canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(2,Math.min(100,zoom*Math.exp(e.deltaY*.001)));draw()},{passive:false});window.addEventListener('resize',draw);
+@@ -68,8 +68,8 @@
+ rows('observations',s.observations.map(v=>[v.kind==='person'?'行人':v.kind,v.confidence==null?'—':(v.confidence*100).toFixed(0)+'%',v.bbox.join(' / '),v.position?v.position.map(x=>x.toFixed(2)).join(' / ')+' ['+v.position_frame+']':'未定位',v.source]),'当前图像没有检测结果');
+ rows('tracks',s.tracks.map(v=>['#'+v.id,v.kind,v.position.map(x=>x.toFixed(2)).join(' / '),Math.hypot(...v.velocity).toFixed(2)]),'世界跟踪尚未就绪或当前没有已确认目标');
+ $('trackingState').textContent=s.readiness.world_tracking?'坐标与时钟就绪':'等待坐标与时钟';$('depthDelta').textContent=delta(s.sync.rgb_depth_delta);$('lidarDelta').textContent=delta(s.sync.rgb_lidar_delta);$('odomDelta').textContent=delta(s.sync.lidar_odom_delta);
+-$('mapInfo').textContent=`${s.map.voxel_count.toLocaleString()} 个体素 · ${s.map.frame||'等待坐标'}`;$('elapsed').textContent=s.time.toFixed(1)+' 秒';$('domain').textContent='DDS 域 '+s.ros_domain_id;
+-$('record').textContent=s.recording?'■ 停止录制':'● 录制数据';$('record').classList.toggle('recording',s.recording);$('output').textContent=s.output||s.last_output||'尚未录制';
++$('mapInfo').textContent=`${s.map.voxel_count.toLocaleString()} 个体素 · ${s.map.frame||'等待坐标'}`;$('domain').textContent='DDS 域 '+s.ros_domain_id;
++$('record').textContent=s.recording?'■ 停止录制':'● 录制数据';$('record').classList.toggle('recording',s.recording);const hasOutput=Boolean(s.output||s.last_output);$('output').textContent=hasOutput?(s.recording?'录制中 · 结果保存在 outputs/real 目录':'录制结果已保存到 outputs/real 目录'):'尚未录制';$('copyOutput').hidden=!hasOutput;
+ if(s.seq!==lastSeq){for(const key of ['fusion','depth','overview']){const ok=key==='fusion'?s.readiness.rgb:key==='depth'?s.readiness.depth:true;$(key).style.opacity=ok?'1':'.25';if(ok)$(key).src=`/image/${key}.jpg?s=${s.seq}`}lastSeq=s.seq}draw()}
+ async function poll(){try{const r=await fetch('/api/state');if(!r.ok)throw Error('HTTP '+r.status);render(await r.json())}catch(e){$('status').textContent='连接已断开'}finally{setTimeout(poll,350)}}poll();
+ </script>
+--- a/web/sensors.html
++++ b/web/sensors.html
+@@ -34,8 +34,7 @@
+ <div class="footer">RGB 与深度配置为 6 Hz，MID360 为 10 Hz。仿真按各自时间戳关联，并使用雷达采样时刻的机身位姿；融合及 ROS 输出按相机处理节奏选取雷达帧。</div>
+ </div>
+ </main>
+-<script>
+-const el=id=>document.getElementById(id),fmt=n=>Number(n).toFixed(6).replace(/0+$/,'').replace(/\.$/,''),vec=v=>v.map(fmt).join(', '),size=o=>`${o.width} × ${o.height}`;
++<script>const el=id=>document.getElementById(id),fmt=n=>Number(n).toFixed(6).replace(/0+$/,'').replace(/\.$/,''),vec=v=>v.map(fmt).join(', '),size=o=>`${o.width} × ${o.height}`;
+ function row(label,real,sim,status,pending=false,description=false){const tr=document.createElement('tr');for(const [i,text] of [label,real,sim,status].entries()){const td=document.createElement('td');td.textContent=text;if(i===3)td.className='status'+(pending?' pending':description?' description':'');tr.append(td)}el('parameterRows').append(tr)}
+ function installationMatches(record,c,l,m){
+  const confirmation=record?.installation_confirmation;
+@@ -43,15 +42,16 @@
+  const relative=confirmation?.relative_camera_lidar;
+  const relativeMatched=confirmation?.confirmed===true&&m.confirmed===true&&relative?.parent===m.parent&&relative?.child===m.child&&same(relative?.translation,m.translation)&&same(relative?.rpy_rad,m.rpy_rad);
+  const baseMatched=relativeMatched&&same(confirmation?.camera_to_base?.position,c.position)&&same(confirmation?.camera_to_base?.rpy_deg,c.rpy_deg)&&same(confirmation?.lidar_to_base?.position,l.position)&&same(confirmation?.lidar_to_base?.rpy_deg,l.rpy_deg);
+- return {relativeMatched,baseMatched,date:confirmation?.confirmed_on};
++ return {relativeMatched,baseMatched};
+ }
++function displayRecord(record){return JSON.stringify(record,(key,value)=>/captured|confirmed_on|confirmed_at|timestamp|timezone|^time$|^stamp$|^.*_stamp$|^date$/.test(key)?undefined:typeof value==='string'?value.replace(/20\d{2}-\d{2}-\d{2}(?:[T ][\d:.]+(?:Z|[+-]\d{2}:?\d{2})?)?/g,'[日期已隐藏]').replace(/20\d{6}(?:_\d{6})*/g,'[日期已隐藏]'):value,2)}
+ function render(s){
+  const c=s.simulation_configuration.camera,l=s.simulation_configuration.lidar,r=s.rgb,d=s.depth,m=s.mounting;
+  const installation=installationMatches(s.mounting_record,c,l,m);
+  el('relativeBadge').textContent=installation.relativeMatched?'相机 / 雷达相对安装 · 与实机一致':'相机 / 雷达相对安装 · 用户确认';
+  el('baseBadge').textContent=installation.baseMatched?'Go2 机身安装 · 与实机一致':'Go2 机身安装 · 待确认';el('baseBadge').classList.toggle('pending',!installation.baseMatched);
+- el('installationNote').textContent=installation.baseMatched?`相机、雷达及 Go2 机身安装参数已由用户确认与现实安装一致（${installation.date}）。`:'当前安装参数尚未匹配完整的用户确认记录。';
+- el('captured').textContent=`实机采集：${s.captured_at}（${s.timezone}） · 采样窗口 ${s.measurement_seconds} 秒`;
++ el('installationNote').textContent=installation.baseMatched?'相机、雷达及 Go2 机身安装参数已由用户确认与现实安装一致。':'当前安装参数尚未匹配完整的用户确认记录。';
++ el('captured').textContent='实机参数采集记录 · 内参与采样频率核验';
+  el('rgbValue').textContent=size(r);el('rgbCaption').textContent=`驱动 ${s.driver_camera['rgb_camera.profile']} · 实测 ${r.received_hz} Hz`;
+  el('depthValue').textContent=size(d);el('depthCaption').textContent=`16UC1 · 实测 ${d.received_hz} Hz · 对齐后 ${size(r)}`;
+  el('lidarValue').textContent=`${s.lidar.configured_hz} Hz`;el('lidarCaption').textContent=`${s.lidar.points.toLocaleString()} 点 / 本次采样帧 · ${s.lidar.frame}`;
+@@ -78,12 +78,12 @@
+  row('雷达视场 / 量程','本次采集记录未覆盖完整范围',`水平 360°；垂直 ${l.vertical_fov_deg.join('—')}°；${l.min_range}—${l.max_range} m`,'仿真视场与量程',false,true);
+  row('相机 ↔ 雷达安装',`平移 [${vec(m.translation)}] m；RPY [${vec(m.rpy_rad)}] rad`,'按同一方向与坐标轴接入',installation.relativeMatched?'与实机安装一致（用户确认）':'用户确认的相对安装参数');
+  const baseValues=`相机 XYZ [${vec(c.position)}] m；RPY [${vec(c.rpy_deg)}]°\n雷达 XYZ [${vec(l.position)}] m；RPY [${vec(l.rpy_deg)}]°`;
+- row('Go2 机身安装',installation.baseMatched?`用户确认 ${installation.date}\n${baseValues}`:'尚未匹配用户确认记录',baseValues,installation.baseMatched?'与实机安装一致（用户确认）':'待确认',!installation.baseMatched);
++ row('Go2 机身安装',installation.baseMatched?`用户确认\n${baseValues}`:'尚未匹配用户确认记录',baseValues,installation.baseMatched?'与实机安装一致（用户确认）':'待确认',!installation.baseMatched);
+  el('mounting').textContent=`父坐标系：${m.parent}\n子坐标系：${m.child}\n平移 XYZ：[${vec(m.translation)}] m\n旋转 RPY：[${vec(m.rpy_rad)}] rad\n偏航角：${(m.rpy_rad[2]*180/Math.PI).toFixed(4)}°`;
+  const relation=s.comparison.rows.find(r=>r.parameter==='LiDAR to camera_link mounting');
+- el('transformDetail').textContent=JSON.stringify({相机到雷达:relation?.simulated,机身到相机:{position:c.position,rpy_deg:c.rpy_deg},机身到雷达:{position:l.position,rpy_deg:l.rpy_deg},安装确认:s.mounting_record?.installation_confirmation},null,2);
++ el('transformDetail').textContent=displayRecord({相机到雷达:relation?.simulated,机身到相机:{position:c.position,rpy_deg:c.rpy_deg},机身到雷达:{position:l.position,rpy_deg:l.rpy_deg},安装确认:s.mounting_record?.installation_confirmation});
+  el('intrinsics').textContent=`RGB K\n${r.K.map(vec).join('\n')}\n\n原始深度 K\n${d.K.map(vec).join('\n')}`;
+- el('cameraDetail').textContent=JSON.stringify({rgb:r,raw_depth:d,internal_transforms:c.internal_transforms},null,2);
++ el('cameraDetail').textContent=displayRecord({rgb:r,raw_depth:d,internal_transforms:c.internal_transforms});
+  el('downloads').replaceChildren();for(const item of s.downloads){const a=document.createElement('a');a.href=item.url;a.download=item.id+'.json';a.textContent=item.label+' ↓';el('downloads').append(a)}
+  if(s.projection_image&&s.projection?.frames.length){el('projectionSection').classList.remove('hidden');el('projection').src=s.projection_image;const frames=s.projection.frames,med=frames.map(f=>f.median_absolute_depth_delta_m).filter(v=>v!==null),p95=frames.map(f=>f.p95_absolute_depth_delta_m).filter(v=>v!==null);el('projectionStats').replaceChildren();for(const text of [`采样 ${frames.length} 帧`,`各帧深度差中位数：${Math.min(...med).toFixed(3)}—${Math.max(...med).toFixed(3)} m`,`各帧 P95：${Math.min(...p95).toFixed(3)}—${Math.max(...p95).toFixed(3)} m`]){const span=document.createElement('span');span.textContent=text;el('projectionStats').append(span)}}
+  el('content').classList.remove('hidden');
+--- a/go2sim/recording.py
++++ b/go2sim/recording.py
+@@ -78,9 +78,9 @@
+             canvas[:480,:853]=self.spatial_image(state,images,sim,853,480)
+             canvas[:264,853:]=20
+             canvas[:240,853:]=cv2.resize(images['overview'],(427,240))
+-        lines = [title, state['scene'].upper(), f"Time: {state['time']:.1f}s", f"Robot travel: {state['robot']['distance']:.2f}m", f"Moving actors: {state['actor_count']}", f"Tracks: {len(state['tracks'])}", f"Fused observations: {state['fused']}", f"Lidar points: {state['point_count']}", 'RGB + DEPTH + LIDAR', state.get('engine','MuJoCo')]
++        lines = [title, state['scene'].upper(), f"Robot travel: {state['robot']['distance']:.2f}m", f"Moving actors: {state['actor_count']}", f"Tracks: {len(state['tracks'])}", f"Fused observations: {state['fused']}", f"Lidar points: {state['point_count']}", 'RGB + DEPTH + LIDAR', state.get('engine','MuJoCo')]
+         if sim.module=='mapping':
+-            lines[6]=f"Scene events: {sim.history.total_events}"
++            lines[5]=f"Scene events: {sim.history.total_events}"
+         for i, line in enumerate(lines):
+             cv2.putText(canvas, line, (870, 310+i*35), cv2.FONT_HERSHEY_SIMPLEX, .54, (215, 228, 233), 1, cv2.LINE_AA)
+         self.video.write(cv2.cvtColor(canvas, cv2.COLOR_RGB2BGR))

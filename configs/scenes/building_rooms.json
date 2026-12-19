@@ -726,34 +726,6 @@
       "phase": 3.141592653589793
     },
     {
-      "name": "person_2",
-      "kind": "person",
-      "center": [
-        1.8,
-        0.95
-      ],
-      "radius": [
-        0.55,
-        0.12
-      ],
-      "period": 29.0,
-      "phase": 0.5
-    },
-    {
-      "name": "person_3",
-      "kind": "person",
-      "center": [
-        4.6,
-        0.95
-      ],
-      "radius": [
-        0.5,
-        0.12
-      ],
-      "period": 25.0,
-      "phase": 0.1
-    },
-    {
       "name": "cart_1",
       "kind": "cart",
       "center": [
@@ -766,32 +738,6 @@
       ],
       "period": 31.0,
       "phase": 0.7
-    },
-    {
-      "name": "cart_2",
-      "kind": "cart",
-      "center": [
-        3.6,
-        -0.75
-      ],
-      "radius": [
-        0.8,
-        0.1
-      ],
-      "period": 37.0,
-      "phase": 1.1
     }
-  ],
-  "separation": {
-    "robot_radius_m": 0.8,
-    "actor_radius_m": {
-      "person": 0.35,
-      "cart": 0.6
-    },
-    "robot_tracking_allowance_m": 0.25,
-    "route_clearance_m": 0.3,
-    "actor_clearance_m": 0.35,
-    "stop_clearance_m": 0.2,
-    "description": "Separate moving-target envelopes from each other and from the Go2 route. Distances use conservative horizontal body envelopes; runtime guard uses simulation entity poses only."
-  }
+  ]
 }

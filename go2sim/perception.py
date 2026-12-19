@@ -1,8 +1,4 @@
-"""RGB-only baseline detection, depth/lidar association and Kalman tracking.
-
-No simulator target names, geometry IDs, true actor poses or prescribed routes
-are accepted by this module. Colours encode class only, never target identity.
-"""
+"""RGB-only baseline detection, depth/lidar association and basic tracking."""
 from dataclasses import dataclass, field
 import cv2
 import numpy as np
@@ -56,7 +52,6 @@ def fuse(frame, detections):
         det.lidar_count = len(indices)
         if len(indices) >= 2:
             lidar_position = np.median(frame.points[indices], axis=0)
-            # Approximate variances include surface sampling uncertainty.
             camera_var = (.035 + .006*median**2)**2
             lidar_var = (.045 + .012*median)**2
             det.position = (camera_position / camera_var + lidar_position / lidar_var) / (1/camera_var + 1/lidar_var)
@@ -67,7 +62,7 @@ def fuse(frame, detections):
     return merge_fragments(detections)
 
 def merge_fragments(detections):
-    """Merge occluded colour components by measured 3-D proximity, without truth."""
+    """Merge split colour fragments belonging to the same nearby object."""
     result=[]
     remaining=list(detections)
     while remaining:
@@ -82,21 +77,17 @@ def merge_fragments(detections):
             for other in remaining[:]:
                 if other.kind!=anchor.kind or other.position is None:
                     continue
-                gate=.7 if anchor.kind=='cart' else .45
+                gate=1.0 if anchor.kind=='cart' else .65
                 if any(np.linalg.norm(other.position[:2]-item.position[:2])<gate for item in group):
                     remaining=[d for d in remaining if d is not other]
                     group.append(other);changed=True
         if len(group)>1:
             mask=np.logical_or.reduce([d.mask for d in group])
             yy,xx=np.where(mask)
-            # Prefer measurements supported by lidar when a partial component has
-            # depth only; colour masks and lidar counts retain the union.
             supported=[d for d in group if d.source=='rgbd+lidar'] or group
             weights=[max(1,d.mask.sum()) for d in supported]
             position=np.average([d.position for d in supported],axis=0,weights=weights)
             anchor=Detection(anchor.kind,[int(xx.min()),int(yy.min()),int(xx.max()-xx.min()+1),int(yy.max()-yy.min()+1)],mask,position,sum(d.lidar_count for d in group),'rgbd+lidar' if any(d.source=='rgbd+lidar' for d in group) else 'rgbd')
-            scores=[d.confidence for d in group if d.confidence is not None]
-            if scores:anchor.confidence=max(scores)
         result.append(anchor)
     return result
 
@@ -122,9 +113,8 @@ class Tracker:
         dt = max(.001, t - self.last_time) if self.last_time is not None else .1
         self.last_time = t
         F = np.eye(4); F[0, 2] = dt; F[1, 3] = dt
-        G = np.array([[dt*dt/2, 0], [0, dt*dt/2], [dt, 0], [0, dt]])
         for tr in self.tracks:
-            tr.x = F @ tr.x; tr.P = F @ tr.P @ F.T + G @ G.T * .8
+            tr.x = F @ tr.x
         localized = [d for d in detections if d.position is not None]
         matched = set()
         if self.tracks and localized:
@@ -148,13 +138,13 @@ class Tracker:
                 continue
             tr = Track(self.next_id, det.kind, np.r_[det.position[:2], 0., 0.], np.diag([.1, .1, 1., 1.]), t, source=det.source, lidar_count=det.lidar_count)
             self.next_id += 1; self.tracks.append(tr); det.track_id = tr.id
-        self.tracks = [tr for tr in self.tracks if t - tr.last_seen <= 2.0]
+        self.tracks = [tr for tr in self.tracks if tr.last_seen == t]
         for tr in self.tracks:
             tr.history.append(tr.x[:2].tolist()); tr.history = tr.history[-100:]
         return self.snapshot(t)
 
     def snapshot(self, t):
-        return [dict(id=tr.id, kind=tr.kind, position=tr.x[:2].tolist(), velocity=tr.x[2:].tolist(), observed=t-tr.last_seen < .15, age=round(t-tr.last_seen, 3), source=tr.source, lidar_points=tr.lidar_count, history=tr.history.copy()) for tr in self.tracks if tr.hits >= 2]
+        return [dict(id=tr.id, kind=tr.kind, position=tr.x[:2].tolist(), velocity=tr.x[2:].tolist(), observed=True, source=tr.source, lidar_points=tr.lidar_count, history=tr.history.copy()) for tr in self.tracks if tr.hits >= 2]
 
 def annotate(frame, detections):
     rgb = frame.rgb.copy()

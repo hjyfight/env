@@ -45,32 +45,13 @@ def make_handler(shared):
         def do_GET(self):
             path = self.path.split('?', 1)[0]
             if path == '/':
-                real=shared.environment and shared.environment.get('source')=='real'
-                html=(ROOT/'web'/('real.html' if real else 'index.html')).read_text()
+                html=(ROOT/'web/index.html').read_text()
                 config=json.dumps(shared.environment,ensure_ascii=False).replace('<','\\u003c')
                 html=html.replace('window.GO2_ENV = null;',f'window.GO2_ENV = {config};')
                 html=html.replace('window.GO2_SCENES = {};','window.GO2_SCENES = '+json.dumps(SCENES,ensure_ascii=False).replace('<','\\u003c')+';')
                 return self.reply(200, html.encode(), 'text/html; charset=utf-8')
             if path == '/api/environment':
                 return self.reply(200,json.dumps(shared.environment,ensure_ascii=False).encode(),'application/json; charset=utf-8')
-            if path == '/sensors':
-                return self.reply(200,(ROOT/'web/sensors.html').read_bytes(),'text/html; charset=utf-8')
-            if path == '/api/sensors':
-                from .sensor_manifest import sensor_manifest
-                with shared.lock:
-                    state=shared.state.copy();config=shared.runtime_config
-                try:
-                    payload=sensor_manifest(state,config)
-                    return self.reply(200,json.dumps(payload,ensure_ascii=False,allow_nan=False).encode(),'application/json; charset=utf-8')
-                except (OSError,ValueError,KeyError) as exc:
-                    return self.reply(503,json.dumps({'error':str(exc)},ensure_ascii=False).encode(),'application/json; charset=utf-8')
-            if path.startswith('/sensor-records/'):
-                import yaml
-                from .sensor_manifest import record_files
-                files=record_files(yaml.safe_load((ROOT/'configs/sensors_gazebo.yaml').read_text()))
-                record=files.get(path.removeprefix('/sensor-records/'))
-                if not record:return self.reply(404,b'Unknown sensor record','text/plain')
-                return self.reply(200,record['path'].read_bytes(),record['mime'])
             if path == '/api/state':
                 with shared.lock:
                     payload = json.dumps(shared.state, ensure_ascii=False, allow_nan=False).encode()
@@ -99,8 +80,6 @@ def make_handler(shared):
                 if cmd['action']=='scene' and (cmd.get('scene') not in SCENES or cmd.get('module','all') not in ['all','fusion','mapping']):
                     raise ValueError('Invalid scene or module')
                 if shared.environment:
-                    if shared.environment.get('source')=='real' and cmd['action'] not in ('reset','record','view'):
-                        return self.reply(409,b'Real input only supports local reset, recording and view controls','text/plain')
                     required=shared.environment['module']
                     if cmd.get('module',required)!=required:
                         return self.reply(409,b'This validation environment has a fixed module','text/plain')
@@ -115,39 +94,19 @@ def make_handler(shared):
     return Handler
 
 def parse_args(argv=None):
-    p=argparse.ArgumentParser(description='Go2 纯仿真、多传感器融合和动态建模演示')
+    p=argparse.ArgumentParser(description='Go2 基础仿真验证平台 V0.5')
     p.add_argument('--environment',choices=['fusion','modeling'],help='Independent validation environment')
-    p.add_argument('--source',choices=['simulation','real'],default='simulation')
-    p.add_argument('--real-config',type=Path,default=ROOT/'configs/real_go2.yaml')
-    p.add_argument('--real-dual',action='store_true',help='Two real panels sharing one read-only DDS receiver')
-    p.add_argument('--no-model-view',action='store_true',help='Skip passive real Go2 rendering')
     p.add_argument('--scene',choices=SCENES)
     p.add_argument('--module',choices=['all','fusion','mapping'])
     p.add_argument('--config',type=Path)
-    p.add_argument('--engine',choices=['gazebo','mujoco'])
-    p.add_argument('--scene-dir',type=Path,help='Directory containing measured scene JSON files')
+    p.add_argument('--scene-dir',type=Path,help='Directory containing scene JSON files')
     p.add_argument('--port',type=int)
     p.add_argument('--no-server',action='store_true')
-    p.add_argument('--duration',type=float,default=0,help='Simulation seconds; 0 runs until stopped')
+    p.add_argument('--duration',type=float,default=0,help='Simulation duration; 0 runs until stopped')
     p.add_argument('--fast',action='store_true',help='Run without real-time pacing')
     p.add_argument('--record',action='store_true')
     p.add_argument('--output',type=Path,help='New directory for recording')
-    p.add_argument('--ros',action='store_true',help='Publish ROS 2 standard messages')
     args=p.parse_args(argv)
-    if args.source=='real':
-        if args.real_dual and (args.environment or args.module or args.port):p.error('--real-dual uses the two fixed real profiles and ports')
-        if args.ros:p.error('--source real subscribes to hardware data; --ros is for simulation output')
-        if args.scene or args.config or args.fast or args.engine or args.scene_dir:p.error('Real input does not use virtual scenes, simulation sensor config or --fast')
-        name=args.environment or ('modeling' if args.module=='mapping' else 'fusion')
-        if args.module and args.module!=('mapping' if name=='modeling' else 'fusion'):
-            p.error('Real environment module is fixed')
-        args.profile=dict(id='real_'+name,source='real',module='mapping' if name=='modeling' else 'fusion',
-                          short_title='Go2 实机'+('感知' if name=='fusion' else '建模'),
-                          title='实机传感器与感知' if name=='fusion' else '实机环境与状态同步',
-                          port=8991 if name=='fusion' else 8992,ros_domain_id=0,output_root='outputs/real/'+name)
-        args.environment=name;args.module=args.profile['module'];args.port=args.port or args.profile['port']
-        return args
-    if args.real_dual:p.error('--real-dual requires --source real')
     args.profile=load_environment(args.environment) if args.environment else None
     if args.profile:
         if args.module and args.module!=args.profile['module']:
@@ -157,10 +116,7 @@ def parse_args(argv=None):
         args.port=args.port or args.profile['port']
     else:
         args.module=args.module or 'all';args.scene=args.scene or 'perimeter';args.port=args.port or 8872
-    args.engine=args.engine or (args.profile.get('engine','gazebo') if args.profile else 'gazebo')
-    args.config=args.config or ROOT/('configs/sensors.yaml' if args.engine=='mujoco' else (args.profile['sensor_config'] if args.profile else 'configs/sensors_gazebo.yaml'))
-    if args.profile:
-        args.profile=dict(args.profile,engine=args.engine)
+    args.config=args.config or ROOT/'configs/sensors.yaml'
     return args
 
 def main():
@@ -169,10 +125,7 @@ def main():
         raise SystemExit('--duration must be non-negative')
     if args.output and not args.record:
         raise SystemExit('--output requires --record')
-    if args.source=='real':
-        from .real_app import run
-        return run(args)
-    shared=Shared(args.profile);server=None;sim=None;recorder=None;bridge=None
+    shared=Shared(args.profile);server=None;sim=None;recorder=None
     stop=threading.Event()
     for sig in (signal.SIGINT,signal.SIGTERM):
         signal.signal(sig,lambda *_:stop.set())
@@ -183,17 +136,7 @@ def main():
             threading.Thread(target=server.serve_forever,daemon=True).start()
             title=args.profile['short_title'] if args.profile else 'Go2 开发总览'
             print(f'{title}：http://127.0.0.1:{args.port}',flush=True)
-        if args.ros:
-            if args.profile:
-                os.environ['ROS_DOMAIN_ID']=str(args.profile['ros_domain_id'])
-                os.environ['ROS_LOG_DIR']=str(ROOT/args.profile['output_root']/'ros_logs')
-            from .ros_bridge import RosBridge
-            bridge=RosBridge()
-        if args.engine=='gazebo':
-            from .gazebo_session import GazeboSession
-            simulator=GazeboSession
-        else:simulator=Simulation
-        sim=simulator(args.scene,args.module,args.config,environment=args.profile,scene_directory=args.scene_dir)
+        sim=Simulation(args.scene,args.module,args.config,environment=args.profile,scene_directory=args.scene_dir)
         shared.runtime_config=sim.cfg
         if args.record:
             recorder=Recorder(sim,args.output);print(f'录制目录：{recorder.directory}',flush=True)
@@ -204,7 +147,6 @@ def main():
                 cmd=shared.commands.get_nowait();action=cmd['action']
                 if action in ('pause','resume'):
                     paused=action=='pause'
-                    if hasattr(sim,'set_paused'):sim.set_paused(paused)
                 elif action in ('scene','reset'):
                     if recorder:
                         last_output=str(recorder.close(sim));recorder=None
@@ -212,7 +154,7 @@ def main():
                     with shared.lock:
                         shared.state=dict(status='starting',message='正在切换场景',environment=args.profile)
                     sim.close();sim=None
-                    sim=simulator(scene,module,args.config,environment=args.profile,scene_directory=args.scene_dir)
+                    sim=Simulation(scene,module,args.config,environment=args.profile,scene_directory=args.scene_dir)
                     shared.runtime_config=sim.cfg
                     paused=False;wall_start=time.monotonic();initial_scene_time=0.;paused_total=0.
                 elif action=='record':
@@ -230,30 +172,23 @@ def main():
                 paused_total+=time.monotonic()-pause_start
                 last_frame_wall=time.monotonic()
                 continue
-            if hasattr(sim,'set_follow'):
-                sim.set_follow(follow)
-            elif follow:
+            if follow:
                 sim.sensors.view.lookat[:]=sim.data.qpos[:3]
                 sim.sensors.view.distance=5.5;sim.sensors.view.elevation=-27
             else:
                 sim.sensors.view.lookat[:]=[0,0,.3]
                 sim.sensors.view.distance=18;sim.sensors.view.elevation=-62
             frame,state,images=sim.tick()
-            if bridge:
-                bridge.send(frame,state,sim)
             images['depth']=cv2.applyColorMap(np.uint8(np.clip(frame.depth/12,0,1)*255),cv2.COLORMAP_TURBO)[:,:,::-1]
             images['depth'][frame.depth==0]=[15,22,30]
             encoded={k:cv2.imencode('.jpg',cv2.cvtColor(v,cv2.COLOR_RGB2BGR),[cv2.IMWRITE_JPEG_QUALITY,86])[1].tobytes() for k,v in images.items()}
             if recorder:
                 recorder.write(frame,state,images,sim)
             seq+=1;now=time.monotonic()
-            state.update(status='running',seq=seq,recording=recorder is not None,output=str(recorder.directory) if recorder else None,last_output=last_output,
-                ros=args.ros,ros_domain_id=int(os.environ.get('ROS_DOMAIN_ID','42')),wall_fps=round(1/max(.001,now-last_frame_wall),1),real_time_factor=round((frame.time-initial_scene_time)/max(.001,now-wall_start-paused_total),2))
+            state.update(status='running',seq=seq,recording=recorder is not None,output=str(recorder.directory) if recorder else None,last_output=last_output)
             last_frame_wall=now
             with shared.lock:
                 shared.state=state;shared.images=encoded
-            if seq%100==0:
-                print(f't={frame.time:.1f}s distance={sim.distance:.2f}m tracks={len(state["tracks"])} fused={state["fused"]} RTF={state["real_time_factor"]}',flush=True)
             if args.duration and frame.time+1e-7>=args.duration:
                 break
             if not args.fast:
@@ -268,8 +203,6 @@ def main():
             output=recorder.close(sim,error);print(f'已保存：{output}',flush=True)
         if sim:
             print(json.dumps(sim.metrics(),ensure_ascii=False),flush=True);sim.close()
-        if bridge:
-            bridge.close()
         if server:
             server.shutdown();server.server_close()
 

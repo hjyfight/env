@@ -5,25 +5,21 @@
   "subtitle": "可见光 / 深度 / 激光雷达 · 统一表达、关联与融合结果验证",
   "module": "fusion",
   "port": 8891,
-  "ros_domain_id": 43,
   "default_scene": "perimeter",
   "scenes": [
-    "perimeter",
-    "building_corridor",
-    "building_rooms"
+    "perimeter"
   ],
-  "sensor_config": "configs/sensors_gazebo.yaml",
+  "sensor_config": "configs/sensors.yaml",
   "output_root": "outputs/fusion",
   "primary_view": "fusion",
   "spatial_view": "cloud",
   "required_artifacts": [
     "demo.mp4",
-    "fusion_results.jsonl",
-    "sensors_latest.npz",
+    "telemetry.jsonl",
     "environment.json",
     "summary.json",
     "run_report.md",
     "scene_layout.json"
   ],
-  "engine": "gazebo"
+  "engine": "mujoco"
 }

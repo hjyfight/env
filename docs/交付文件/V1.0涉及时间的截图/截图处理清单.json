@@ -1,0 +1,430 @@
+[
+  {
+    "source": "仿真环境构建报告.docx",
+    "original_image": "image22.png",
+    "caption": "图6-2 周界巡逻感知融合整圈运行代表帧",
+    "method": "原截图隐藏时间显示",
+    "file": "构建报告_image22.png",
+    "rectangles": [
+      [
+        1580,
+        662,
+        1840,
+        714
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境构建报告.docx",
+    "original_image": "image23.png",
+    "caption": "图6-3 楼宇走廊环境建模整圈运行代表帧",
+    "method": "原截图隐藏时间显示",
+    "file": "构建报告_image23.png",
+    "rectangles": [
+      [
+        1580,
+        662,
+        1840,
+        714
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境构建报告.docx",
+    "original_image": "image24.png",
+    "caption": "图6-4 多房间探测环境建模整圈运行代表帧",
+    "method": "原截图隐藏时间显示",
+    "file": "构建报告_image24.png",
+    "rectangles": [
+      [
+        1580,
+        662,
+        1840,
+        714
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "图4-2 补充",
+    "caption": "V1.0 周界巡逻感知融合主界面",
+    "method": "V1.0 归档数据回放界面重新截图",
+    "file": "V1_fusion_perimeter.png",
+    "rectangles": []
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image2.jpeg",
+    "caption": "图2- 2 项目源码、模型与传感器记录目录核验",
+    "method": "原截图裁去带日期的归档清单",
+    "file": "使用说明_image2.png",
+    "rectangles": []
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image4.jpeg",
+    "caption": "图2- 4 Gazebo插件编译与共享库检查结果",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image4.png",
+    "rectangles": [
+      [
+        267,
+        453,
+        365,
+        476
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image6.jpeg",
+    "caption": "图3- 1 传感器参数与任务地图配置示例",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image6.png",
+    "rectangles": [
+      [
+        24,
+        685,
+        455,
+        708
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image8.jpeg",
+    "caption": "图4- 2 仿真主界面与感知结果区域",
+    "method": "V1.0 归档数据回放界面重新截图",
+    "file": "使用说明_image8.png",
+    "rectangles": []
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image9.png",
+    "caption": "图4- 3 传感器参数与虚实对照：页面局部",
+    "method": "V1.0 参数页重新截图",
+    "file": "使用说明_image9.png",
+    "rectangles": []
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image10.jpeg",
+    "caption": "图4- 4 实机记录与Gazebo配置逐项对照",
+    "method": "V1.0 参数页重新截图",
+    "file": "使用说明_image10.png",
+    "rectangles": []
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image11.jpeg",
+    "caption": "图4- 5 用户确认安装关系与变换矩阵",
+    "method": "V1.0 参数页重新截图",
+    "file": "使用说明_image11.png",
+    "rectangles": []
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image15.jpeg",
+    "caption": "图4- 9 独立短录制：启动、保存与正常退出",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image15.png",
+    "rectangles": [
+      [
+        0,
+        28,
+        448,
+        49
+      ],
+      [
+        0,
+        67,
+        446,
+        109
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image16.png",
+    "caption": "图5- 1 实际场景选择控件（页面局部）",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image16.png",
+    "rectangles": [
+      [
+        48,
+        196,
+        225,
+        255
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image17.jpeg",
+    "caption": "图5- 2 实际相机融合与目标框",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image17.png",
+    "rectangles": [
+      [
+        0,
+        26,
+        684,
+        47
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image18.png",
+    "caption": "图5- 3 实际目标ID、类别、位置与速度",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image18.png",
+    "rectangles": [
+      [
+        0,
+        190,
+        506,
+        214
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image23.png",
+    "caption": "图5- 8 融合页面已暂停",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image23.png",
+    "rectangles": [
+      [
+        39,
+        196,
+        235,
+        258
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image24.png",
+    "caption": "图5- 9 建模页面继续推进",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image24.png",
+    "rectangles": [
+      [
+        25,
+        179,
+        215,
+        242
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image25.png",
+    "caption": "图5- 10 点击继续后恢复运行",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image25.png",
+    "rectangles": [
+      [
+        41,
+        198,
+        235,
+        259
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image26.png",
+    "caption": "图5- 11 S18融合页面：录制已开始",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image26.png",
+    "rectangles": [
+      [
+        178,
+        42,
+        460,
+        74
+      ],
+      [
+        43,
+        272,
+        235,
+        340
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image27.png",
+    "caption": "图5- 12 融合停止录制与实际保存目录",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image27.png",
+    "rectangles": [
+      [
+        16,
+        91,
+        120,
+        126
+      ],
+      [
+        367,
+        669,
+        707,
+        690
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image28.png",
+    "caption": "图5- 13 融合停止录制后的实际保存目录",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image28.png",
+    "rectangles": [
+      [
+        0,
+        139,
+        660,
+        174
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image29.jpeg",
+    "caption": "图5- 14 地图更新：同一次运行早期",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image29.png",
+    "rectangles": [
+      [
+        178,
+        42,
+        460,
+        74
+      ],
+      [
+        43,
+        272,
+        235,
+        340
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image30.png",
+    "caption": "图5- 15 地图更新：同一次运行后期上",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image30.png",
+    "rectangles": [
+      [
+        178,
+        42,
+        460,
+        74
+      ],
+      [
+        43,
+        272,
+        235,
+        340
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image31.png",
+    "caption": "图5- 16 建模页面：录制已开始",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image31.png",
+    "rectangles": [
+      [
+        178,
+        42,
+        460,
+        74
+      ],
+      [
+        43,
+        272,
+        235,
+        340
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image32.png",
+    "caption": "图5- 17 建模停止录制与实际保存目录",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image32.png",
+    "rectangles": [
+      [
+        742,
+        1581,
+        1412,
+        1615
+      ],
+      [
+        178,
+        42,
+        460,
+        74
+      ],
+      [
+        43,
+        272,
+        235,
+        340
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image33.png",
+    "caption": "图5- 18 建模停止录制后的实际保存目录",
+    "method": "原截图隐藏时间显示",
+    "file": "使用说明_image33.png",
+    "rectangles": [
+      [
+        0,
+        279,
+        664,
+        314
+      ]
+    ]
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image34.png",
+    "caption": "图5- 18 融合环境：building_corridor实际运行",
+    "method": "V1.0 归档数据回放界面重新截图",
+    "file": "使用说明_image34.png",
+    "rectangles": []
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image35.png",
+    "caption": "图5- 19 融合环境：building_rooms实际运行",
+    "method": "V1.0 归档数据回放界面重新截图",
+    "file": "使用说明_image35.png",
+    "rectangles": []
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image36.png",
+    "caption": "图5- 20 建模环境：building_corridor实际运行",
+    "method": "V1.0 归档数据回放界面重新截图",
+    "file": "使用说明_image36.png",
+    "rectangles": []
+  },
+  {
+    "source": "仿真环境使用说明.docx",
+    "original_image": "image37.png",
+    "caption": "图5- 21 perimeter实际运行",
+    "method": "V1.0 归档数据回放界面重新截图",
+    "file": "使用说明_image37.png",
+    "rectangles": []
+  }
+]

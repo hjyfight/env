@@ -9,8 +9,7 @@ import yaml
 from .layouts import load_scene
 
 ROOT = Path(__file__).resolve().parents[1]
-SCENES = {'perimeter': '周界巡逻', 'building_corridor': '楼宇走廊', 'building_rooms': '多房间探测',
-          'corridor': '走廊巡检（旧示例）', 'warehouse': '仓储配送（旧示例）', 'hall': '大厅通行（旧示例）'}
+SCENES = {'perimeter': '周界巡逻', 'building_rooms': '多房间探测'}
 
 def settings(path=None):
     with open(path or ROOT / 'configs/sensors.yaml') as f:
@@ -30,13 +29,10 @@ def geom(parent, name, kind, pos, size, color, **kw):
     return ET.SubElement(parent, 'geom', name=name, type=kind, pos=number(pos), size=number(size), rgba=number(color), **kw)
 
 def actor_specs():
-    # All actors move continuously on closed ellipses; phase controls initial spacing.
+    # V0.5 baseline: one person and one cart moving on closed ellipses.
     return [
-        dict(name='person_1', kind='person', center=[-2.5, -.5], radius=[.7, .4], period=23., phase=math.pi),
-        dict(name='person_2', kind='person', center=[0.8, 1.0], radius=[1.5, .5], period=29., phase=0.5),
-        dict(name='person_3', kind='person', center=[5.2, .2], radius=[1.2, .6], period=25., phase=0.1),
-        dict(name='cart_1', kind='cart', center=[-1.5, -1.0], radius=[1.5, .35], period=31., phase=0.7),
-        dict(name='cart_2', kind='cart', center=[3.6, -1.1], radius=[1.5, .35], period=37., phase=1.1),
+        dict(name='person_1', kind='person', center=[-1.0, 0.95], radius=[.55, .20], period=23., phase=math.pi),
+        dict(name='cart_1', kind='cart', center=[-1.8, -.75], radius=[.9, .18], period=31., phase=0.7),
     ]
 
 def actor_pose(spec, t):

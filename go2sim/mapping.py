@@ -1,4 +1,4 @@
-"""Lidar occupancy evidence with temporal decay and tracked-object masking."""
+"""Lidar occupancy evidence with tracked-object masking."""
 import cv2
 import numpy as np
 
@@ -29,8 +29,6 @@ class OccupancyMap:
         valid = (static_cells[:, 0] >= 0) & (static_cells[:, 0] < w) & (static_cells[:, 1] >= 0) & (static_cells[:, 1] < h)
         static_cells = static_cells[valid]
         occupied[static_cells[:, 1], static_cells[:, 0]] = 1
-        # Half-life ~14 seconds keeps frequently observed structure and removes ghosts.
-        self.grid *= np.exp(-dt/20)
         self.grid[(free == 1) & (occupied == 0)] -= .30
         self.grid[occupied == 1] += .65
         self.observed |= (free | occupied).astype(bool)

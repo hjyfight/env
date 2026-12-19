@@ -22,9 +22,6 @@ def main():
             except OSError as exc:
                 raise SystemExit(f'端口 {port} 无法使用：{exc}。如环境已运行，请直接打开对应页面。')
     try:
-        plugin=ROOT/'gazebo/build/libgo2_twin.so'
-        if not plugin.exists() or any(p.stat().st_mtime>plugin.stat().st_mtime for p in (ROOT/'gazebo/TwinSystem.cc',ROOT/'gazebo/CMakeLists.txt')):
-            subprocess.run(['bash',str(ROOT/'scripts/build_gazebo.sh')],cwd=ROOT,check=True)
         for name in ('fusion','modeling'):
             children.append(subprocess.Popen(['bash',str(ROOT/'environments'/name/'run.sh')],cwd=ROOT))
         print('环境一 http://127.0.0.1:8891  |  环境二 http://127.0.0.1:8892\nCtrl+C 停止本次启动的两个环境。',flush=True)

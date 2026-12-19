@@ -1,4 +1,4 @@
-# 单位：米、度、秒；外参均相对 Go2 base。安装尺寸待实机测量后校准。
+# 单位：米、度；外参均相对 Go2 base。安装尺寸待实机测量后校准。
 camera:
   model: RealSense D435i (ideal aligned RGB-D approximation)
   width: 640

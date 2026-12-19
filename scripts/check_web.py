@@ -38,34 +38,29 @@ def main():
     p=subprocess.Popen(['bash','run_demo.sh','--port','8873'],cwd=ROOT)
     try:
         wait_for(lambda s:s.get('seq',0)>2)
-        assert 'Go2 仿真实验室' in get('/').decode()
+        page=get('/').decode();assert 'Go2 仿真环境 V0.5' in page and '仿真时间' not in page and '实时倍率' not in page
         rgb=cv2.imdecode(np.frombuffer(get('/image/fusion.jpg'),np.uint8),cv2.IMREAD_COLOR)
         assert rgb.shape==(360,640,3)
         command({'action':'pause'})
         paused=wait_for(lambda s:s['status']=='paused');time.sleep(.3)
-        assert state()['time']==paused['time']
+        assert 'time' not in paused
         command({'action':'resume'})
-        wait_for(lambda s:s['status']=='running' and s['time']>paused['time'])
-        for scene,module in [('warehouse','fusion'),('hall','mapping')]:
-            command(dict(action='scene',scene=scene,module=module))
-            current=wait_for(lambda s:s.get('scene')==scene and s.get('time',0)>.4)
-            assert current['module']==module
-            assert current['map']['observed_cells']==0 if module=='fusion' else current['map']['observed_cells']>0
+        wait_for(lambda s:s['status']=='running' and s.get('seq',0)>paused.get('seq',0)+1)
         command({'action':'record'})
         start=wait_for(lambda s:s.get('recording',False))
-        wait_for(lambda s:s.get('time',0)>start['time']+.6)
+        wait_for(lambda s:s.get('seq',0)>start['seq']+4)
         command({'action':'record'})
         saved=wait_for(lambda s:not s.get('recording') and s.get('last_output'))
         summary=json.loads((Path(saved['last_output'])/'summary.json').read_text())
-        assert summary['recorded_frames']>=6
+        assert summary['recorded_frames']>=4
         command({'action':'reset'})
-        wait_for(lambda s:s.get('time',100)<.5)
+        wait_for(lambda s:s.get('status')=='running' and s.get('robot',{}).get('distance',1)<.2)
         try:
             command(dict(action='scene',scene='invalid'))
             raise AssertionError('Invalid scene accepted')
         except urllib.error.HTTPError as exc:
             assert exc.code==400
-        result=dict(status='passed',checks=['page','image','pause','resume','scene_switch','fusion_mode','mapping_mode','record_save','reset','invalid_input'],port=8873,recording=saved['last_output'])
+        result=dict(status='passed',checks=['page','image','pause','resume','no_time_display','record_save','reset','invalid_input'],port=8873,recording=saved['last_output'])
         (ROOT/'outputs/web_interface_check.json').write_text(json.dumps(result,indent=2))
         print(json.dumps(result,indent=2))
     finally:

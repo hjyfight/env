@@ -69,8 +69,8 @@ def load_scene(scene, directory=None):
     if not layout['geometries']:
         raise ValueError('A scene requires static geometry')
     actors = layout['actors']
-    if len(actors) < 5 or {a['kind'] for a in actors} != {'person', 'cart'}:
-        raise ValueError('A validation scene requires at least five moving actors, including people and carts')
+    if len(actors) < 2 or not {'person', 'cart'} <= {a['kind'] for a in actors}:
+        raise ValueError('A V0.5 scene requires at least one person and one cart')
     names = set()
     for actor in actors:
         if not isinstance(actor['name'], str) or not actor['name'] or actor['name'] in names:
@@ -100,8 +100,6 @@ def load_scene(scene, directory=None):
                 raise ValueError(f'Missing scene measurement evidence: {name}')
     layout['source_file'] = str(path.resolve())
     layout['sha256'] = hashlib.sha256(raw).hexdigest()
-    from .separation import validate_separation
-    layout['separation_check']=validate_separation(layout)
     return layout
 
 

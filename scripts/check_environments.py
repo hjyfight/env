@@ -44,13 +44,10 @@ def main():
             html=get(name,'/').decode()
             assert 'window.GO2_ENV = {' in html and s['environment']['short_title'] in html
         command('fusion','pause')
-        frozen=wait_for('fusion',lambda s:s['status']=='paused')['time']
-        before=state('modeling')['time']
-        wait_for('modeling',lambda s:s.get('time',0)>before+.2)
-        assert state('fusion')['time']==frozen
-        command('modeling','scene',scene='building_corridor')
-        wait_for('modeling',lambda s:s.get('scene')=='building_corridor' and s.get('time',0)>.3)
-        assert state('fusion')['scene']=='perimeter' and state('fusion')['time']==frozen
+        frozen=wait_for('fusion',lambda s:s['status']=='paused')
+        before=state('modeling')['seq']
+        wait_for('modeling',lambda s:s.get('seq',0)>before+1)
+        assert state('fusion')['status']=='paused'
         command('fusion','resume')
         for name in PORTS:
             try:
@@ -58,15 +55,15 @@ def main():
                 raise AssertionError('Environment module boundary was not enforced')
             except urllib.error.HTTPError as exc:
                 assert exc.code==409
-            for scene in ['perimeter','building_corridor','building_rooms']:
-                command(name,'scene',scene=scene)
-                s=wait_for(name,lambda s:s.get('scene')==scene and s.get('time',0)>.3)
-                assert s['module']==('fusion' if name=='fusion' else 'mapping')
-                if name=='fusion':assert s['map']['observed_cells']==0 and s['changes'] is None
-                else:assert s['map']['observed_cells']>0 and s['changes']['total_events']>0
+            scene=state(name)['scene']
+            wait_for(name,lambda s:s.get('seq',0)>5)
+            s=state(name)
+            assert s['module']==('fusion' if name=='fusion' else 'mapping')
+            if name=='fusion':assert s['map']['observed_cells']==0 and s['changes'] is None
+            else:assert s['map']['observed_cells']>0 and s['changes']['total_events']>0
             command(name,'record')
             first=wait_for(name,lambda s:s.get('recording'))
-            wait_for(name,lambda s:s.get('time',0)>first['time']+.4)
+            wait_for(name,lambda s:s.get('seq',0)>first['seq']+3)
             command(name,'record')
             saved=wait_for(name,lambda s:not s.get('recording') and s.get('last_output'))
             path=Path(saved['last_output'])
@@ -74,8 +71,8 @@ def main():
             for filename in saved['environment']['required_artifacts']:
                 assert (path/filename).exists(),filename
             outputs[name]=str(path)
-        result=dict(status='passed',concurrent_environments=2,scenes_per_environment=3,checks=['distinct profiles/pages/ports','independent pause/time','independent scene switching','fixed module boundary','separate output roots','required artifacts'],recordings=outputs)
-        (ROOT/'outputs/gazebo_interface_check.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+        result=dict(status='passed',concurrent_environments=2,scenes_per_environment=1,checks=['distinct profiles/pages/ports','independent pause','fixed module boundary','separate output roots','required artifacts','single baseline scene'],recordings=outputs)
+        (ROOT/'outputs/interface_check.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
         print(json.dumps(result,ensure_ascii=False,indent=2),flush=True)
     finally:
         for p in processes:
