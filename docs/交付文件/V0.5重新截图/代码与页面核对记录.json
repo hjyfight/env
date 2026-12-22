@@ -1,0 +1,487 @@
+{
+  "version": "V0.5",
+  "base_commit": "1ca4f64a8bce7ce4bd8e34910271ab6662950c1c",
+  "source_directory": "/home/jyfight/virtual_env",
+  "source_sha256": {
+    "configs/scenes/building_rooms.json": "5782ec5977027c80d64dae1a482fd9c385ac00459a2294f68e38af10f6dff137",
+    "configs/scenes/perimeter.json": "98be904638635fb7a98590f0dfaca05ecd20a59a32a280d7f5047aef5e9287d7",
+    "configs/sensors.yaml": "d890d9582b21c65e319e042d67d687373615b168833e0410753df1ac6f8a6d45",
+    "environments/fusion/environment.json": "48545367eb5291619d8b0714a75f731a0477a57ec879f976c7ffda81e395fb19",
+    "environments/modeling/environment.json": "f0192b3edb50fc788e845c237ad1066d2480fbc87d8e0b60af01bf1e83c17b1f",
+    "go2sim/__init__.py": "a109de03528f4a9438160ecad05c0b88eb8641e1727d2ca07eb03e0557308771",
+    "go2sim/app.py": "2efc6b341d7c09c2aea7cc74012de2f434c1f323d847be5b569d33c6a12a2493",
+    "go2sim/environments.py": "114abda3d44285d35ff581b76af45df4d92533553d4cd8bd0c0348bb9d4acb31",
+    "go2sim/layouts.py": "dfd0b25d8305249659cb12148464f97a967ce8a1e663bce0107f59af206b51e8",
+    "go2sim/locomotion.py": "56b4bb8b29c65bb59d546956b7eb3b4d42bc41c37610105484f2ab40222f50c4",
+    "go2sim/mapping.py": "6d449884b19103f5a2e026334bca26a2a631cadff13a44aa37f97f9fbdfa4ba6",
+    "go2sim/modeling.py": "e456fd47c2e0055164c0cb15b397f6c542f3d884b839406e0bdb7aeef65649a6",
+    "go2sim/perception.py": "94ab33c80fcc2588edef8278d8af411edf6707590a74cbd46da55486b1070fee",
+    "go2sim/recording.py": "321529456758e57eaa61c95067a7372b1dc85a11a18c48176f02a79f7b317780",
+    "go2sim/sensors.py": "3e189fae5cda236edbe4f0e707d756868e65fbffe7a2f77aa0590ac05a19afa2",
+    "go2sim/simulation.py": "1369f5a72f731099e7212461e2cefef0f817830ea1fd6e0c0bc05cfc1806e5b7",
+    "go2sim/world.py": "180667da8b40835d6366c97bb0bd9af9caa13fae403da9bc32ac4d0286d38344",
+    "web/index.html": "a4d16bdc91a9d7a6cc434291a83833ddbe3e4b7e958169c9ced630d3b0dcc082"
+  },
+  "capture_method": "Live MuJoCo simulation / Firefox native screenshots",
+  "work_directory": "/home/jyfight/virtual_env/.work/v05_manual_nu_5aj4_",
+  "existing_services": [
+    {
+      "port": 8891,
+      "title": "Go2 仿真环境",
+      "html_sha256": "396acde919c385e700ac2c4216c4eb4b8937faad60cc0930252e06e620993b00",
+      "has_v05_title": false,
+      "has_event_seconds": true,
+      "scene": "building_corridor",
+      "module": "fusion",
+      "status": "running"
+    },
+    {
+      "port": 8892,
+      "title": "Go2 仿真环境",
+      "html_sha256": "bc9c7471c5211e2cc09d1fe6d23bae016d8a2397d340dd88d9eb53b6e3648554",
+      "has_v05_title": false,
+      "has_event_seconds": true,
+      "scene": "perimeter",
+      "module": "mapping",
+      "status": "running"
+    }
+  ],
+  "instances": {
+    "fusion": {
+      "port": 19051,
+      "pid": 371939,
+      "scene": "perimeter",
+      "module": "fusion",
+      "served_html_matches_source": true,
+      "served_html_sha256": "4c5b23cb72742ed6c902ee5633396b5a65705e6c2639ac9c495b1c2e43d3ff07",
+      "command_line": ".venv/bin/python -m go2sim.app --environment fusion --port 19051 ",
+      "cwd": "/home/jyfight/virtual_env",
+      "visible_panels": {
+        "map": false,
+        "changes": false,
+        "title": "具身智能多源异构感知融合"
+      },
+      "recording": {
+        "directory": "/home/jyfight/virtual_env/outputs/fusion/perimeter_05",
+        "summary": {
+          "environment": "fusion",
+          "scene": "perimeter",
+          "module": "fusion",
+          "recorded_frames": 27,
+          "metrics": {
+            "frames": 32,
+            "distance_m": 0.864,
+            "min_base_height_m": 0.294,
+            "max_tilt_deg": 4.23,
+            "max_observed_tracks": 2,
+            "fused_detections": 64
+          },
+          "scene_events": 0,
+          "observed_map_cells": 0,
+          "error": null,
+          "map_bounds": [
+            -10.5,
+            10.5,
+            -6.5,
+            6.5
+          ],
+          "map_resolution": 0.15,
+          "engine": "MuJoCo",
+          "scene_provenance": {
+            "status": "example",
+            "site": null,
+            "evidence": [],
+            "note": "按用户确认的任务类型构建；尚未取得真实场地尺寸及照片。"
+          },
+          "scene_sha256": "98be904638635fb7a98590f0dfaca05ecd20a59a32a280d7f5047aef5e9287d7"
+        },
+        "video_frames_match_telemetry": true,
+        "telemetry_time_check": "passed"
+      }
+    },
+    "modeling": {
+      "port": 19052,
+      "pid": 371940,
+      "scene": "building_rooms",
+      "module": "mapping",
+      "served_html_matches_source": true,
+      "served_html_sha256": "b07f2fdb85d4ef7f31741ac226df31e8049f8908dabc15a360bd18cd4e18f07b",
+      "command_line": ".venv/bin/python -m go2sim.app --environment modeling --port 19052 ",
+      "cwd": "/home/jyfight/virtual_env",
+      "visible_panels": {
+        "map": true,
+        "changes": true,
+        "title": "具身智能环境感知与建模"
+      },
+      "recording": {
+        "directory": "/home/jyfight/virtual_env/outputs/modeling/building_rooms_05",
+        "summary": {
+          "environment": "modeling",
+          "scene": "building_rooms",
+          "module": "mapping",
+          "recorded_frames": 27,
+          "metrics": {
+            "frames": 37,
+            "distance_m": 1.067,
+            "min_base_height_m": 0.294,
+            "max_tilt_deg": 4.23,
+            "max_observed_tracks": 2,
+            "fused_detections": 72
+          },
+          "scene_events": 3,
+          "observed_map_cells": 7553,
+          "error": null,
+          "map_bounds": [
+            -10.5,
+            10.5,
+            -6.5,
+            6.5
+          ],
+          "map_resolution": 0.15,
+          "engine": "MuJoCo",
+          "scene_provenance": {
+            "status": "example",
+            "site": null,
+            "evidence": [],
+            "note": "按用户确认的任务类型构建；尚未取得真实场地尺寸及照片。"
+          },
+          "scene_sha256": "5782ec5977027c80d64dae1a482fd9c385ac00459a2294f68e38af10f6dff137"
+        },
+        "video_frames_match_telemetry": true,
+        "telemetry_time_check": "passed"
+      }
+    }
+  },
+  "captures": [
+    {
+      "file": "fusion_full.png",
+      "environment": "fusion",
+      "scene": "perimeter",
+      "url": "http://127.0.0.1:19051/",
+      "selector": null,
+      "seq": 26,
+      "observed_map_cells": 0,
+      "scene_events": null,
+      "size": [
+        1428,
+        1405
+      ],
+      "sha256": "4b87f92fda702d11ac141a2be0cda13feac9d9794017299a5dfc0710678f6587",
+      "time_display_check": "passed"
+    },
+    {
+      "file": "fusion_detect.png",
+      "environment": "fusion",
+      "scene": "perimeter",
+      "url": "http://127.0.0.1:19051/",
+      "selector": "#fusion",
+      "seq": 28,
+      "observed_map_cells": 0,
+      "scene_events": null,
+      "size": [
+        676,
+        380
+      ],
+      "sha256": "bdb3cf221400f4d665f9998a95d4122c98fb49bf6bcb00d0203c5e2e9680e9ac",
+      "time_display_check": "passed"
+    },
+    {
+      "file": "fusion_tracks.png",
+      "environment": "fusion",
+      "scene": "perimeter",
+      "url": "http://127.0.0.1:19051/",
+      "selector": "#tracks",
+      "seq": 28,
+      "observed_map_cells": 0,
+      "scene_events": null,
+      "size": [
+        676,
+        74
+      ],
+      "sha256": "921b8b4dcfeefff52f9d5281af13a469b9c48d1733230160581c1dd64e7dc1a3",
+      "time_display_check": "passed"
+    },
+    {
+      "file": "fusion_cloud.png",
+      "environment": "fusion",
+      "scene": "perimeter",
+      "url": "http://127.0.0.1:19051/",
+      "selector": ".cloud",
+      "seq": 28,
+      "observed_map_cells": 0,
+      "scene_events": null,
+      "size": [
+        676,
+        350
+      ],
+      "sha256": "e2dcd91641ac151aeb1a219bee5e98cc76d52ba6f75766d308c25bd445e27f9e",
+      "time_display_check": "passed"
+    },
+    {
+      "file": "fusion_depth.png",
+      "environment": "fusion",
+      "scene": "perimeter",
+      "url": "http://127.0.0.1:19051/",
+      "selector": "#depth",
+      "seq": 29,
+      "observed_map_cells": 0,
+      "scene_events": null,
+      "size": [
+        676,
+        380
+      ],
+      "sha256": "a8027357bf5ef79214c561c7cc85763b45b6bf3aff1920a1fc38632c8c4a8977",
+      "time_display_check": "passed"
+    },
+    {
+      "file": "fusion_metrics.png",
+      "environment": "fusion",
+      "scene": "perimeter",
+      "url": "http://127.0.0.1:19051/",
+      "selector": ".metrics",
+      "seq": 30,
+      "observed_map_cells": 0,
+      "scene_events": null,
+      "size": [
+        1372,
+        114
+      ],
+      "sha256": "78f132f236db6eaa99b44e711460b99023e1ba6da92d02a0a2c5843d9ef6d3b6",
+      "time_display_check": "passed"
+    },
+    {
+      "file": "fusion_recording.png",
+      "environment": "fusion",
+      "scene": "perimeter",
+      "url": "http://127.0.0.1:19051/",
+      "selector": ".toolbar",
+      "seq": 30,
+      "observed_map_cells": 0,
+      "scene_events": null,
+      "size": [
+        1372,
+        40
+      ],
+      "sha256": "4c058685f873a1a04c205922c9c05e35b92d42077dfedfb29fc90d91bd2c9506",
+      "time_display_check": "passed"
+    },
+    {
+      "file": "fusion_paused.png",
+      "environment": "fusion",
+      "scene": "perimeter",
+      "url": "http://127.0.0.1:19051/",
+      "selector": ".metrics",
+      "seq": 30,
+      "observed_map_cells": 0,
+      "scene_events": null,
+      "size": [
+        1372,
+        114
+      ],
+      "sha256": "e1c712ad85e249ba5102fbc04f4558b80432e04fcabcf6c58ef7d6f8049dfc4c",
+      "time_display_check": "passed"
+    },
+    {
+      "file": "modeling_map_initial.png",
+      "environment": "modeling",
+      "scene": "building_rooms",
+      "url": "http://127.0.0.1:19052/",
+      "selector": "#mapCard",
+      "seq": 10,
+      "observed_map_cells": 7305,
+      "scene_events": 2,
+      "size": [
+        678,
+        460
+      ],
+      "sha256": "208b33d658dafd8dd9d2a76a8ace45a6232e2f1c06c2cc618325ea14fd1a9132",
+      "time_display_check": "passed"
+    },
+    {
+      "file": "modeling_full.png",
+      "environment": "modeling",
+      "scene": "building_rooms",
+      "url": "http://127.0.0.1:19052/",
+      "selector": null,
+      "seq": 31,
+      "observed_map_cells": 7500,
+      "scene_events": 3,
+      "size": [
+        1428,
+        1774
+      ],
+      "sha256": "4e11ef0174d36d547b1fe5cf6a4488d31db53eb510e480b49bdd1ab0cd7c1e37",
+      "time_display_check": "passed"
+    },
+    {
+      "file": "modeling_map.png",
+      "environment": "modeling",
+      "scene": "building_rooms",
+      "url": "http://127.0.0.1:19052/",
+      "selector": "#mapCard",
+      "seq": 33,
+      "observed_map_cells": 7533,
+      "scene_events": 3,
+      "size": [
+        678,
+        460
+      ],
+      "sha256": "279d15467952e569f794b7a556d77d66feb261445bb2477486ba5eb95ca7d257",
+      "time_display_check": "passed"
+    },
+    {
+      "file": "modeling_camera.png",
+      "environment": "modeling",
+      "scene": "building_rooms",
+      "url": "http://127.0.0.1:19052/",
+      "selector": "#fusion",
+      "seq": 33,
+      "observed_map_cells": 7533,
+      "scene_events": 3,
+      "size": [
+        676,
+        380
+      ],
+      "sha256": "67367ba0d90746c1dc71bf90b0e8f3ad1ed1e8634862cbfa05ce9873c2c14d6d",
+      "time_display_check": "passed"
+    },
+    {
+      "file": "modeling_tracks.png",
+      "environment": "modeling",
+      "scene": "building_rooms",
+      "url": "http://127.0.0.1:19052/",
+      "selector": "#tracks",
+      "seq": 34,
+      "observed_map_cells": 7541,
+      "scene_events": 3,
+      "size": [
+        676,
+        74
+      ],
+      "sha256": "ea15de15382f47a9fd70e54a4f4670edabab279077ab04d34151b676bf5f0ec6",
+      "time_display_check": "passed"
+    },
+    {
+      "file": "modeling_changes.png",
+      "environment": "modeling",
+      "scene": "building_rooms",
+      "url": "http://127.0.0.1:19052/",
+      "selector": "#changesCard",
+      "seq": 35,
+      "observed_map_cells": 7545,
+      "scene_events": 3,
+      "size": [
+        1372,
+        84
+      ],
+      "sha256": "9b7bdbc6990f2df1497005d6a96d64fdca5504e4df00f5925a7a4872f2060396",
+      "time_display_check": "passed"
+    }
+  ],
+  "browser": {
+    "acceptInsecureCerts": false,
+    "browserName": "firefox",
+    "browserVersion": "158.0.1",
+    "platformName": "linux",
+    "setWindowRect": true,
+    "unhandledPromptBehavior": "dismiss and notify",
+    "userAgent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0",
+    "moz:buildID": "20261020045838",
+    "moz:headless": true,
+    "moz:platformVersion": "6.8.0-149-generic",
+    "moz:processID": 372168,
+    "moz:profile": "/tmp/rust_mozprofileAUpplY",
+    "moz:shutdownTimeout": 60000,
+    "pageLoadStrategy": "normal",
+    "timeouts": {
+      "implicit": 0,
+      "pageLoad": 300000,
+      "script": 30000
+    },
+    "strictFileInteractability": false,
+    "moz:accessibilityChecks": false,
+    "moz:webdriverClick": true,
+    "moz:windowless": false,
+    "proxy": {},
+    "moz:geckodriverVersion": "0.37.1"
+  },
+  "independent_pause_check": "passed",
+  "event_list_check": {
+    "result": "passed",
+    "text": "#1　出现\n#2　出现\n#2　位置变化"
+  },
+  "legacy_event_time_display_check": "passed",
+  "artifacts_sha256": {
+    "preview_modeling.jpg": "472fee1a4960a218141fdf7fb23aa047b835e8c397fd99b8c9a8d37fad7b282f",
+    "fusion_tracks.png": "921b8b4dcfeefff52f9d5281af13a469b9c48d1733230160581c1dd64e7dc1a3",
+    "fusion_detect.png": "bdb3cf221400f4d665f9998a95d4122c98fb49bf6bcb00d0203c5e2e9680e9ac",
+    "fusion_depth.png": "a8027357bf5ef79214c561c7cc85763b45b6bf3aff1920a1fc38632c8c4a8977",
+    "fusion_metrics.png": "78f132f236db6eaa99b44e711460b99023e1ba6da92d02a0a2c5843d9ef6d3b6",
+    "modeling_map_initial.png": "208b33d658dafd8dd9d2a76a8ace45a6232e2f1c06c2cc618325ea14fd1a9132",
+    "modeling_camera.png": "67367ba0d90746c1dc71bf90b0e8f3ad1ed1e8634862cbfa05ce9873c2c14d6d",
+    "fusion_recording.png": "4c058685f873a1a04c205922c9c05e35b92d42077dfedfb29fc90d91bd2c9506",
+    "modeling_tracks.png": "ea15de15382f47a9fd70e54a4f4670edabab279077ab04d34151b676bf5f0ec6",
+    "preview_fusion.jpg": "ad544ab3c68a18d09172601800e7c899a6a383b24edaebc419b74cfb6d1ba725",
+    "fusion_full.png": "4b87f92fda702d11ac141a2be0cda13feac9d9794017299a5dfc0710678f6587",
+    "fusion_cloud.png": "e2dcd91641ac151aeb1a219bee5e98cc76d52ba6f75766d308c25bd445e27f9e",
+    "fusion_paused.png": "e1c712ad85e249ba5102fbc04f4558b80432e04fcabcf6c58ef7d6f8049dfc4c",
+    "modeling_changes.png": "9b7bdbc6990f2df1497005d6a96d64fdca5504e4df00f5925a7a4872f2060396",
+    "map_modeling.png": "4a7ef663c6b1960b26b505c4216dca58ae084d0b00fab7a6ca65272adc2b2ba7",
+    "modeling_map.png": "279d15467952e569f794b7a556d77d66feb261445bb2477486ba5eb95ca7d257",
+    "modeling_full.png": "4e11ef0174d36d547b1fe5cf6a4488d31db53eb510e480b49bdd1ab0cd7c1e37",
+    "modeling_events_detail.png": "6c188783b048737d38636f7ad07d710423f351ecba774cc23d62c9689126fe8a"
+  },
+  "remote_branch": "origin/v0.5",
+  "remote_commit_verified": "1ca4f64a8bce7ce4bd8e34910271ab6662950c1c",
+  "local_matches_latest_remote": true,
+  "instances_stopped_after_capture": true,
+  "existing_service_processes": [
+    {
+      "pid": 991206,
+      "port": 8892,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "go2sim.app",
+        "--engine",
+        "gazebo",
+        "--port",
+        "8892",
+        "--environment",
+        "modeling",
+        ""
+      ],
+      "cwd": "/home/jyfight/virtual_env/.work/run_v10"
+    },
+    {
+      "pid": 991207,
+      "port": 8891,
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "go2sim.app",
+        "--engine",
+        "gazebo",
+        "--port",
+        "8891",
+        "--environment",
+        "fusion",
+        ""
+      ],
+      "cwd": "/home/jyfight/virtual_env/.work/run_v10"
+    }
+  ],
+  "derived_images": [
+    {
+      "file": "modeling_events_detail.png",
+      "source_file": "modeling_changes.png",
+      "operation": "crop only; no pixel edits",
+      "rectangle": [
+        0,
+        0,
+        600,
+        84
+      ]
+    }
+  ]
+}

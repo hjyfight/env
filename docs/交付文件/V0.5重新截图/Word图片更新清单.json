@@ -1,0 +1,83 @@
+{
+  "word": "/home/jyfight/virtual_env/docs/交付文件/仿真环境使用说明_V0.5.docx",
+  "replaced_images": 13,
+  "added_images": 1,
+  "retained_installation_images": 3,
+  "images": [
+    {
+      "caption": "图4-1  感知融合环境主界面",
+      "file": "fusion_full.png"
+    },
+    {
+      "caption": "图4-2  环境建模环境主界面",
+      "file": "modeling_full.png"
+    },
+    {
+      "caption": "图5-1  周界巡逻相机融合与目标框",
+      "file": "fusion_detect.png"
+    },
+    {
+      "caption": "图5-2  目标跟踪结果（ID、类别、位置）",
+      "file": "fusion_tracks.png"
+    },
+    {
+      "caption": "图5-3  激光点云与机器人轨迹",
+      "file": "fusion_cloud.png"
+    },
+    {
+      "caption": "图5-4  相机深度伪彩图",
+      "file": "fusion_depth.png"
+    },
+    {
+      "caption": "图5-5  运行状态与运行指标",
+      "file": "fusion_metrics.png"
+    },
+    {
+      "caption": "图5-6  感知融合录制预览画面（画面不显示时间）",
+      "file": "preview_fusion.jpg"
+    },
+    {
+      "caption": "图5-7  多房间探测基础占据地图",
+      "file": "modeling_map.png"
+    },
+    {
+      "caption": "图5-8  建模环境相机融合结果",
+      "file": "modeling_camera.png"
+    },
+    {
+      "caption": "图5-9  建模环境目标跟踪结果",
+      "file": "modeling_tracks.png"
+    },
+    {
+      "caption": "图5-11  环境建模录制预览画面（画面不显示时间）",
+      "file": "preview_modeling.jpg"
+    },
+    {
+      "caption": "图5-12  环境建模导出的基础占据地图",
+      "file": "map_modeling.png"
+    },
+    {
+      "caption": "图5-10  时序场景变化事件列表（不显示仿真秒数）",
+      "file": "modeling_events_detail.png"
+    }
+  ],
+  "source_commit": "1ca4f64a8bce7ce4bd8e34910271ab6662950c1c",
+  "verification": {
+    "word_sha256": "4b99010e001bcad1e76d1460b4282700fc1ef8b38920a73f5f1e376f4208ae85",
+    "pages": 17,
+    "chapter_pages": {
+      "第一章": 3,
+      "第二章": 5,
+      "第三章": 7,
+      "第四章": 9,
+      "第五章": 13
+    },
+    "embedded_updated_images_check": "passed",
+    "embedded_images": 17,
+    "pytest": "14 passed",
+    "web_check": "passed",
+    "environments_check": "passed",
+    "event_seconds_check": "passed",
+    "layout_review": "passed"
+  }
+}

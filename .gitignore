@@ -8,3 +8,4 @@ gazebo/build/
 # Local work staging / backups and reference material
 .work/
 ref/使用手册.doc
+.~lock.*#
