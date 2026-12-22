@@ -1,0 +1,60 @@
+{
+  "source_directory": "/home/jyfight/virtual_env/.work/contract_cleanup/v1_main_worktree",
+  "base_commit": "f56d8d2ac3fd3fcac8655637559f7e5e1c0aa658",
+  "code_sha256": {
+    "web/index.html": "537a09981a1347bfef09b0490fa3322a1da68672fe13248b11598fe07e64cb00",
+    "web/real.html": "19fb566dadc44af3d70b6a6dd9724d7d9d79ba048388f47aebf56ae8c81fa573",
+    "web/sensors.html": "1529925224bf449ab45e668082ccc7dfb3adf1fa03720d736fc5b1cd7d01ffe6",
+    "go2sim/recording.py": "13456ae58f4e6bd3969bc7e00359ff893e3ef14c91064a2bfa22533ceffff226"
+  },
+  "recordings": [
+    {
+      "module": "fusion",
+      "scene": "perimeter",
+      "directory": "/home/jyfight/virtual_env/outputs/sensor_alignment_20261114/gazebo_validation/fusion/perimeter",
+      "frames": 50,
+      "config_sha256": "888a47d45229119e502b7bd7ebc183ae6704c7fc561ce4147e6fd356bc620eda",
+      "telemetry_sha256": "8a110ad2eb679f79993d5d82e2392adf44bd8e2efb0af4b41a166b60856ff299"
+    },
+    {
+      "module": "fusion",
+      "scene": "building_corridor",
+      "directory": "/home/jyfight/virtual_env/outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_corridor",
+      "frames": 50,
+      "config_sha256": "888a47d45229119e502b7bd7ebc183ae6704c7fc561ce4147e6fd356bc620eda",
+      "telemetry_sha256": "e684c09db1a2b846ce9c3d00b92f449181a7ab9fa0a7d208cb816b17ef08042f"
+    },
+    {
+      "module": "fusion",
+      "scene": "building_rooms",
+      "directory": "/home/jyfight/virtual_env/outputs/sensor_alignment_20261114/gazebo_validation/fusion/building_rooms",
+      "frames": 50,
+      "config_sha256": "888a47d45229119e502b7bd7ebc183ae6704c7fc561ce4147e6fd356bc620eda",
+      "telemetry_sha256": "47c663b281a8b40c042c064786320b42282b407762fbf8eee2791d8cf9264b57"
+    },
+    {
+      "module": "modeling",
+      "scene": "perimeter",
+      "directory": "/home/jyfight/virtual_env/outputs/sensor_alignment_20261114/gazebo_validation/modeling/perimeter",
+      "frames": 50,
+      "config_sha256": "888a47d45229119e502b7bd7ebc183ae6704c7fc561ce4147e6fd356bc620eda",
+      "telemetry_sha256": "ceff5a455b4d8795645738a409817b99fbb49e9a008b6216bd5ea514eff63b34"
+    },
+    {
+      "module": "modeling",
+      "scene": "building_corridor",
+      "directory": "/home/jyfight/virtual_env/outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_corridor",
+      "frames": 50,
+      "config_sha256": "888a47d45229119e502b7bd7ebc183ae6704c7fc561ce4147e6fd356bc620eda",
+      "telemetry_sha256": "23ec57a6861a9b2e07374e9efe78279b0de5ece8ea37e58001de8d961d7d2e8d"
+    },
+    {
+      "module": "modeling",
+      "scene": "building_rooms",
+      "directory": "/home/jyfight/virtual_env/outputs/sensor_alignment_20261114/gazebo_validation/modeling/building_rooms",
+      "frames": 50,
+      "config_sha256": "888a47d45229119e502b7bd7ebc183ae6704c7fc561ce4147e6fd356bc620eda",
+      "telemetry_sha256": "7fe5110dbe5b27640f13a725e05216492832a6b875483b698e439cb65bae85f6"
+    }
+  ]
+}

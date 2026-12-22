@@ -118,7 +118,7 @@
     "source": "仿真环境使用说明.docx",
     "original_image": "image11.jpeg",
     "caption": "图4- 5 用户确认安装关系与变换矩阵",
-    "method": "V1.0 参数页重新截图",
+    "method": "V1.0 参数展开后重新截图",
     "file": "使用说明_image11.png",
     "rectangles": []
   },
@@ -167,9 +167,9 @@
     "rectangles": [
       [
         0,
-        26,
+        45,
         684,
-        47
+        70
       ]
     ]
   },
@@ -226,10 +226,10 @@
     "file": "使用说明_image25.png",
     "rectangles": [
       [
-        41,
-        198,
+        25,
+        190,
         235,
-        259
+        260
       ]
     ]
   },

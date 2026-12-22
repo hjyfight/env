@@ -1,3 +1,21 @@
+diff --git a/go2sim/recording.py b/go2sim/recording.py
+index 1c71990..6c6bd6b 100644
+--- a/go2sim/recording.py
++++ b/go2sim/recording.py
+@@ -78,9 +78,9 @@ class Recorder:
+             canvas[:480,:853]=self.spatial_image(state,images,sim,853,480)
+             canvas[:264,853:]=20
+             canvas[:240,853:]=cv2.resize(images['overview'],(427,240))
+-        lines = [title, state['scene'].upper(), f"Time: {state['time']:.1f}s", f"Robot travel: {state['robot']['distance']:.2f}m", f"Moving actors: {state['actor_count']}", f"Tracks: {len(state['tracks'])}", f"Fused observations: {state['fused']}", f"Lidar points: {state['point_count']}", 'RGB + DEPTH + LIDAR', state.get('engine','MuJoCo')]
++        lines = [title, state['scene'].upper(), f"Robot travel: {state['robot']['distance']:.2f}m", f"Moving actors: {state['actor_count']}", f"Tracks: {len(state['tracks'])}", f"Fused observations: {state['fused']}", f"Lidar points: {state['point_count']}", 'RGB + DEPTH + LIDAR', state.get('engine','MuJoCo')]
+         if sim.module=='mapping':
+-            lines[6]=f"Scene events: {sim.history.total_events}"
++            lines[5]=f"Scene events: {sim.history.total_events}"
+         for i, line in enumerate(lines):
+             cv2.putText(canvas, line, (870, 310+i*35), cv2.FONT_HERSHEY_SIMPLEX, .54, (215, 228, 233), 1, cv2.LINE_AA)
+         self.video.write(cv2.cvtColor(canvas, cv2.COLOR_RGB2BGR))
+diff --git a/web/index.html b/web/index.html
+index 504b8de..1ba1676 100644
 --- a/web/index.html
 +++ b/web/index.html
 @@ -13,7 +13,7 @@
@@ -18,7 +36,7 @@
  </div>
  </main>
  <script>
-@@ -37,6 +37,7 @@
+@@ -37,6 +37,7 @@ if(env)$('scene').value=env.default_scene;
  async function control(action,extra={}){try{const response=await fetch('/api/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra})});if(!response.ok)throw Error(await response.text());$('message').textContent=''}catch(error){$('message').textContent=error.message}}
  $('pause').onclick=()=>control(state?.status==='paused'?'resume':'pause');
  for(const action of ['reset','view','record'])$(action).onclick=()=>control(action);
@@ -26,7 +44,7 @@
  $('scene').onchange=()=>control('scene',{scene:$('scene').value,module:env?.module||state?.module||'all'});
  const canvas=$('cloud'),ctx=canvas.getContext('2d');
  canvas.onpointerdown=e=>{pointer=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
-@@ -50,13 +51,13 @@
+@@ -50,13 +51,13 @@ for(let v=-10;v<=10;v+=2){line([[v,-10,0],[v,10,0]],'#617c8925');line([[-10,v,0]
  for(const p of state.point_preview||[]){const[x,y]=project(p);ctx.fillStyle=`hsl(${160-Math.max(0,Math.min(1,(p[2]+1)/4))*90} 65% 65%)`;ctx.fillRect(x,y,2,2)}
  line(state.robot?.trail,'#80deb9');if(state.robot?.position){const[x,y]=project(state.robot.position);ctx.fillStyle='#fff1a3';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill()}}
  function render(s){state=s;$('status').textContent=({starting:'正在加载',running:'仿真运行中',paused:'已暂停',error:'运行异常'})[s.status]||s.status;if(s.status==='error'){$('message').textContent=s.message||'仿真运行异常';return}if(!s.robot)return;
@@ -42,6 +60,8 @@
  const tbody=$('tracks');tbody.replaceChildren();for(const track of s.tracks){const row=tbody.insertRow();for(const value of ['#'+track.id,({person:'行人',cart:'推车'})[track.kind]||track.kind,track.position.map(v=>v.toFixed(2)).join(' / '),Math.hypot(...track.velocity).toFixed(2)])row.insertCell().textContent=value}if(!s.tracks.length){const cell=tbody.insertRow().insertCell();cell.colSpan=4;cell.textContent='当前没有已确认目标'}
  if(s.seq!==lastSeq){for(const key of ['overview','fusion','map','depth'])$(key).src=`/image/${key}.jpg?s=${s.seq}`;lastSeq=s.seq}draw()}
  async function poll(){try{const response=await fetch('/api/state');if(!response.ok)throw Error('HTTP '+response.status);render(await response.json())}catch(error){$('status').textContent='连接或数据异常';$('message').textContent=error.message}finally{setTimeout(poll,350)}}poll();
+diff --git a/web/real.html b/web/real.html
+index 3c7ad5e..9234a79 100644
 --- a/web/real.html
 +++ b/web/real.html
 @@ -26,19 +26,19 @@
@@ -67,7 +87,7 @@
  const canvas=$('cloud'),ctx=canvas.getContext('2d');let pointer=null;
  canvas.onpointerdown=e=>{pointer=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(!pointer)return;angle+=(e.clientX-pointer[0])*.008;pitch=Math.max(.1,Math.min(1.5,pitch+(e.clientY-pointer[1])*.008));pointer=[e.clientX,e.clientY];draw()};canvas.onpointerup=()=>pointer=null;canvas.onpointercancel=()=>pointer=null;
  canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(2,Math.min(100,zoom*Math.exp(e.deltaY*.001)));draw()},{passive:false});window.addEventListener('resize',draw);
-@@ -68,8 +68,8 @@
+@@ -68,8 +68,8 @@ rows('streams',Object.entries(s.streams).map(([key,v])=>[labels[key]||key,v.live
  rows('observations',s.observations.map(v=>[v.kind==='person'?'行人':v.kind,v.confidence==null?'—':(v.confidence*100).toFixed(0)+'%',v.bbox.join(' / '),v.position?v.position.map(x=>x.toFixed(2)).join(' / ')+' ['+v.position_frame+']':'未定位',v.source]),'当前图像没有检测结果');
  rows('tracks',s.tracks.map(v=>['#'+v.id,v.kind,v.position.map(x=>x.toFixed(2)).join(' / '),Math.hypot(...v.velocity).toFixed(2)]),'世界跟踪尚未就绪或当前没有已确认目标');
  $('trackingState').textContent=s.readiness.world_tracking?'坐标与时钟就绪':'等待坐标与时钟';$('depthDelta').textContent=delta(s.sync.rgb_depth_delta);$('lidarDelta').textContent=delta(s.sync.rgb_lidar_delta);$('odomDelta').textContent=delta(s.sync.lidar_odom_delta);
@@ -78,9 +98,11 @@
  if(s.seq!==lastSeq){for(const key of ['fusion','depth','overview']){const ok=key==='fusion'?s.readiness.rgb:key==='depth'?s.readiness.depth:true;$(key).style.opacity=ok?'1':'.25';if(ok)$(key).src=`/image/${key}.jpg?s=${s.seq}`}lastSeq=s.seq}draw()}
  async function poll(){try{const r=await fetch('/api/state');if(!r.ok)throw Error('HTTP '+r.status);render(await r.json())}catch(e){$('status').textContent='连接已断开'}finally{setTimeout(poll,350)}}poll();
  </script>
+diff --git a/web/sensors.html b/web/sensors.html
+index cdbfde1..7cf4559 100644
 --- a/web/sensors.html
 +++ b/web/sensors.html
-@@ -34,8 +34,7 @@
+@@ -34,8 +34,7 @@ td.status.description{color:var(--muted)}.notice.description{color:var(--muted)}
  <div class="footer">RGB 与深度配置为 6 Hz，MID360 为 10 Hz。仿真按各自时间戳关联，并使用雷达采样时刻的机身位姿；融合及 ROS 输出按相机处理节奏选取雷达帧。</div>
  </div>
  </main>
@@ -90,7 +112,7 @@
  function row(label,real,sim,status,pending=false,description=false){const tr=document.createElement('tr');for(const [i,text] of [label,real,sim,status].entries()){const td=document.createElement('td');td.textContent=text;if(i===3)td.className='status'+(pending?' pending':description?' description':'');tr.append(td)}el('parameterRows').append(tr)}
  function installationMatches(record,c,l,m){
   const confirmation=record?.installation_confirmation;
-@@ -43,15 +42,16 @@
+@@ -43,15 +42,16 @@ function installationMatches(record,c,l,m){
   const relative=confirmation?.relative_camera_lidar;
   const relativeMatched=confirmation?.confirmed===true&&m.confirmed===true&&relative?.parent===m.parent&&relative?.child===m.child&&same(relative?.translation,m.translation)&&same(relative?.rpy_rad,m.rpy_rad);
   const baseMatched=relativeMatched&&same(confirmation?.camera_to_base?.position,c.position)&&same(confirmation?.camera_to_base?.rpy_deg,c.rpy_deg)&&same(confirmation?.lidar_to_base?.position,l.position)&&same(confirmation?.lidar_to_base?.rpy_deg,l.rpy_deg);
@@ -110,7 +132,7 @@
   el('rgbValue').textContent=size(r);el('rgbCaption').textContent=`驱动 ${s.driver_camera['rgb_camera.profile']} · 实测 ${r.received_hz} Hz`;
   el('depthValue').textContent=size(d);el('depthCaption').textContent=`16UC1 · 实测 ${d.received_hz} Hz · 对齐后 ${size(r)}`;
   el('lidarValue').textContent=`${s.lidar.configured_hz} Hz`;el('lidarCaption').textContent=`${s.lidar.points.toLocaleString()} 点 / 本次采样帧 · ${s.lidar.frame}`;
-@@ -78,12 +78,12 @@
+@@ -78,12 +78,12 @@ function render(s){
   row('雷达视场 / 量程','本次采集记录未覆盖完整范围',`水平 360°；垂直 ${l.vertical_fov_deg.join('—')}°；${l.min_range}—${l.max_range} m`,'仿真视场与量程',false,true);
   row('相机 ↔ 雷达安装',`平移 [${vec(m.translation)}] m；RPY [${vec(m.rpy_rad)}] rad`,'按同一方向与坐标轴接入',installation.relativeMatched?'与实机安装一致（用户确认）':'用户确认的相对安装参数');
   const baseValues=`相机 XYZ [${vec(c.position)}] m；RPY [${vec(c.rpy_deg)}]°\n雷达 XYZ [${vec(l.position)}] m；RPY [${vec(l.rpy_deg)}]°`;
@@ -126,17 +148,3 @@
   el('downloads').replaceChildren();for(const item of s.downloads){const a=document.createElement('a');a.href=item.url;a.download=item.id+'.json';a.textContent=item.label+' ↓';el('downloads').append(a)}
   if(s.projection_image&&s.projection?.frames.length){el('projectionSection').classList.remove('hidden');el('projection').src=s.projection_image;const frames=s.projection.frames,med=frames.map(f=>f.median_absolute_depth_delta_m).filter(v=>v!==null),p95=frames.map(f=>f.p95_absolute_depth_delta_m).filter(v=>v!==null);el('projectionStats').replaceChildren();for(const text of [`采样 ${frames.length} 帧`,`各帧深度差中位数：${Math.min(...med).toFixed(3)}—${Math.max(...med).toFixed(3)} m`,`各帧 P95：${Math.min(...p95).toFixed(3)}—${Math.max(...p95).toFixed(3)} m`]){const span=document.createElement('span');span.textContent=text;el('projectionStats').append(span)}}
   el('content').classList.remove('hidden');
---- a/go2sim/recording.py
-+++ b/go2sim/recording.py
-@@ -78,9 +78,9 @@
-             canvas[:480,:853]=self.spatial_image(state,images,sim,853,480)
-             canvas[:264,853:]=20
-             canvas[:240,853:]=cv2.resize(images['overview'],(427,240))
--        lines = [title, state['scene'].upper(), f"Time: {state['time']:.1f}s", f"Robot travel: {state['robot']['distance']:.2f}m", f"Moving actors: {state['actor_count']}", f"Tracks: {len(state['tracks'])}", f"Fused observations: {state['fused']}", f"Lidar points: {state['point_count']}", 'RGB + DEPTH + LIDAR', state.get('engine','MuJoCo')]
-+        lines = [title, state['scene'].upper(), f"Robot travel: {state['robot']['distance']:.2f}m", f"Moving actors: {state['actor_count']}", f"Tracks: {len(state['tracks'])}", f"Fused observations: {state['fused']}", f"Lidar points: {state['point_count']}", 'RGB + DEPTH + LIDAR', state.get('engine','MuJoCo')]
-         if sim.module=='mapping':
--            lines[6]=f"Scene events: {sim.history.total_events}"
-+            lines[5]=f"Scene events: {sim.history.total_events}"
-         for i, line in enumerate(lines):
-             cv2.putText(canvas, line, (870, 310+i*35), cv2.FONT_HERSHEY_SIMPLEX, .54, (215, 228, 233), 1, cv2.LINE_AA)
-         self.video.write(cv2.cvtColor(canvas, cv2.COLOR_RGB2BGR))
