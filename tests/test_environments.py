@@ -53,7 +53,7 @@ def test_each_environment_records_its_own_outputs_in_all_scenes(tmp_path,name,sc
             assert state['map']['observed_cells']>100 and state['changes']['total_events']>=5
             assert not (output/'fusion_results.jsonl').exists()
             reference=json.loads((output/'scene_reference.json').read_text())
-            assert {o['role'] for o in reference['objects']}=={'structure','fixed_obstacle'}
+            assert {o['role'] for o in reference['objects']}=={o['role'] for o in sim.layout['geometries']}
     finally:
         if recorder:recorder.close(sim,error='test interrupted')
         sim.close()

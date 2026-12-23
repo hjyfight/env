@@ -1,8 +1,10 @@
-"""Go2 pure simulation, perception fusion and dynamic mapping demo."""
-import os
-from pathlib import Path
+"""Go2 Dual-Environment Embodied Intelligence Validation Platform.
 
-# Offscreen EGL also works through Mesa on machines without an accessible GPU.
-os.environ.setdefault('MUJOCO_GL', 'egl')
-if not Path('/dev/nvidia0').exists() and Path('/usr/share/glvnd/egl_vendor.d/50_mesa.json').exists():
-    os.environ.setdefault('__EGL_VENDOR_LIBRARY_FILENAMES', '/usr/share/glvnd/egl_vendor.d/50_mesa.json')
+Three-layer architecture:
+- go2sim.core         Shared physics, scene layouts, virtual sensors, and Gazebo/MuJoCo engines
+- go2sim.fusion_env   Environment 1: Multi-Source Heterogeneous Perception Fusion
+- go2sim.modeling_env Environment 2: Environment Perception & Modeling
+"""
+from . import core, fusion_env, modeling_env
+
+__all__ = ['core', 'fusion_env', 'modeling_env']

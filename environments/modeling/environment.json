@@ -1,6 +1,6 @@
 {
   "id": "modeling",
-  "title": "具身智能环境感知与建模",
+  "title": "8892 环境建模验证工作台",
   "short_title": "环境感知与建模验证环境",
   "subtitle": "静态空间结构 / 固定障碍布局 / 动态目标与时序变化",
   "module": "mapping",
@@ -26,7 +26,10 @@
     "environment.json",
     "summary.json",
     "run_report.md",
-    "scene_layout.json"
+    "scene_layout.json",
+    "modeling_evaluation.json",
+    "ghost_compare.png"
   ],
-  "engine": "gazebo"
+  "engine": "gazebo",
+  "ui_template": "modeling.html"
 }

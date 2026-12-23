@@ -1,6 +1,6 @@
 {
   "id": "fusion",
-  "title": "具身智能多源异构感知融合",
+  "title": "8891 感知融合验证工作台",
   "short_title": "多源异构感知融合验证环境",
   "subtitle": "可见光 / 深度 / 激光雷达 · 统一表达、关联与融合结果验证",
   "module": "fusion",
@@ -23,7 +23,9 @@
     "environment.json",
     "summary.json",
     "run_report.md",
-    "scene_layout.json"
+    "scene_layout.json",
+    "fusion_evaluation.json"
   ],
-  "engine": "gazebo"
+  "engine": "gazebo",
+  "ui_template": "fusion.html"
 }

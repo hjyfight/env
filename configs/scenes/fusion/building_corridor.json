@@ -1,0 +1,590 @@
+{
+  "schema_version": 1,
+  "id": "building_corridor",
+  "name": "楼宇走廊",
+  "provenance": {
+    "status": "example",
+    "site": null,
+    "evidence": [],
+    "note": "按用户确认的任务类型构建；尚未取得真实场地尺寸及照片。"
+  },
+  "bounds_m": [
+    -12.5,
+    12.5,
+    -5.2,
+    5.2
+  ],
+  "robot_route_m": [
+    [
+      -10,
+      -2.9
+    ],
+    [
+      10,
+      -2.9
+    ],
+    [
+      10,
+      2.9
+    ],
+    [
+      -10,
+      2.9
+    ]
+  ],
+  "geometries": [
+    {
+      "name": "floor",
+      "kind": "plane",
+      "position_m": [
+        0,
+        0,
+        0
+      ],
+      "size_m": [
+        14,
+        6,
+        0.1
+      ],
+      "rgba": [
+        0.26,
+        0.29,
+        0.34,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "wall_side_-1",
+      "kind": "box",
+      "position_m": [
+        0,
+        -4.7,
+        1.3
+      ],
+      "size_m": [
+        12,
+        0.12,
+        1.3
+      ],
+      "rgba": [
+        0.48,
+        0.55,
+        0.61,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "wall_end_-1",
+      "kind": "box",
+      "position_m": [
+        -12,
+        0,
+        1.3
+      ],
+      "size_m": [
+        0.12,
+        4.7,
+        1.3
+      ],
+      "rgba": [
+        0.48,
+        0.55,
+        0.61,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "cabinet_-1_0",
+      "kind": "box",
+      "position_m": [
+        -8,
+        -4.1,
+        0.65
+      ],
+      "size_m": [
+        0.45,
+        0.3,
+        0.65
+      ],
+      "rgba": [
+        0.37,
+        0.45,
+        0.5,
+        1
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "wall_door_-1_0",
+      "kind": "box",
+      "position_m": [
+        -6.6,
+        -4.0,
+        1.3
+      ],
+      "size_m": [
+        0.12,
+        0.6,
+        1.3
+      ],
+      "rgba": [
+        0.48,
+        0.55,
+        0.61,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "cabinet_-1_1",
+      "kind": "box",
+      "position_m": [
+        -2,
+        -4.1,
+        0.65
+      ],
+      "size_m": [
+        0.45,
+        0.3,
+        0.65
+      ],
+      "rgba": [
+        0.37,
+        0.45,
+        0.5,
+        1
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "wall_door_-1_1",
+      "kind": "box",
+      "position_m": [
+        -0.6000000000000001,
+        -4.0,
+        1.3
+      ],
+      "size_m": [
+        0.12,
+        0.6,
+        1.3
+      ],
+      "rgba": [
+        0.48,
+        0.55,
+        0.61,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "cabinet_-1_2",
+      "kind": "box",
+      "position_m": [
+        4,
+        -4.1,
+        0.65
+      ],
+      "size_m": [
+        0.45,
+        0.3,
+        0.65
+      ],
+      "rgba": [
+        0.37,
+        0.45,
+        0.5,
+        1
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "wall_door_-1_2",
+      "kind": "box",
+      "position_m": [
+        5.4,
+        -4.0,
+        1.3
+      ],
+      "size_m": [
+        0.12,
+        0.6,
+        1.3
+      ],
+      "rgba": [
+        0.48,
+        0.55,
+        0.61,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "cabinet_-1_3",
+      "kind": "box",
+      "position_m": [
+        9,
+        -4.1,
+        0.65
+      ],
+      "size_m": [
+        0.45,
+        0.3,
+        0.65
+      ],
+      "rgba": [
+        0.37,
+        0.45,
+        0.5,
+        1
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "wall_door_-1_3",
+      "kind": "box",
+      "position_m": [
+        10.4,
+        -4.0,
+        1.3
+      ],
+      "size_m": [
+        0.12,
+        0.6,
+        1.3
+      ],
+      "rgba": [
+        0.48,
+        0.55,
+        0.61,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "wall_side_1",
+      "kind": "box",
+      "position_m": [
+        0,
+        4.7,
+        1.3
+      ],
+      "size_m": [
+        12,
+        0.12,
+        1.3
+      ],
+      "rgba": [
+        0.48,
+        0.55,
+        0.61,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "wall_end_1",
+      "kind": "box",
+      "position_m": [
+        12,
+        0,
+        1.3
+      ],
+      "size_m": [
+        0.12,
+        4.7,
+        1.3
+      ],
+      "rgba": [
+        0.48,
+        0.55,
+        0.61,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "cabinet_1_0",
+      "kind": "box",
+      "position_m": [
+        -8,
+        4.1,
+        0.65
+      ],
+      "size_m": [
+        0.45,
+        0.3,
+        0.65
+      ],
+      "rgba": [
+        0.37,
+        0.45,
+        0.5,
+        1
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "wall_door_1_0",
+      "kind": "box",
+      "position_m": [
+        -6.6,
+        4.0,
+        1.3
+      ],
+      "size_m": [
+        0.12,
+        0.6,
+        1.3
+      ],
+      "rgba": [
+        0.48,
+        0.55,
+        0.61,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "cabinet_1_1",
+      "kind": "box",
+      "position_m": [
+        -2,
+        4.1,
+        0.65
+      ],
+      "size_m": [
+        0.45,
+        0.3,
+        0.65
+      ],
+      "rgba": [
+        0.37,
+        0.45,
+        0.5,
+        1
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "wall_door_1_1",
+      "kind": "box",
+      "position_m": [
+        -0.6000000000000001,
+        4.0,
+        1.3
+      ],
+      "size_m": [
+        0.12,
+        0.6,
+        1.3
+      ],
+      "rgba": [
+        0.48,
+        0.55,
+        0.61,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "cabinet_1_2",
+      "kind": "box",
+      "position_m": [
+        4,
+        4.1,
+        0.65
+      ],
+      "size_m": [
+        0.45,
+        0.3,
+        0.65
+      ],
+      "rgba": [
+        0.37,
+        0.45,
+        0.5,
+        1
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "wall_door_1_2",
+      "kind": "box",
+      "position_m": [
+        5.4,
+        4.0,
+        1.3
+      ],
+      "size_m": [
+        0.12,
+        0.6,
+        1.3
+      ],
+      "rgba": [
+        0.48,
+        0.55,
+        0.61,
+        1
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "cabinet_1_3",
+      "kind": "box",
+      "position_m": [
+        9,
+        4.1,
+        0.65
+      ],
+      "size_m": [
+        0.45,
+        0.3,
+        0.65
+      ],
+      "rgba": [
+        0.37,
+        0.45,
+        0.5,
+        1
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "wall_door_1_3",
+      "kind": "box",
+      "position_m": [
+        10.4,
+        4.0,
+        1.3
+      ],
+      "size_m": [
+        0.12,
+        0.6,
+        1.3
+      ],
+      "rgba": [
+        0.48,
+        0.55,
+        0.61,
+        1
+      ],
+      "role": "structure"
+    }
+  ],
+  "actors": [
+    {
+      "name": "person_1",
+      "kind": "person",
+      "center": [
+        -5.2,
+        0.95
+      ],
+      "radius": [
+        0.45,
+        0.12
+      ],
+      "period": 19.78,
+      "phase": 3.491592653589793
+    },
+    {
+      "name": "person_2",
+      "kind": "person",
+      "center": [
+        -1.8,
+        0.95
+      ],
+      "radius": [
+        0.55,
+        0.12
+      ],
+      "period": 25.955000000000002,
+      "phase": 0.85
+    },
+    {
+      "name": "person_3",
+      "kind": "person",
+      "center": [
+        2.8,
+        0.95
+      ],
+      "radius": [
+        0.5,
+        0.12
+      ],
+      "period": 23.25,
+      "phase": 0.44999999999999996
+    },
+    {
+      "name": "cart_1",
+      "kind": "cart",
+      "center": [
+        -5,
+        -0.75
+      ],
+      "radius": [
+        0.8,
+        0.1
+      ],
+      "period": 29.915,
+      "phase": 1.0499999999999998
+    },
+    {
+      "name": "cart_2",
+      "kind": "cart",
+      "center": [
+        2.5,
+        -0.75
+      ],
+      "radius": [
+        0.8,
+        0.1
+      ],
+      "period": 37.0,
+      "phase": 1.4500000000000002
+    }
+  ],
+  "separation": {
+    "robot_radius_m": 0.8,
+    "actor_radius_m": {
+      "person": 0.35,
+      "cart": 0.6
+    },
+    "robot_tracking_allowance_m": 0.25,
+    "route_clearance_m": 0.3,
+    "actor_clearance_m": 0.35,
+    "stop_clearance_m": 0.2,
+    "description": "Separate moving-target envelopes from each other and from the Go2 route. Distances use conservative horizontal body envelopes; runtime guard uses simulation entity poses only."
+  },
+  "scenario_profile": {
+    "environment": "fusion",
+    "title": "楼宇走廊 · 纵深测距与局部遮挡",
+    "focus": "长走廊近远距离定位、侧门遮挡和端部暗光",
+    "challenges": [
+      "长纵深测距",
+      "侧门视场衔接",
+      "端部低光照"
+    ],
+    "light_zones": [
+      {
+        "label": "东端暗光段",
+        "bounds_m": [
+          5,
+          12,
+          -5,
+          5
+        ],
+        "brightness": 0.3
+      }
+    ]
+  },
+  "lighting": {
+    "floor_checker": [
+      ".22 .25 .30",
+      ".28 .31 .36"
+    ]
+  }
+}

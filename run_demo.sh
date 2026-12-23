@@ -23,4 +23,10 @@ if [[ " $* " == *" --ros "* ]]; then
   export ROS_LOG_DIR="$PROJECT_DIR/outputs/ros_logs"
   unset CYCLONEDDS_URI FASTRTPS_DEFAULT_PROFILES_FILE FASTDDS_DEFAULT_PROFILES_FILE
 fi
-exec .venv/bin/python -m go2sim.app "$@"
+GO2SIM_APP_ENTRY=go2sim.app
+if [[ " $* " == *" --environment fusion "* ]]; then
+  GO2SIM_APP_ENTRY=go2sim.fusion_env.app
+elif [[ " $* " == *" --environment modeling "* ]]; then
+  GO2SIM_APP_ENTRY=go2sim.modeling_env.app
+fi
+exec .venv/bin/python -m "$GO2SIM_APP_ENTRY" "$@"

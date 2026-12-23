@@ -11,12 +11,14 @@
 #include <ignition/plugin/Register.hh>
 #include <ignition/transport/Node.hh>
 #include <ignition/msgs/image.pb.h>
+#include <ignition/msgs/int32.pb.h>
 #include <ignition/msgs/pointcloud_packed.pb.h>
 #include <ignition/msgs/camera_info.pb.h>
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <unistd.h>
 #include <array>
+#include <atomic>
 #include <chrono>
 #include <cmath>
 #include <cstring>
@@ -42,11 +44,20 @@ bool Transfer(int fd,void *ptr,size_t n,bool write) {
 struct Packet { uint32_t magic=0x47325457,channel;double time;uint32_t width,height,step,bytes; };
 static_assert(sizeof(Packet)==32);
 struct Actor {Entity entity;double cx=0,cy=0,rx=0,ry=0,period=1,phase=0,speed=0;std::vector<ignition::math::Vector2d> path;};
+struct MovableState {double start_s=0,x=0,y=0,z=0,yaw=0;};
+struct MovableObstacle {Entity entity;double cycle_s=0;std::vector<MovableState> states;};
+
 class TwinSystem:public System,public ISystemConfigure,public ISystemPreUpdate {
   int control=-1,sensors=-1;bool initialized=false,failed=false;
   sdf::ElementPtr configuration;
   Entity base=kNullEntity;std::vector<Entity> joints;std::vector<double> initial;
-  std::vector<Actor> actors;std::mutex sendMutex;ignition::transport::Node node;
+  std::vector<Actor> actors;
+  std::vector<MovableObstacle> movables;
+  std::atomic<int> movableShift{0};
+  std::mutex sendMutex;ignition::transport::Node node;
+  void OnMovableShift(const ignition::msgs::Int32 &msg) {
+    movableShift.store(msg.data());
+  }
   void SendCameraInfo(uint32_t channel,const ignition::msgs::CameraInfo &msg) {
     if(msg.intrinsics().k_size()!=9)return;
     std::array<double,9> k;
@@ -78,7 +89,7 @@ class TwinSystem:public System,public ISystemConfigure,public ISystemPreUpdate {
     std::lock_guard<std::mutex> lock(sendMutex);if(sensors>=0){Transfer(sensors,&p,sizeof(p),true);Transfer(sensors,xyz.data(),p.bytes,true);}
   }
  public:
-  ~TwinSystem() override {node.Unsubscribe("/twin/rgbd/image");node.Unsubscribe("/twin/rgbd/depth_image");node.Unsubscribe("/twin/lidar/points");node.Unsubscribe("/twin/overview/image");node.Unsubscribe("/twin/rgbd/camera_info");node.Unsubscribe("/twin/depth_raw/depth_image");node.Unsubscribe("/twin/depth_raw/camera_info");if(control>=0)close(control);if(sensors>=0)close(sensors);}
+  ~TwinSystem() override {node.Unsubscribe("/twin/rgbd/image");node.Unsubscribe("/twin/rgbd/depth_image");node.Unsubscribe("/twin/lidar/points");node.Unsubscribe("/twin/overview/image");node.Unsubscribe("/twin/rgbd/camera_info");node.Unsubscribe("/twin/depth_raw/depth_image");node.Unsubscribe("/twin/depth_raw/camera_info");node.Unsubscribe("/twin/movable_shift");if(control>=0)close(control);if(sensors>=0)close(sensors);}
   void Configure(const Entity &,const std::shared_ptr<const sdf::Element> &sdf,EntityComponentManager &,EventManager &) override {
     configuration=sdf->Clone();
   }
@@ -100,12 +111,29 @@ class TwinSystem:public System,public ISystemConfigure,public ISystemPreUpdate {
       }else{auto center=item->Get<ignition::math::Vector2d>("center"),radius=item->Get<ignition::math::Vector2d>("radius");a.cx=center.X();a.cy=center.Y();a.rx=radius.X();a.ry=radius.Y();a.period=item->Get<double>("period");}
       a.phase=item->Get<double>("phase",0).first;actors.push_back(a);
     }
+    if(config->HasElement("movable")){
+      for(auto item=config->GetElement("movable");item;item=item->GetNextElement("movable")){
+        MovableObstacle m;m.entity=ecm.EntityByComponents(c::Model(),c::Name(item->Get<std::string>("name")));
+        m.cycle_s=item->Get<double>("cycle_s",0).first;
+        for(auto st=item->GetElement("state");st;st=st->GetNextElement("state")){
+          MovableState ms;
+          ms.start_s=st->Get<double>("start_s",0).first;
+          ms.x=st->Get<double>("x",0).first;
+          ms.y=st->Get<double>("y",0).first;
+          ms.z=st->Get<double>("z",0).first;
+          ms.yaw=st->Get<double>("yaw",0).first;
+          m.states.push_back(ms);
+        }
+        if(m.entity!=kNullEntity&&!m.states.empty())movables.push_back(m);
+      }
+    }
     std::function<void(const ignition::msgs::Image&)> rgb=[this](auto &m){Image(1,m);},depth=[this](auto &m){Image(2,m);},overview=[this](auto &m){Image(4,m);};
     node.Subscribe("/twin/rgbd/image",rgb);node.Subscribe("/twin/rgbd/depth_image",depth);node.Subscribe("/twin/overview/image",overview);node.Subscribe("/twin/lidar/points",&TwinSystem::Cloud,this);
     node.Subscribe("/twin/rgbd/camera_info",&TwinSystem::CameraInfo,this);
     std::function<void(const ignition::msgs::Image&)> rawDepth=[this](auto &m){Image(6,m);};
     node.Subscribe("/twin/depth_raw/depth_image",rawDepth);
     node.Subscribe("/twin/depth_raw/camera_info",&TwinSystem::DepthCameraInfo,this);
+    node.Subscribe("/twin/movable_shift",&TwinSystem::OnMovableShift,this);
   }
   void PreUpdate(const UpdateInfo &info,EntityComponentManager &ecm) override {
     if(info.paused)return;
@@ -117,6 +145,15 @@ class TwinSystem:public System,public ISystemConfigure,public ISystemPreUpdate {
       else{double length=0;for(size_t i=0;i<a.path.size();i++)length+=(a.path[(i+1)%a.path.size()]-a.path[i]).Length();double d=fmod(t*a.speed+a.phase,length);size_t i=0;for(;i+1<a.path.size();i++){double l=(a.path[i+1]-a.path[i]).Length();if(d<l)break;d-=l;}auto delta=a.path[(i+1)%a.path.size()]-a.path[i];auto xy=a.path[i]+delta*(d/delta.Length());x=xy.X();y=xy.Y();yaw=atan2(delta.Y(),delta.X());}
       Model(a.entity).SetWorldPoseCmd(ecm,ignition::math::Pose3d(x,y,0,0,0,yaw));
     }
+    int shift=movableShift.load();
+    for(auto &m:movables){
+      double local_t=m.cycle_s>0?fmod(t,m.cycle_s):t;
+      size_t idx=0;
+      for(size_t i=0;i<m.states.size();i++)if(local_t>=m.states[i].start_s)idx=i;
+      if(shift!=0)idx=(idx+static_cast<size_t>((shift%static_cast<int>(m.states.size())+static_cast<int>(m.states.size()))%static_cast<int>(m.states.size())))%m.states.size();
+      const auto &st=m.states[idx];
+      Model(m.entity).SetWorldPoseCmd(ecm,ignition::math::Pose3d(st.x,st.y,0,0,0,st.yaw));
+    }
     std::vector<double> state(38+3*actors.size(),0.);state[0]=t;auto p=worldPose(base,ecm);auto q=p.Rot();
     for(size_t i=0;i<actors.size();i++){
       auto position=worldPose(actors[i].entity,ecm).Pos();
@@ -127,9 +164,9 @@ class TwinSystem:public System,public ISystemConfigure,public ISystemPreUpdate {
     auto angular=q.RotateVectorReverse(Link(base).WorldAngularVelocity(ecm).value_or(ignition::math::Vector3d::Zero));
     for(int i=0;i<3;i++){state[8+i]=linear[i];state[11+i]=angular[i];}
     for(size_t i=0;i<joints.size();i++){
-      auto p=ecm.Component<c::JointPosition>(joints[i]);auto v=ecm.Component<c::JointVelocity>(joints[i]);
-      if(!p||!v||p->Data().empty()||v->Data().empty())return;
-      state[14+i]=p->Data()[0];state[26+i]=v->Data()[0];
+      auto jp=ecm.Component<c::JointPosition>(joints[i]);auto jv=ecm.Component<c::JointVelocity>(joints[i]);
+      if(!jp||!jv||jp->Data().empty()||jv->Data().empty())return;
+      state[14+i]=jp->Data()[0];state[26+i]=jv->Data()[0];
     }
     std::array<double,12> torque{};
     if(!failed&&(!Transfer(control,state.data(),state.size()*sizeof(double),true)||!Transfer(control,torque.data(),sizeof(torque),false))){failed=true;ignerr<<"Python control connection closed; joint forces disabled"<<std::endl;}

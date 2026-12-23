@@ -1,0 +1,166 @@
+"""Integration checks for six distinct profiles, exclusive controls and honest evaluation."""
+from http.server import ThreadingHTTPServer
+import json
+import threading
+import urllib.request
+import urllib.error
+
+import numpy as np
+import pytest
+from go2sim.core.server import Shared, make_handler
+from go2sim.core.environments import load_environment
+from go2sim.core.layouts import load_scene
+from go2sim.core.sensors import SensorFrame
+from go2sim.core.simulation import Simulation
+from go2sim.core.recording import Recorder
+from go2sim.core.observations import Detection
+from go2sim.fusion_env.degradation import DegradationInjector
+from go2sim.fusion_env.evaluator import FusionEvaluator
+from go2sim.modeling_env.evaluator import ModelingEvaluator
+from go2sim.modeling_env.mapping import DualOccupancyMapper
+from go2sim.modeling_env.modeling import SceneHistory
+
+SCENES = ['perimeter', 'building_corridor', 'building_rooms']
+
+
+def test_six_profiles_have_distinct_geometry_routes_and_workloads():
+    profiles = [load_scene(scene, environment=env) for env in ['fusion', 'modeling'] for scene in SCENES]
+    assert len({d['sha256'] for d in profiles}) == 6
+    assert len({json.dumps(d['geometries'], sort_keys=True) for d in profiles}) == 3
+    assert len({json.dumps(d['robot_route_m']) for d in profiles}) == 6
+    for d in profiles:
+        assert len(d['actors']) >= 5
+        assert {a['kind'] for a in d['actors']} == {'person', 'cart'}
+        assert d['separation_check']['minimum_robot_route_clearance_m'] >= .2999
+        if d['scenario_profile']['environment'] == 'fusion':
+            assert d['scenario_profile']['light_zones'] and not d.get('movable_obstacles')
+        else:
+            assert d['movable_obstacles'][0]['states'][1]['start_s'] == 25
+            assert len(d['movable_obstacles'][0]['states']) == 3
+
+
+@pytest.mark.parametrize('env', ['fusion', 'modeling'])
+def test_exclusive_http_pages_controls_and_assets(env):
+    shared = Shared(load_environment(env))
+    server = ThreadingHTTPServer(('127.0.0.1', 0), make_handler(shared))
+    worker = threading.Thread(target=server.serve_forever, daemon=True); worker.start()
+    url = f'http://127.0.0.1:{server.server_port}'
+    def post(payload):
+        req = urllib.request.Request(url+'/api/control', data=json.dumps(payload).encode(),
+                                     headers={'Content-Type':'application/json'}, method='POST')
+        return urllib.request.urlopen(req)
+    try:
+        html = urllib.request.urlopen(url).read().decode()
+        assert f'src="/{env}.js"' in html and 'window.GO2_ENV = {' in html
+        assert ('id="layerMap"' in html) == (env == 'modeling')
+        assert ('id="mode"' in html) == (env == 'fusion')
+        for asset in ['/workbench.js','/workbench.css',f'/{env}.js']:
+            assert urllib.request.urlopen(url+asset).status == 200
+        own = {'action':'fusion_config','perception_mode':'rgb_only','degradations':{'low_light':True}} if env == 'fusion' else {'action':'relocate_obstacle'}
+        assert post(own).status == 202
+        other = {'action':'relocate_obstacle'} if env == 'fusion' else {'action':'fusion_config','perception_mode':'fusion'}
+        with pytest.raises(urllib.error.HTTPError) as failure:post(other)
+        assert failure.value.code == 409
+        with pytest.raises(urllib.error.HTTPError) as failure:post({'action':'fusion_config','degradations':{'low_light':'false'}})
+        assert failure.value.code == 400
+    finally:
+        server.shutdown(); server.server_close(); worker.join()
+
+
+def frame():
+    return SensorFrame(time=1.,rgb=np.full((32,32,3),200,np.uint8),depth=np.ones((32,32),np.float32),
+                       points=np.array([[0.,0.,1.]]),K=np.array([[20.,0.,16.],[0.,20.,16.],[0.,0.,1.]]),
+                       camera_origin=np.zeros(3),camera_rotation=np.eye(3),lidar_origin=np.zeros(3),lidar_rotation=np.eye(3))
+
+
+def det(position, source):
+    return Detection('person',[10,10,10,10],np.ones((32,32),bool),np.array(position,float),source=source)
+
+
+def test_fusion_baseline_uses_same_frame_even_in_rgb_mode_and_keeps_misses():
+    e = FusionEvaluator();cfg=DegradationInjector().config.as_dict();cfg['perception_mode']='rgb_only'
+    truth=[dict(name='p',kind='person',position=[0.,0.,1.])]
+    modes={'rgb_only':[det([1.,0.,1.],'rgb_only')],'fusion':[det([.1,0.,1.],'rgbd+lidar')]}
+    first=e.evaluate(frame(),modes['rgb_only'],[],truth,cfg,modes)
+    assert first['frame_fusion_error_m']==.1 and first['active_mode_error_m']==1.
+    assert first['error_reduction_vs_single_pct']==90.
+    assert first['comparison_rows'][0]['fused_xy']==[.1,0.]
+    cfg['degradations']['low_light']=True
+    second=e.evaluate(frame(),[],[],truth,cfg,{'rgb_only':[],'fusion':modes['fusion']})
+    assert second['error_reduction_vs_single_pct'] is None
+    assert second['comparison_rows'][0]['rgb_mono_xy'] is None
+    assert second['frame_mode_stats']['rgb_only']['missed_in_fov']==1
+    assert second['frame_fusion_error_m']==.1
+
+
+def test_degradation_changes_measurements_without_mutating_raw_frame():
+    f=frame();injector=DegradationInjector({'degradations':{'low_light':True,'depth_noise':True,'lidar_sparse':True}})
+    changed,_=injector.apply(f);again,_=injector.apply(f)
+    assert np.array_equal(f.rgb,np.full_like(f.rgb,200))
+    assert changed.rgb.mean()<f.rgb.mean()/2
+    assert np.array_equal(changed.rgb,again.rgb)
+    assert np.count_nonzero(changed.depth==0)>0
+    assert not np.array_equal(changed.points,f.points)
+    with pytest.raises(ValueError):injector.update({'degradations':{'low_light':'false'}})
+
+
+def test_ghost_comparison_changes_only_dynamic_masking():
+    m=DualOccupancyMapper({'bounds':[-5,5,-5,5],'resolution':.1})
+    points=np.array([[3,0,.8],[1,1,.8]],float);origin=np.array([0,0,.5])
+    for _ in range(6):m.update(points,origin,[],.1)
+    assert np.array_equal(m.static_map.grid,m.unfiltered_map.grid)
+    m=DualOccupancyMapper({'bounds':[-5,5,-5,5],'resolution':.1})
+    for _ in range(6):m.update(points,origin,[dict(kind='person',position=[1.,1.])],.1)
+    col,row=m.static_map.cells(points)[1]
+    assert m.static_map.occupancy()[row,col]<50 and m.unfiltered_map.occupancy()[row,col]>80
+
+
+def test_relocation_requires_sensor_evidence_and_counts_transition_once():
+    layout=dict(geometries=[],actors=[],scenario_profile={})
+    cfg={'bounds':[-5,5,-5,5],'resolution':.1};m=DualOccupancyMapper(cfg);e=ModelingEvaluator(layout,cfg)
+    h=SceneHistory(m.static_map.grid.shape,bounds=cfg['bounds'],resolution=.1)
+    mob=dict(name='box',label='箱体',size_m=[.25,.25,.5],position_m=[1.,0.,.5],yaw_deg=0,
+             active_state_index=0,states_count=2,active_zone='原位置',previous_xy=[3.,0.])
+    a,_=e.evaluate(m,[],[mob],None);h.update(m.static_map.occupancy(),[],0,a['movable_obstacles'])
+    mob.update(position_m=[3.,0.,.5],active_state_index=1,active_zone='新位置')
+    a,_=e.evaluate(m,[],[mob],None);h.update(m.static_map.occupancy(),[],1,a['movable_obstacles'])
+    assert e.relocation_detected_total==0
+    assert [event['event'] for event in h.last_changes['events']]==['obstacle_scheduled']
+    m.static_map.grid[50,80]=3;m.static_map.observed[50,80]=True
+    a,_=e.evaluate(m,[],[mob],None);h.update(m.static_map.occupancy(),[],2,a['movable_obstacles'])
+    assert e.relocation_detected_total==1
+    assert any(ev['event']=='obstacle_relocated' for ev in h.last_changes['events'])
+    for t in range(3,6):
+        a,_=e.evaluate(m,[],[mob],None);h.update(m.static_map.occupancy(),[],t,a['movable_obstacles'])
+    assert e.relocation_detected_total==1 and not h.last_changes['events']
+
+
+@pytest.mark.parametrize('env', ['fusion','modeling'])
+@pytest.mark.parametrize('scene', SCENES)
+def test_six_runtime_pipelines_record_evaluations(tmp_path, env, scene):
+    profile=load_environment(env);sim=Simulation(scene,profile['module'],environment=profile);rec=None
+    try:
+        rec=Recorder(sim,tmp_path/env)
+        for _ in range(4):
+            f,s,images=sim.tick();rec.write(f,s,images,sim)
+        output=rec.close(sim);rec=None
+        assert s['scenario_profile']['environment']==env
+        for artifact in profile['required_artifacts']:assert (output/artifact).is_file(),artifact
+        report=json.loads((output/f'{env}_evaluation.json').read_text())
+        assert report['environment']==env
+        if env=='fusion':
+            assert s['modeling_eval'] is None and s['map']['observed_cells']==0
+            assert set(report['by_mode'])=={'fusion','rgb_only','depth_only','lidar_only'}
+            sim.configure_fusion({'perception_mode':'rgb_only','degradations':{'low_light':True}})
+            _,dark,_=sim.tick();st=dark['fusion_eval']['frame_mode_stats']
+            assert st['fusion']['matched_in_fov']>st['rgb_only']['matched_in_fov']
+        else:
+            assert s['fusion_eval'] is None and s['map']['observed_cells']>0
+            assert report['layers']['occupancy_runs']
+            assert report['movable_obstacles'] and 'rgb' not in images
+            sim.trigger_movable_shift();_,shifted,_=sim.tick()
+            assert shifted['movable_obstacles'][0]['active_state_index']==1
+        json.dumps(s,allow_nan=False)
+    finally:
+        if rec:rec.close(sim,error='test interrupted')
+        sim.close()
