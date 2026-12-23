@@ -80,6 +80,8 @@ def perceive_by_mode(frame, mode='fusion', degradations=None):
                     existing.position = dd.position * .65 + existing.lidar_position * .35
                     existing.source = 'depth+lidar'
         fused = merge_fragments(fused)
+    # Multi-source fusion rejects unlocalized 2D-only noise lacking depth or LiDAR 3D support.
+    fused = [d for d in fused if d.position is not None]
     return set_target_display_boxes(frame, fused, mode)
 
 

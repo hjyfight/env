@@ -42,7 +42,7 @@ def detect_rgb(rgb):
     detections = []
     for kind, lower, upper in [('person', (96, 90, 45), (127, 255, 255)), ('cart', (0, 135, 60), (22, 255, 255))]:
         mask = cv2.inRange(hsv, np.array(lower), np.array(upper))
-        if float(rgb.mean()) < 25:
+        if float(rgb.mean()) < 48:
             # Remove exposure-noise speckles while preserving narrow distant objects in normal light.
             mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
         mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))

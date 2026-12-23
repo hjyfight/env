@@ -170,7 +170,7 @@ def add_camera(link, name, topic, position, angles, width, height, hz, hfov, dep
     tag(image, 'format', 'R8G8B8')
     clip = tag(camera, 'clip')
     tag(clip, 'near', .05)
-    tag(clip, 'far', 40)
+    tag(clip, 'far', 120)
     return camera
 
 
