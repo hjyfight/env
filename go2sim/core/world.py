@@ -124,6 +124,9 @@ def build_world(scene, cfg, layout=None):
             kwargs['material'] = obj['material']
         if obj.get('rpy_deg'):
             kwargs['quat'] = quat_wxyz(rotation(obj['rpy_deg']))
+        if obj.get('visual_only'):
+            kwargs['contype'] = '0'
+            kwargs['conaffinity'] = '0'
         geom(world, obj['name'], obj['kind'], obj['position_m'], obj['size_m'], obj['rgba'], **kwargs)
     base = world.find("body[@name='base']")
     cam = cfg['camera']

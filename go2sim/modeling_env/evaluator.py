@@ -93,7 +93,7 @@ class ModelingEvaluator:
 
     def _rasterize_reference(self):
         for obj in self.layout.get('geometries', []):
-            if obj.get('kind') == 'plane' or obj.get('name') == 'floor':
+            if obj.get('kind') == 'plane' or obj.get('name') == 'floor' or obj.get('visual_only'):
                 continue
             pos = obj['position_m']
             size = obj['size_m']

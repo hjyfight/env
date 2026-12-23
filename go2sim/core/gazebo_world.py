@@ -200,7 +200,11 @@ def generate_world(layout, cfg, output, control_socket, sensor_socket, plugin_pa
         model = tag(world, 'model', name=obj['name'])
         tag(model, 'static', 'true')
         link = tag(model, 'link', name='body')
-        geometry(link, 'geometry', obj['kind'], obj['position_m'], obj['size_m'], obj['rgba'], np.deg2rad(obj.get('rpy_deg', [0, 0, 0])))
+        geometry(
+            link, 'geometry', obj['kind'], obj['position_m'], obj['size_m'], obj['rgba'],
+            np.deg2rad(obj.get('rpy_deg', [0, 0, 0])),
+            collision=not obj.get('visual_only', False),
+        )
     robot = export_robot(output / 'robot')
     world.append(robot)
     route = layout['robot_route_m']
