@@ -13,6 +13,17 @@ window.Workbench = (() => {
     }
     if (!body.rows.length) { const cell=body.insertRow().insertCell(); cell.colSpan=columns.length; cell.className='empty';cell.textContent=empty; }
   }
+  function zones(id, list, detailFn) {
+    const bar=$(id); if(!bar)return;
+    bar.replaceChildren();
+    for (const z of list || []) {
+      const pill=document.createElement('span');
+      pill.className='zone-pill'+(z.active?' active':(z.visited?' visited':''));
+      const extra=detailFn?detailFn(z):'';
+      pill.textContent=(z.active?'● ':(z.visited?'✓ ':'○ '))+(z.short_name||z.name)+(extra?' · '+extra:'');
+      bar.append(pill);
+    }
+  }
   function canvas(id, draw) {
     const element=$(id),ctx=element.getContext('2d');
     return (...args) => {
@@ -65,5 +76,5 @@ window.Workbench = (() => {
     }
     poll();return {control,get state(){return state;},env};
   }
-  return {$,number,xy,source,kind,table,canvas,mount};
+  return {$,number,xy,source,kind,table,zones,canvas,mount};
 })();

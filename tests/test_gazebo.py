@@ -10,10 +10,10 @@ from go2sim.layouts import load_scene
 from go2sim.world import ROOT, settings
 
 
-@pytest.mark.parametrize('scene',['perimeter','building_corridor','building_rooms'])
+@pytest.mark.parametrize('scene',['outdoor_campus','perimeter','building_corridor','building_rooms'])
 def test_native_world_preserves_robot_and_sensor_calibration(tmp_path,scene):
     cfg=settings(ROOT/'configs/sensors_gazebo.yaml')
-    path=generate_world(load_scene(scene),cfg,tmp_path,'/tmp/control.sock','/tmp/sensors.sock',ROOT/'gazebo/build/libgo2_twin.so')
+    path=generate_world(load_scene(scene,environment='fusion'),cfg,tmp_path,'/tmp/control.sock','/tmp/sensors.sock',ROOT/'gazebo/build/libgo2_twin.so')
     world=ET.parse(path).getroot().find('world')
     robot=world.find("model[@name='go2']")
     assert len(robot.findall('joint'))==12
@@ -35,7 +35,7 @@ def test_native_world_preserves_robot_and_sensor_calibration(tmp_path,scene):
         assert float(camera.findtext('camera/lens/intrinsics/'+key))==value
     assert len(ET.parse(tmp_path/'robot/go2.urdf').getroot().findall('joint'))==12
     actors=world.find("plugin[@name='go2::TwinSystem']").findall('actor')
-    assert len(actors)==5 and all(world.find(f"model[@name='{a.get('name')}']") is not None for a in actors)
+    assert len(actors)>=5 and all(world.find(f"model[@name='{a.get('name')}']") is not None for a in actors)
 
 
 def test_measurement_evidence_required_and_unknown_values_stay_pending(tmp_path):
@@ -55,7 +55,7 @@ def test_measurement_evidence_required_and_unknown_values_stay_pending(tmp_path)
 
 def test_default_engine_and_explicit_legacy_config():
     args=parse_args(['--environment','fusion'])
-    assert args.engine=='gazebo' and args.scene=='perimeter'
+    assert args.engine=='gazebo' and args.scene=='outdoor_campus'
     assert args.config.name=='sensors_gazebo.yaml'
     args=parse_args(['--environment','fusion','--engine','mujoco'])
     assert args.engine=='mujoco' and args.config.name=='sensors.yaml'

@@ -1,4 +1,6 @@
 """Rendered RGB-D and geometric ray-cast lidar, with no target labels in outputs."""
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 import numpy as np
 import mujoco

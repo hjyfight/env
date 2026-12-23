@@ -16,18 +16,19 @@ from go2sim.core.recording import Recorder
 from go2sim.core.observations import Detection
 from go2sim.fusion_env.degradation import DegradationInjector
 from go2sim.fusion_env.evaluator import FusionEvaluator
+from go2sim.fusion_env.pipeline import FusionPipeline
 from go2sim.modeling_env.evaluator import ModelingEvaluator
 from go2sim.modeling_env.mapping import DualOccupancyMapper
 from go2sim.modeling_env.modeling import SceneHistory
 
-SCENES = ['perimeter', 'building_corridor', 'building_rooms']
+SCENES = ['outdoor_campus', 'perimeter', 'building_corridor', 'building_rooms']
 
 
 def test_six_profiles_have_distinct_geometry_routes_and_workloads():
     profiles = [load_scene(scene, environment=env) for env in ['fusion', 'modeling'] for scene in SCENES]
-    assert len({d['sha256'] for d in profiles}) == 6
-    assert len({json.dumps(d['geometries'], sort_keys=True) for d in profiles}) == 3
-    assert len({json.dumps(d['robot_route_m']) for d in profiles}) == 6
+    assert len({d['sha256'] for d in profiles}) == 8
+    assert len({json.dumps(d['geometries'], sort_keys=True) for d in profiles}) == 4
+    assert len({json.dumps(d['robot_route_m']) for d in profiles}) == 8
     for d in profiles:
         assert len(d['actors']) >= 5
         assert {a['kind'] for a in d['actors']} == {'person', 'cart'}
@@ -37,6 +38,9 @@ def test_six_profiles_have_distinct_geometry_routes_and_workloads():
         else:
             assert d['movable_obstacles'][0]['states'][1]['start_s'] == 25
             assert len(d['movable_obstacles'][0]['states']) == 3
+        if d['id'] == 'outdoor_campus':
+            assert len(d['scenario_profile']['scenario_zones']) == 3
+            assert len(d['actors']) >= 7
 
 
 @pytest.mark.parametrize('env', ['fusion', 'modeling'])
@@ -54,6 +58,8 @@ def test_exclusive_http_pages_controls_and_assets(env):
         assert f'src="/{env}.js"' in html and 'window.GO2_ENV = {' in html
         assert ('id="layerMap"' in html) == (env == 'modeling')
         assert ('id="mode"' in html) == (env == 'fusion')
+        assert ('id="fusion_compare"' in html) == (env == 'fusion')
+        assert 'id="zoneBar"' in html and 'href="/sensors"' in html
         for asset in ['/workbench.js','/workbench.css',f'/{env}.js']:
             assert urllib.request.urlopen(url+asset).status == 200
         own = {'action':'fusion_config','perception_mode':'rgb_only','degradations':{'low_light':True}} if env == 'fusion' else {'action':'relocate_obstacle'}
@@ -102,6 +108,34 @@ def test_degradation_changes_measurements_without_mutating_raw_frame():
     assert np.count_nonzero(changed.depth==0)>0
     assert not np.array_equal(changed.points,f.points)
     with pytest.raises(ValueError):injector.update({'degradations':{'low_light':'false'}})
+
+
+def test_fusion_before_after_comparison_and_outdoor_zones():
+    layout = load_scene('outdoor_campus', environment='fusion')
+    pipe = FusionPipeline(scenario_profile=layout['scenario_profile'])
+    zones_xy = [(-10.0, -7.2), (13.6, 1.0), (-6.0, 7.2)]
+    for i, (cx, cy) in enumerate(zones_xy):
+        f = SensorFrame(
+            time=float(i + 1),
+            rgb=np.full((60, 80, 3), 180, np.uint8),
+            depth=np.full((60, 80), 4.0, np.float32),
+            points=np.array([[cx, cy + 3.0, 1.1], [cx + .1, cy + 3.0, 1.3], [cx - .1, cy + 3.0, 1.5]]),
+            K=np.array([[60., 0., 40.], [0., 60., 30.], [0., 0., 1.]]),
+            camera_origin=np.array([cx, cy, 0.5]),
+            camera_rotation=np.eye(3),
+            lidar_origin=np.array([cx, cy, 0.5]),
+            lidar_rotation=np.eye(3),
+        )
+        truth = [dict(name='p1', kind='person', position=[cx, cy + 3.0, 0.0])]
+        _, _, _, summary, images = pipe.process(f, np.zeros((60, 80, 3), np.uint8), truth)
+        assert 'fusion_compare' in images and images['fusion_compare'].ndim == 3
+        assert summary['active_zone']['index'] == i + 1
+        if i == 0:
+            assert summary['config']['degradations']['low_light']
+        elif i == 1:
+            assert summary['config']['degradations']['depth_noise']
+    report = pipe.export_evaluation('outdoor_campus', {'camera': {'width': 424, 'height': 240}, 'lidar': {}})
+    assert set(report['by_zone']) == {'zone_1_perimeter', 'zone_2_corridor', 'zone_3_rooms'}
 
 
 def test_ghost_comparison_changes_only_dynamic_masking():

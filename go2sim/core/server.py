@@ -65,7 +65,7 @@ def make_handler(shared):
             path = self.path.split('?', 1)[0]
             if path == '/':
                 template = _select_ui_template(shared.environment)
-                html = (ROOT / 'web' / template).read_text()
+                html = (ROOT / 'web' / template).read_text(encoding='utf-8')
                 config = json.dumps(shared.environment, ensure_ascii=False).replace('<', '\\u003c')
                 html = html.replace('window.GO2_ENV = null;', f'window.GO2_ENV = {config};')
                 html = html.replace('window.GO2_SCENES = {};', 'window.GO2_SCENES = ' + json.dumps(SCENES, ensure_ascii=False).replace('<', '\\u003c') + ';')
@@ -90,7 +90,7 @@ def make_handler(shared):
             if path.startswith('/sensor-records/'):
                 import yaml
                 from .sensor_manifest import record_files
-                files = record_files(yaml.safe_load((ROOT / 'configs/sensors_gazebo.yaml').read_text()))
+                files = record_files(yaml.safe_load((ROOT / 'configs/sensors_gazebo.yaml').read_text(encoding='utf-8')))
                 record = files.get(path.removeprefix('/sensor-records/'))
                 if not record:
                     return self.reply(404, b'Unknown sensor record', 'text/plain')

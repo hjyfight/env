@@ -32,9 +32,9 @@ def perceive_by_mode(frame, mode='fusion', degradations=None):
     rgb_dets = detect_rgb(frame.rgb)
     fused = fuse(frame, rgb_dets)
 
-    # Under low-light (or whenever RGB misses compact objects visible to LiDAR + Depth),
-    # cross-modal recovery leverages LiDAR 3-D clusters + aligned depth so fusion stays robust!
-    if degradations.get('low_light') or len(fused) == 0:
+    # Under low-light, depth degradation, or when RGB misses compact objects visible to LiDAR + Depth,
+    # cross-modal recovery leverages LiDAR 3-D clusters + aligned depth so fusion stays robust.
+    if degradations.get('low_light') or degradations.get('depth_noise') or len(fused) == 0:
         lidar_dets = detect_lidar_clusters(frame)
         for ld in lidar_dets:
             if ld.position is None:
@@ -147,6 +147,63 @@ def render_projection_view(frame):
             cv2.circle(canvas, (u, v), 2, col, -1)
     cv2.rectangle(canvas, (6, 6), (260, 26), (16, 26, 34), -1)
     cv2.putText(canvas, 'DEPTH + LIDAR EXTRINSIC ALIGN', (12, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.38, (180, 240, 220), 1, cv2.LINE_AA)
+    return canvas
+
+
+def render_fusion_comparison(frame, pre_dets, fused_dets, pre_mode='rgb_only', eval_summary=None):
+    """Render side-by-side before-fusion (single-modal) vs after-fusion (RGB-D+LiDAR) comparison."""
+    left_raw = annotate(frame, pre_dets, mode=pre_mode)
+    right_raw = annotate(frame, fused_dets, mode='fusion')
+    panel_w, panel_h = 452, 290
+    left = cv2.resize(left_raw, (panel_w, panel_h), interpolation=cv2.INTER_LINEAR)
+    right = cv2.resize(right_raw, (panel_w, panel_h), interpolation=cv2.INTER_LINEAR)
+
+    stats = (eval_summary or {}).get('frame_mode_stats', {})
+    pre_st = stats.get(pre_mode, {})
+    fus_st = stats.get('fusion', {})
+    pre_loc = pre_st.get('localized', sum(d.position is not None for d in pre_dets))
+    pre_miss = pre_st.get('missed_in_fov', 0)
+    pre_err = pre_st.get('mean_error_m')
+    fus_loc = fus_st.get('localized', sum(d.position is not None for d in fused_dets))
+    fus_miss = fus_st.get('missed_in_fov', 0)
+    fus_err = fus_st.get('mean_error_m')
+    reduction = (eval_summary or {}).get('error_reduction_vs_single_pct')
+
+    mode_titles = {
+        'rgb_only': 'RGB-ONLY',
+        'depth_only': 'DEPTH-ONLY',
+        'lidar_only': 'LIDAR-ONLY',
+    }
+    pre_tag = mode_titles.get(pre_mode, pre_mode.upper())
+    pre_err_txt = f'{pre_err:.2f}m' if pre_err is not None else 'N/A'
+    fus_err_txt = f'{fus_err:.2f}m' if fus_err is not None else 'N/A'
+    red_txt = f' (-{reduction:.0f}%)' if reduction is not None and reduction > 0 else ''
+
+    # Overlay concise status strips at the bottom of each panel so differences read at a glance.
+    cv2.rectangle(left, (0, panel_h - 28), (panel_w, panel_h), (24, 18, 22), -1)
+    cv2.putText(
+        left,
+        f'LOC: {pre_loc}  |  FOV MISS: {pre_miss}  |  ERR: {pre_err_txt}',
+        (10, panel_h - 9),
+        cv2.FONT_HERSHEY_SIMPLEX, 0.44, (255, 155, 145) if pre_miss > 0 else (235, 200, 150), 1, cv2.LINE_AA,
+    )
+    cv2.rectangle(right, (0, panel_h - 28), (panel_w, panel_h), (14, 28, 24), -1)
+    cv2.putText(
+        right,
+        f'LOC: {fus_loc}  |  FOV MISS: {fus_miss}  |  ERR: {fus_err_txt}{red_txt}',
+        (10, panel_h - 9),
+        cv2.FONT_HERSHEY_SIMPLEX, 0.44, (115, 242, 190), 1, cv2.LINE_AA,
+    )
+
+    header_h = 38
+    gap = 12
+    canvas = np.full((panel_h + header_h + 10, panel_w * 2 + gap + 20, 3), [13, 21, 30], np.uint8)
+    canvas[header_h:header_h + panel_h, 10:10 + panel_w] = left
+    canvas[header_h:header_h + panel_h, 10 + panel_w + gap:10 + panel_w * 2 + gap] = right
+    cv2.rectangle(canvas, (10, header_h), (10 + panel_w - 1, header_h + panel_h - 1), (110, 62, 66), 1)
+    cv2.rectangle(canvas, (10 + panel_w + gap, header_h), (10 + panel_w * 2 + gap - 1, header_h + panel_h - 1), (56, 128, 102), 1)
+    cv2.putText(canvas, f'BEFORE FUSION ({pre_tag})', (14, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.50, (255, 150, 140), 1, cv2.LINE_AA)
+    cv2.putText(canvas, 'AFTER FUSION (RGB-D + LIDAR)', (14 + panel_w + gap, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.50, (115, 242, 190), 1, cv2.LINE_AA)
     return canvas
 
 

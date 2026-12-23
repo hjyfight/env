@@ -50,7 +50,7 @@ def main():
         assert state('fusion')['time']==frozen
         command('modeling','scene',scene='building_corridor')
         wait_for('modeling',lambda s:s.get('scene')=='building_corridor' and s.get('time',0)>.3)
-        assert state('fusion')['scene']=='perimeter' and state('fusion')['time']==frozen
+        assert state('fusion')['scene']=='outdoor_campus' and state('fusion')['time']==frozen
         command('fusion','resume')
         for name in PORTS:
             try:

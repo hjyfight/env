@@ -10,6 +10,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 SCENES = {
+    'outdoor_campus': '室外综合园区（三场景联动）',
     'perimeter': '周界巡逻',
     'building_corridor': '楼宇走廊',
     'building_rooms': '多房间探测',

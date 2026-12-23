@@ -6,8 +6,9 @@
   "module": "mapping",
   "port": 8892,
   "ros_domain_id": 44,
-  "default_scene": "building_rooms",
+  "default_scene": "outdoor_campus",
   "scenes": [
+    "outdoor_campus",
     "perimeter",
     "building_corridor",
     "building_rooms"

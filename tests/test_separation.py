@@ -6,9 +6,10 @@ from go2sim.separation import SeparationMonitor, segment_box_distance, validate_
 from go2sim.world import actor_pose
 
 
-@pytest.mark.parametrize('scene',['perimeter','building_corridor','building_rooms'])
-def test_actor_regions_stay_separated_for_all_route_phases(scene):
-    layout=load_scene(scene);proof=validate_separation(layout)
+@pytest.mark.parametrize('env',['fusion','modeling'])
+@pytest.mark.parametrize('scene',['outdoor_campus','perimeter','building_corridor','building_rooms'])
+def test_actor_regions_stay_separated_for_all_route_phases(env,scene):
+    layout=load_scene(scene,environment=env);proof=validate_separation(layout)
     assert proof['minimum_robot_route_clearance_m']>=.30-1e-9
     assert proof['minimum_actor_clearance_m']>=.35
     # Independently sample nonmatching actor periods for many cycles, including
@@ -17,7 +18,7 @@ def test_actor_regions_stay_separated_for_all_route_phases(scene):
     for t in np.r_[7.6,np.arange(0,1800,.71)]:
         positions=np.array([actor_pose(a,t)[0][:2] for a in layout['actors']])
         gaps=np.linalg.norm(positions[:,None]-positions[None,:],axis=2)-radii[:,None]-radii[None,:]
-        assert gaps[np.triu_indices(5,1)].min()>=.35
+        assert gaps[np.triu_indices(len(layout['actors']),1)].min()>=.35
 
 
 def test_route_crossing_and_target_overlap_are_rejected_before_startup():

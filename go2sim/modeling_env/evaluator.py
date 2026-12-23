@@ -14,6 +14,8 @@ def _human_label(name, role):
         return '中央景观岛/路障'
     if 'kiosk' in low or 'transformer' in low:
         return '外场配电箱/亭'
+    if 'tree' in low:
+        return '室外行道树'
     if 'bollard' in low:
         return '固定防撞路桩'
     if 'column' in low or 'pillar' in low:

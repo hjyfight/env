@@ -1,6 +1,6 @@
 """Dedicated processing pipeline for Environment 1 (Multi-Source Perception Fusion)."""
 from .degradation import DegradationInjector
-from .perception import Tracker, perceive_by_mode, annotate, render_projection_view
+from .perception import Tracker, perceive_by_mode, annotate, render_projection_view, render_fusion_comparison
 from .evaluator import FusionEvaluator
 
 
@@ -29,11 +29,15 @@ class FusionPipeline:
         detections = modes[mode]
         tracks = self.tracker.update(detections, active_frame.time)
         eval_summary = self.evaluator.evaluate(active_frame, detections, tracks, truth, cfg_dict, modes)
+        baseline_mode = mode if mode != 'fusion' else 'rgb_only'
         images = {
             'overview': overview,
             'rgb': active_frame.rgb,
             'projection': render_projection_view(active_frame),
             'fusion': annotate(active_frame, detections, mode=mode, degradations=degs),
+            'fusion_compare': render_fusion_comparison(
+                active_frame, modes[baseline_mode], modes['fusion'], pre_mode=baseline_mode, eval_summary=eval_summary
+            ),
         }
         return active_frame, detections, tracks, eval_summary, images
 

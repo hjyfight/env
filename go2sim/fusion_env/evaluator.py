@@ -20,6 +20,7 @@ class FusionEvaluator:
         self.rgb_mono_errors = []
         self.mode_history = {}
         self.condition_history = {}
+        self.zone_history = {}
         self.last_summary = {}
 
     @staticmethod
@@ -71,6 +72,8 @@ class FusionEvaluator:
         frame_cam, frame_lid = [], []
         condition = '+'.join(k for k, v in fusion_cfg['degradations'].items() if v) or 'nominal'
         condition_modes = self.condition_history.setdefault(condition, {})
+        active_zone = fusion_cfg.get('active_zone')
+        zone_modes = self.zone_history.setdefault(active_zone['id'], {}) if active_zone else None
         for j in sorted(set().union(*(set(v) for v in matches.values()))):
             gt = truth[j]
             ds = {m: mt.get(j) for m, mt in matches.items()}
@@ -117,7 +120,10 @@ class FusionEvaluator:
             visible_indices = set(np.flatnonzero((z > .15) & (uv[:, 0] >= 0) & (uv[:, 0] < w)
                                                  & (uv[:, 1] >= 0) & (uv[:, 1] < h)).tolist())
         for m, ds in modes.items():
-            for history in (self.mode_history, condition_modes):
+            histories = [self.mode_history, condition_modes]
+            if zone_modes is not None:
+                histories.append(zone_modes)
+            for history in histories:
                 b = history.setdefault(m, dict(frames=0, detections=0, errors=[], eligible=0, matched=0,
                                               paired_single=[], paired_fusion=[]))
                 b['frames'] += 1
@@ -143,8 +149,27 @@ class FusionEvaluator:
                 depth_delta = round(float(np.median(np.abs(dc[both] - z[valid][both]))), 3)
         stamps = frame.timestamps or dict(rgb=frame.time, depth=frame.time, lidar=frame.time)
         stamp_values = list(stamps.values())
+        baseline_mode = mode if mode != 'fusion' else 'rgb_only'
+        baseline_dets = modes.get(baseline_mode, [])
+        zone_progress = []
+        for z in fusion_cfg.get('scenario_zones', []):
+            zh = self.zone_history.get(z['id'], {})
+            zb_fus = zh.get('fusion', {})
+            zb_pre = zh.get('rgb_only', {})
+            zone_progress.append(dict(
+                id=z['id'],
+                index=z['index'],
+                name=z['name'],
+                short_name=z['short_name'],
+                active=bool(active_zone and active_zone['id'] == z['id']),
+                visited=bool(zb_fus.get('frames', 0) > 0),
+                frames=zb_fus.get('frames', 0),
+                pre_mean_error_m=mean(zb_pre.get('errors', [])),
+                fusion_mean_error_m=mean(zb_fus.get('errors', [])),
+            ))
         summary = dict(
-            config=fusion_cfg, condition=condition,
+            config=fusion_cfg, condition=condition, baseline_mode=baseline_mode,
+            active_zone=active_zone, zone_progress=zone_progress,
             fov_lidar_points=self.count_fov_lidar_points(frame), total_lidar_points=len(frame.points),
             frame_localized=len(localized), frame_multi_modal=multi,
             cross_modal_association_rate_frame_pct=round(multi / len(localized) * 100, 1) if localized else 0.,
@@ -162,6 +187,8 @@ class FusionEvaluator:
                               for m, ds in modes.items()},
             camera_frustum_world=self.camera_frustum_world(frame),
             fused_targets_3d=[dict(id=d.track_id, kind=d.kind, source=d.source, position=d.position.round(3).tolist()) for d in localized],
+            pre_fusion_targets_3d=[dict(id=d.track_id, kind=d.kind, source=d.source, position=d.position.round(3).tolist())
+                                   for d in baseline_dets if d.position is not None],
             active_targets_3d=[dict(id=d.track_id, kind=d.kind, source=d.source, position=d.position.round(3).tolist())
                                for d in detections if d.position is not None],
             sensor_sync=dict(rgb_ready=bool(frame.rgb.size), depth_ready=bool((frame.depth > .15).any()),
@@ -198,4 +225,5 @@ class FusionEvaluator:
                     error_reduction_vs_single_pct=self.last_summary.get('error_reduction_vs_single_pct'),
                     by_mode=self.stats(self.mode_history),
                     by_condition={k: self.stats(v) for k, v in self.condition_history.items()},
+                    by_zone={k: self.stats(v) for k, v in self.zone_history.items()},
                     last_comparison_rows=self.last_summary.get('comparison_rows', []))

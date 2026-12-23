@@ -23,7 +23,7 @@ from .gazebo_world import generate_world
 from .layouts import load_scene
 from .locomotion import RouteFollower
 from .sensors import SensorFrame
-from .simulation import Simulation
+from .simulation import Simulation, build_scene_reference
 from .world import ROOT, settings, rotation
 from .sensor_alignment import camera_mount, color_from_depth, intrinsics, OPTICAL_TO_LINK, select_capture
 from ..real_data import align_depth
@@ -60,7 +60,8 @@ class GazeboSession(Simulation):
         self.actors = self.layout['actors']
         self.movable_obstacles = self.layout.get('movable_obstacles', [])
         self.movable_shift = 0
-        self.scene_reference = self.layout['geometries']
+        self.scene_reference = build_scene_reference(self.layout)
+        self.visited_zones = set()
         self.separation = SeparationMonitor(self.layout)
         self.route = RouteFollower(self.cfg['simulation']['robot_speed'], self.layout['robot_route_m'])
         self._init_pipelines()

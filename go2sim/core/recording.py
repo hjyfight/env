@@ -16,30 +16,32 @@ class Recorder:
         output_root = ROOT / sim.environment['output_root'] if sim.environment else ROOT / 'outputs'
         self.directory = Path(output) if output else output_root / f'{stamp}_{sim.scene}'
         self.directory.mkdir(parents=True, exist_ok=False)
-        self.log = (self.directory / 'telemetry.jsonl').open('w')
+        self.log = (self.directory / 'telemetry.jsonl').open('w', encoding='utf-8')
         self.video = cv2.VideoWriter(str(self.directory / 'demo.mp4'), cv2.VideoWriter_fourcc(*'mp4v'), sim.cfg['simulation']['sensor_hz'], (1280, 720))
         if not self.video.isOpened():
             self.log.close()
             raise RuntimeError('MP4 video writer is unavailable')
-        (self.directory / 'config.json').write_text(json.dumps(sim.cfg, ensure_ascii=False, indent=2))
-        (self.directory / 'environment.json').write_text(json.dumps(sim.environment or {'id': 'combined', 'module': sim.module}, ensure_ascii=False, indent=2))
-        (self.directory / 'scene_layout.json').write_text(json.dumps(sim.layout, ensure_ascii=False, indent=2))
+        (self.directory / 'config.json').write_text(json.dumps(sim.cfg, ensure_ascii=False, indent=2), encoding='utf-8')
+        (self.directory / 'environment.json').write_text(json.dumps(sim.environment or {'id': 'combined', 'module': sim.module}, ensure_ascii=False, indent=2), encoding='utf-8')
+        (self.directory / 'scene_layout.json').write_text(json.dumps(sim.layout, ensure_ascii=False, indent=2), encoding='utf-8')
         if hasattr(sim, 'world_path'):
             shutil.copytree(sim.world_path.parent, self.directory / 'gazebo_world')
             for path in [self.directory / 'gazebo_world/world.sdf', self.directory / 'gazebo_world/robot/go2.urdf']:
-                path.write_text(path.read_text().replace(str(sim.world_path.parent), str((self.directory / 'gazebo_world').resolve())))
+                path.write_text(path.read_text(encoding='utf-8').replace(str(sim.world_path.parent), str((self.directory / 'gazebo_world').resolve())), encoding='utf-8')
         self.extra_logs = {}
         if sim.module != 'mapping':
-            self.extra_logs['fusion_results'] = (self.directory / 'fusion_results.jsonl').open('w')
+            self.extra_logs['fusion_results'] = (self.directory / 'fusion_results.jsonl').open('w', encoding='utf-8')
         if sim.module != 'fusion':
             for name in ['dynamic_tracks', 'scene_changes']:
-                self.extra_logs[name] = (self.directory / f'{name}.jsonl').open('w')
+                self.extra_logs[name] = (self.directory / f'{name}.jsonl').open('w', encoding='utf-8')
             (self.directory / 'scene_reference.json').write_text(
-                json.dumps(dict(source='Authored scene reference; not a perception estimate', objects=sim.scene_reference), ensure_ascii=False, indent=2)
+                json.dumps(dict(source='Authored scene reference; not a perception estimate', objects=sim.scene_reference), ensure_ascii=False, indent=2),
+                encoding='utf-8',
             )
         self.frames = 0
         self.last = None
         self.last_ghost_compare = None
+        self.last_fusion_compare = None
         self.preview_rank = (-1, -1, -999, -1)
 
     @staticmethod
@@ -85,12 +87,15 @@ class Recorder:
             self.extra_logs['scene_changes'].write(json.dumps(sim.history.last_changes, allow_nan=False) + '\n')
         if 'ghost_compare' in images:
             self.last_ghost_compare = images['ghost_compare']
+        if 'fusion_compare' in images:
+            self.last_fusion_compare = images['fusion_compare']
 
         canvas = np.full((720, 1280, 3), 18, np.uint8)
         if sim.module == 'fusion':
             fe = state.get('fusion_eval') or {}
             cfg = fe.get('config') or {}
-            canvas[:480, :853] = cv2.resize(images['fusion'], (853, 480))
+            main_panel = images.get('fusion_compare', images['fusion'])
+            canvas[:480, :853] = cv2.resize(main_panel, (853, 480))
             canvas[480:, :426] = cv2.resize(images['rgb'], (426, 240))
             proj = images.get('projection', images.get('depth', images['overview']))
             canvas[480:, 426:853] = cv2.resize(proj, (427, 240))
@@ -174,7 +179,9 @@ class Recorder:
         if sim.module != 'mapping' and getattr(sim, 'fusion_pipeline', None) is not None:
             fusion_eval_report = sim.fusion_pipeline.export_evaluation(sim.scene, sim.cfg)
             fusion_eval_report['scenario_profile'] = sim.layout.get('scenario_profile', {})
-            (self.directory / 'fusion_evaluation.json').write_text(json.dumps(fusion_eval_report, ensure_ascii=False, indent=2))
+            (self.directory / 'fusion_evaluation.json').write_text(json.dumps(fusion_eval_report, ensure_ascii=False, indent=2), encoding='utf-8')
+            if self.last_fusion_compare is not None:
+                cv2.imwrite(str(self.directory / 'fusion_compare.png'), cv2.cvtColor(self.last_fusion_compare, cv2.COLOR_RGB2BGR))
         if sim.module != 'fusion':
             np.save(self.directory / 'occupancy.npy', sim.mapping.occupancy())
             cv2.imwrite(str(self.directory / 'map.png'), cv2.cvtColor(sim.mapping.image(), cv2.COLOR_RGB2BGR))
@@ -182,7 +189,8 @@ class Recorder:
                 cv2.imwrite(str(self.directory / 'ghost_compare.png'), cv2.cvtColor(self.last_ghost_compare, cv2.COLOR_RGB2BGR))
             if getattr(sim, 'modeling_pipeline', None) is not None:
                 modeling_eval_report = sim.modeling_pipeline.export_evaluation(sim.scene)
-                (self.directory / 'modeling_evaluation.json').write_text(json.dumps(modeling_eval_report, ensure_ascii=False, indent=2))
+                (self.directory / 'modeling_evaluation.json').write_text(json.dumps(modeling_eval_report, ensure_ascii=False, indent=2), encoding='utf-8')
+        comparison = sensor_comparison(sim.cfg, ROOT, self.last)
         summary = dict(
             environment=sim.environment['id'] if sim.environment else 'combined',
             scene=sim.scene,
@@ -196,7 +204,7 @@ class Recorder:
             error=error,
             map_bounds=sim.mapping.bounds,
             map_resolution=sim.mapping.resolution,
-            physical_sensor_calibration='not_verified',
+            physical_sensor_calibration=comparison.get('overall', 'not_verified'),
         )
         if fusion_eval_report is not None:
             summary['fusion_evaluation'] = dict(
@@ -213,10 +221,10 @@ class Recorder:
             )
         summary.update(engine=sim.engine, scene_provenance=sim.layout['provenance'], scene_sha256=sim.layout['sha256'])
         summary['separation'] = sim.separation.status()
-        (self.directory / 'sensor_comparison.json').write_text(json.dumps(sensor_comparison(sim.cfg, ROOT, self.last), ensure_ascii=False, indent=2))
+        (self.directory / 'sensor_comparison.json').write_text(json.dumps(comparison, ensure_ascii=False, indent=2), encoding='utf-8')
         if hasattr(sim, 'log_path'):
             shutil.copyfile(sim.log_path, self.directory / 'gazebo.log')
-        (self.directory / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2))
+        (self.directory / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding='utf-8')
         title = sim.environment['short_title'] if sim.environment else 'Go2 综合开发演示'
         report = f'# {title} — 单次运行记录\n\n场景：{sim.scene}（{sim.layout.get("scenario_profile", {}).get("title", sim.layout["name"])}）；录制帧数：{self.frames}。\n\n'
         if sim.module == 'fusion' and fusion_eval_report:
@@ -224,7 +232,7 @@ class Recorder:
                 f'跨模态关联率：{fusion_eval_report["cross_modal_association_rate_pct"]}%；'
                 f'融合平均定位误差：{fusion_eval_report["mean_fusion_error_m"]} m；'
                 f'累计融合观测：{sim.fused_total}。\n\n'
-                '[演示录像](demo.mp4) · [预览图](preview.jpg) · [融合评测](fusion_evaluation.json) · [运行指标](summary.json)\n\n'
+                '[演示录像](demo.mp4) · [融合前后对照](fusion_compare.png) · [预览图](preview.jpg) · [融合评测](fusion_evaluation.json) · [运行指标](summary.json)\n\n'
             )
         elif sim.module == 'mapping' and modeling_eval_report:
             report += (
@@ -241,5 +249,5 @@ class Recorder:
         report += '[虚实传感器参数对照](sensor_comparison.json) · [场地配置及资料来源](scene_layout.json)\n\n'
         if error:
             report += f'\n运行错误：{error}\n'
-        (self.directory / 'run_report.md').write_text(report)
+        (self.directory / 'run_report.md').write_text(report, encoding='utf-8')
         return self.directory

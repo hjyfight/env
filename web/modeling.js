@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  const {$,number:n,xy,kind,table,canvas,mount}=Workbench;let lab;
+  const {$,number:n,xy,kind,table,zones,canvas,mount}=Workbench;let lab;
   function view(ctx,w,h,s){
     const b=s.map.bounds,pad=22,scale=Math.min((w-pad*2)/(b[1]-b[0]),(h-pad*2)/(b[3]-b[2]));
     const left=(w-(b[1]-b[0])*scale)/2,top=(h-(b[3]-b[2])*scale)/2;
@@ -31,6 +31,7 @@
   const redraw=()=>{drawMap();drawRoute();};
   function render(s){
     const e=s.modeling_eval;if(!e)return;const c=s.changes||{},d=e.dynamic_counts||{};
+    zones('zoneBar',s.zone_progress);
     $('coverage').textContent=`${(e.observed_cells||0).toLocaleString()} 格`;$('coverageDetail').textContent=`已覆盖 ${n(e.observed_area_m2)} m² · 分辨率 ${s.map.resolution} m`;
     $('consistency').textContent=`${n(e.static_structure_consistency_pct)} %`;$('consistencyDetail').textContent=`全场参考表面召回 ${n(e.static_mapping_recall_pct)}% · 精确率 ${n(e.static_mapping_precision_pct)}%`;
     $('dynamicCounts').textContent=`行人 ${d.tracked_person||0} / 可移动障碍 ${(d.tracked_cart||0)+(d.movable_obstacles||0)}`;

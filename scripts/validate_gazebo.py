@@ -50,7 +50,12 @@ def validate(output, name, scene):
         assert summary['observed_map_cells']>100 and summary['scene_events']>5
         changes=[json.loads(line) for line in (output/'scene_changes.jsonl').read_text().splitlines()]
         assert any(e['event']=='moved' for c in changes for e in c['events'])
-    else:assert summary['observed_map_cells']==0 and not (output/'occupancy.npy').exists()
+        me=json.loads((output/'modeling_evaluation.json').read_text())
+        assert me['environment']=='modeling' and me['observed_cells']>100
+    else:
+        assert summary['observed_map_cells']==0 and not (output/'occupancy.npy').exists()
+        fe=json.loads((output/'fusion_evaluation.json').read_text())
+        assert fe['environment']=='fusion' and set(fe['by_mode'])=={'fusion','rgb_only','depth_only','lidar_only'}
     return dict(environment=name,scene=scene,status='passed',seconds=summary['simulation_seconds'],
                 **summary['metrics'],scene_events=summary['scene_events'],observed_map_cells=summary['observed_map_cells'],
                 position_error_p95_m=round(float(np.quantile(errors,.95)),4),actor_displacement_m=moved.round(4).tolist(),
@@ -59,20 +64,21 @@ def validate(output, name, scene):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--duration',type=float,default=20)
+    parser=argparse.ArgumentParser();parser.add_argument('--duration',type=float,default=35)
     parser.add_argument('--resume',type=Path,help='Resume a validation directory; existing completed runs are rechecked')
     parser.add_argument('--report',type=Path,default=ROOT/'outputs/gazebo_validation.json',help='Validation JSON destination')
     args=parser.parse_args()
     if args.duration<5:parser.error('Use at least 5 simulation seconds')
     stamp=datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y%m%d_%H%M%S')
     results=[];destination=(args.resume or ROOT/'outputs/gazebo'/stamp).resolve();destination.mkdir(parents=True,exist_ok=bool(args.resume))
+    scenes=('outdoor_campus','perimeter','building_corridor','building_rooms')
     for name in ('fusion','modeling'):
-        for scene in ('perimeter','building_corridor','building_rooms'):
+        for scene in scenes:
             output=destination/name/scene
             if not (output/'summary.json').is_file():
                 subprocess.run(['bash','run_gazebo.sh','--environment',name,'--scene',scene,'--no-server','--record','--fast','--duration',str(args.duration),'--output',str(output)],cwd=ROOT,check=True,timeout=max(180,args.duration*5))
             result=validate(output,name,scene);results.append(result)
-            (destination/'validation.json').write_text(json.dumps(dict(status='passed' if len(results)==6 else 'in_progress',results=results),ensure_ascii=False,indent=2))
+            (destination/'validation.json').write_text(json.dumps(dict(status='passed' if len(results)==2*len(scenes) else 'in_progress',results=results),ensure_ascii=False,indent=2))
             print(json.dumps(result,ensure_ascii=False),flush=True)
     args.report.parent.mkdir(parents=True,exist_ok=True)
     args.report.write_text(json.dumps(dict(status='passed',engine='Gazebo Fortress 6',results=results),ensure_ascii=False,indent=2))

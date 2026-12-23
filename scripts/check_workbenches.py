@@ -53,13 +53,14 @@ def check_running():
     control('fusion','resume')
     for env in PORTS:
         profiles[env]={}
-        for scene in ['perimeter','building_corridor','building_rooms']:
+        for scene in ['outdoor_campus','perimeter','building_corridor','building_rooms']:
             control(env,'scene',scene=scene)
             s=wait(env,lambda s:s.get('scene')==scene and s.get('time',0)>.3)
             assert s['scenario_profile']['environment']==env
             profiles[env][scene]=s['scene_layout']['sha256']
             assert (s['fusion_eval'] is not None)==(env=='fusion')
             assert (s['modeling_eval'] is not None)==(env=='modeling')
+            if env=='fusion':assert get(env,'/image/fusion_compare.jpg')
         if env=='fusion':
             control(env,'fusion_config',perception_mode='rgb_only',degradations={'low_light':True})
             s=wait(env,lambda s:(s.get('fusion_eval') or {}).get('config',{}).get('perception_mode')=='rgb_only')
@@ -76,7 +77,7 @@ def check_running():
         directory=Path(s['last_output'])
         for artifact in s['environment']['required_artifacts']:assert (directory/artifact).is_file(),artifact
         outputs[env]=str(directory)
-    assert len(set(v for scenes in profiles.values() for v in scenes.values()))==6
+    assert len(set(v for scenes in profiles.values() for v in scenes.values()))==8
     return dict(status='passed',checks=['dedicated pages and assets','exclusive controls','independent pause',
         'six distinct scenario profiles','fusion dark-light mode switch','modeling obstacle shift','evaluation exports'],
         profiles=profiles,recordings=outputs)

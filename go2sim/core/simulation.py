@@ -15,6 +15,19 @@ from ..modeling_env.modeling import SceneHistory
 from ..modeling_env.pipeline import ModelingPipeline
 
 
+def build_scene_reference(layout):
+    return [
+        dict(
+            name=obj['name'],
+            geometry_type=obj['kind'],
+            position=obj['position_m'],
+            half_size=obj['size_m'],
+            role=obj['role'],
+        )
+        for obj in layout['geometries']
+    ]
+
+
 class Simulation:
     def __init__(self, scene='corridor', module='all', config=None, render=True, environment=None, scene_directory=None):
         self.environment = environment
@@ -48,16 +61,8 @@ class Simulation:
             span = max(bounds[1] - bounds[0], bounds[3] - bounds[2])
             self.sensors.view.distance = max(18.0, span * 0.95)
         self._init_pipelines()
-        self.scene_reference = [
-            dict(
-                name=obj['name'],
-                geometry_type=obj['kind'],
-                position=obj['position_m'],
-                half_size=obj['size_m'],
-                role=obj['role'],
-            )
-            for obj in self.layout['geometries']
-        ]
+        self.scene_reference = build_scene_reference(self.layout)
+        self.visited_zones = set()
         self.distance = 0.
         self.previous_xy = self.data.qpos[:2].copy()
         self.min_height = float('inf')
@@ -200,6 +205,23 @@ class Simulation:
         yaw = math.atan2(2 * (q[0] * q[3] + q[1] * q[2]), 1 - 2 * (q[2]**2 + q[3]**2))
         self.robot_trail.append(self.data.qpos[:2].tolist())
         self.robot_trail = self.robot_trail[-1000:]
+        scenario_zones = self.layout.get('scenario_profile', {}).get('scenario_zones', [])
+        rx, ry = float(self.data.qpos[0]), float(self.data.qpos[1])
+        active_zone = None
+        for z in scenario_zones:
+            b = z['bounds_m']
+            if b[0] <= rx <= b[1] and b[2] <= ry <= b[3]:
+                active_zone = dict(id=z['id'], index=z.get('index', 1), name=z.get('name', z['id']),
+                                   short_name=z.get('short_name', z.get('name', z['id'])), focus=z.get('focus', ''))
+                self.visited_zones.add(z['id'])
+                break
+        zone_progress = [
+            dict(id=z['id'], index=z.get('index', i + 1), name=z.get('name', z['id']),
+                 short_name=z.get('short_name', z.get('name', z['id'])),
+                 active=bool(active_zone and active_zone['id'] == z['id']),
+                 visited=z['id'] in self.visited_zones)
+            for i, z in enumerate(scenario_zones)
+        ]
         observations = [
             dict(
                 kind=d.kind,
@@ -221,6 +243,8 @@ class Simulation:
             scene=self.scene,
             scene_name=self.layout['name'],
             scenario_profile=self.layout.get('scenario_profile', {}),
+            active_zone=active_zone,
+            zone_progress=zone_progress,
             module=self.module,
             time=active_frame.time,
             environment=self.environment,

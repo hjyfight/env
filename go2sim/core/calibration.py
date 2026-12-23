@@ -91,14 +91,21 @@ def sensor_comparison(cfg, root, runtime=None):
     row('Native LiDAR measured rate Hz', actual.get('native_rates_hz', {}).get('lidar'), sources.get('/livox/lidar', {}).get('measured_hz'),
         'runtime_observation' if actual else 'pending')
     row('Sensor timestamp difference seconds', actual.get('sync_error_seconds'), status='runtime_observation' if actual else 'pending')
+    base_measured = camera.get('calibration', {}).get('extrinsics_status') == 'measured'
+    rel_calibrated = bool(relation and relation.get('calibrated'))
+    missing = []
+    if not base_measured:
+        missing.append('Measured camera/LiDAR mounting in Go2 base_link')
+    if not rel_calibrated:
+        missing.append('Experimental validation of user-provided relative extrinsics')
+    missing.extend([
+        'Depth/stereo physical-response calibration',
+        'MID360 scan pattern, point fields and noise validation',
+    ])
+    overall = 'calibrated_with_sim_approximations' if (base_measured and rel_calibrated) else 'partial_not_calibrated'
     return dict(
-        overall='partial_not_calibrated',
+        overall=overall,
         source=source,
         rows=rows,
-        missing=[
-            'Measured camera/LiDAR mounting in Go2 base_link',
-            'Experimental validation of user-provided relative extrinsics',
-            'Depth/stereo physical-response calibration',
-            'MID360 scan pattern, point fields and noise validation',
-        ],
+        missing=missing,
     )

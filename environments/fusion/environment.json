@@ -6,8 +6,9 @@
   "module": "fusion",
   "port": 8891,
   "ros_domain_id": 43,
-  "default_scene": "perimeter",
+  "default_scene": "outdoor_campus",
   "scenes": [
+    "outdoor_campus",
     "perimeter",
     "building_corridor",
     "building_rooms"
@@ -24,7 +25,8 @@
     "summary.json",
     "run_report.md",
     "scene_layout.json",
-    "fusion_evaluation.json"
+    "fusion_evaluation.json",
+    "fusion_compare.png"
   ],
   "engine": "gazebo",
   "ui_template": "fusion.html"

@@ -1,4 +1,6 @@
 """Shared sensor-derived detections, coordinate estimates and tracking; no simulator truth input."""
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 import cv2
 import numpy as np

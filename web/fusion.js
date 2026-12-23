@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  const {$,number:n,xy,source,kind,table,canvas,mount}=Workbench;
+  const {$,number:n,xy,source,kind,table,zones,canvas,mount}=Workbench;
   let lab,angle=.65,pitch=.65,zoom=24,pointer=null;
   const draw=canvas('cloud',(ctx,w,h)=>{
     const s=lab?.state;if(!s?.robot)return;
@@ -17,8 +17,8 @@
     for(const [delta,label,color] of [[[2,0,0],'X','#ff8c8c'],[[0,2,0],'Y','#67dfb6'],[[0,0,2],'Z','#68c7ff']]){
       const end=origin.map((v,i)=>v+delta[i]);line([origin,end],color,2);ctx.fillStyle=color;ctx.font='12px system-ui';ctx.fillText(label,...project(end));
     }
+    for(const target of s.fusion_eval?.pre_fusion_targets_3d||[]){const [x,y]=project(target.position);ctx.strokeStyle='#ff8c8c';ctx.lineWidth=1.5;ctx.strokeRect(x-5,y-5,10,10);}
     for(const target of s.fusion_eval?.fused_targets_3d||[]){const [x,y]=project(target.position);ctx.fillStyle='#ffe19d';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();ctx.fillText(`${kind(target.kind)} ${source(target.source)}`,x+8,y-5);}
-    if(s.fusion_eval?.config?.perception_mode!=='fusion')for(const target of s.fusion_eval?.active_targets_3d||[]){const [x,y]=project(target.position);ctx.strokeStyle='#ff8c8c';ctx.strokeRect(x-5,y-5,10,10);}
     const [rx,ry]=project(center);ctx.fillStyle='#e6eef6';ctx.fillRect(rx-4,ry-4,8,8);
   });
   const cloud=$('cloud');
@@ -39,7 +39,11 @@
     $('mode').value=cfg.perception_mode||'fusion';
     for(const id of ['low_light','depth_noise','lidar_sparse'])$(id).checked=!!cfg.degradations?.[id];
     $('activeMode').textContent=cfg.perception_mode_label||source(cfg.perception_mode);
-    $('inputCondition').textContent=cfg.active_light_zone || cfg.active_labels?.join(' / ') || '正常光照';
+    $('inputCondition').textContent=cfg.active_zone?.name || cfg.active_light_zone || cfg.active_labels?.join(' / ') || '正常光照';
+    zones('zoneBar',e.zone_progress,z=>z.visited&&z.fusion_mean_error_m!==null?`融合 ${n(z.fusion_mean_error_m,2)}m`:'');
+    const preMode=e.baseline_mode||'rgb_only',preSt=e.frame_mode_stats?.[preMode]||{},fusSt=e.frame_mode_stats?.fusion||{};
+    $('preFusionLabel').textContent=`融合前：${source(preMode)}（定位 ${preSt.localized??0} · 漏检 ${preSt.missed_in_fov??0} · 误差 ${n(preSt.mean_error_m,2)} m）`;
+    $('compareSummary').textContent=`${cfg.active_zone?.short_name||'当前工况'} · 融合后定位 ${fusSt.localized??0} / 漏检 ${fusSt.missed_in_fov??0} / 误差 ${n(fusSt.mean_error_m,2)} m`;
     $('darkDemo').textContent=cfg.degradations?.low_light&&cfg.perception_mode==='rgb_only'?'切换多源融合对比':'暗光对比演示';
     $('detectionDetail').textContent=`当前模式检测 ${s.detections} 个 · 确认跟踪 ${s.tracks.length} 个 · 融合参考定位 ${e.frame_localized} 个`;
     $('reduction').textContent=e.error_reduction_vs_single_pct===null?'配对样本不足，结合漏检数比较':`同工况误差下降 ${n(e.error_reduction_vs_single_pct)}% · ${e.paired_comparison_samples} 个配对样本`;
@@ -52,7 +56,7 @@
     table('comparisonRows',e.comparison_rows,[r=>`${r.target_name} / ${kind(r.kind)}`,r=>estimate(r.rgb_mono_xy,r.rgb_mono_err_m),r=>estimate(r.camera_xy,r.camera_err_m),r=>estimate(r.lidar_xy,r.lidar_err_m),r=>estimate(r.fused_xy,r.fused_err_m),r=>xy(r.truth_xy)+' m',r=>`${source(r.source)} / ${n(r.distance_m,2)} m`],'当前视场尚无真值匹配目标，继续探索或切换工况');
     draw();
   }
-  lab=mount({render,images:['rgb','projection','depth','fusion'],redraw:draw});
+  lab=mount({render,images:['fusion_compare','rgb','projection','depth','fusion'],redraw:draw});
   function configure(){return lab.control('fusion_config',{perception_mode:$('mode').value,degradations:Object.fromEntries(['low_light','depth_noise','lidar_sparse'].map(id=>[id,$(id).checked]))});}
   for(const id of ['mode','low_light','depth_noise','lidar_sparse'])$(id).onchange=configure;
   $('darkDemo').onclick=()=>{$('mode').value=$('low_light').checked&&$('mode').value==='rgb_only'?'fusion':'rgb_only';$('low_light').checked=true;configure();};
