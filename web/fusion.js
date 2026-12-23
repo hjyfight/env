@@ -36,7 +36,6 @@
     $('errorDetail').textContent=`融合均值 ${n(e.mean_fusion_error_m,3)} m · 当前模式 ${n(e.active_mode_error_m,3)} m`;
     $('fovPoints').textContent=(e.fov_lidar_points||0).toLocaleString();
     $('projectionDetail').textContent=`总雷达点 ${e.total_lidar_points} · 深度一致偏差 ${n(e.depth_lidar_median_delta_m,3)} m`;
-    $('mode').value=cfg.perception_mode||'fusion';
     $('activeMode').textContent=cfg.perception_mode_label||source(cfg.perception_mode);
     $('inputCondition').textContent=cfg.active_zone?.name || '正常光照';
     zones('zoneBar',e.zone_progress,z=>z.visited&&z.fusion_mean_error_m!==null?`融合 ${n(z.fusion_mean_error_m,2)}m`:'');
@@ -55,8 +54,6 @@
     draw();
   }
   lab=mount({render,images:['fusion_compare','overview','rgb','projection','depth','fusion'],redraw:draw});
-  function configure(){return lab.control('fusion_config',{perception_mode:$('mode').value});}
-  $('mode').onchange=configure;
   $('alignmentView').onchange=()=>{const projection=$('alignmentView').value==='projection';$('projection').style.display=projection?'block':'none';$('depth').style.display=projection?'none':'block';};
   async function sensors(){
     try{

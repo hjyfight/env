@@ -30,7 +30,7 @@ ENV_SCENES = {
 def test_six_profiles_have_distinct_geometry_routes_and_workloads():
     profiles = [load_scene(scene, environment=env) for env, scenes in ENV_SCENES.items() for scene in scenes]
     assert len({d['sha256'] for d in profiles}) == 8
-    assert len({json.dumps(d['geometries'], sort_keys=True) for d in profiles}) == 5
+    assert len({json.dumps(d['geometries'], sort_keys=True) for d in profiles}) == 6
     assert len({json.dumps(d['robot_route_m']) for d in profiles}) == 8
     outdoor = load_scene('outdoor_campus', environment='fusion')
     indoor = load_scene('indoor_building', environment='modeling')
@@ -67,8 +67,8 @@ def test_exclusive_http_pages_controls_and_assets(env):
         html = urllib.request.urlopen(url).read().decode()
         assert f'src="/{env}.js"' in html and 'window.GO2_ENV = {' in html
         assert ('id="layerMap"' in html) == (env == 'modeling')
-        assert ('id="mode"' in html) == (env == 'fusion')
         assert ('id="fusion_compare"' in html) == (env == 'fusion')
+        assert ('id="overview"' in html)
         assert 'id="zoneBar"' in html and 'href="/sensors"' in html
         for asset in ['/workbench.js','/workbench.css',f'/{env}.js']:
             assert urllib.request.urlopen(url+asset).status == 200
