@@ -21,14 +21,22 @@ from go2sim.modeling_env.evaluator import ModelingEvaluator
 from go2sim.modeling_env.mapping import DualOccupancyMapper
 from go2sim.modeling_env.modeling import SceneHistory
 
-SCENES = ['outdoor_campus', 'perimeter', 'building_corridor', 'building_rooms']
+ENV_SCENES = {
+    'fusion': ['outdoor_campus', 'perimeter', 'building_corridor', 'building_rooms'],
+    'modeling': ['indoor_building', 'perimeter', 'building_corridor', 'building_rooms'],
+}
 
 
 def test_six_profiles_have_distinct_geometry_routes_and_workloads():
-    profiles = [load_scene(scene, environment=env) for env in ['fusion', 'modeling'] for scene in SCENES]
+    profiles = [load_scene(scene, environment=env) for env, scenes in ENV_SCENES.items() for scene in scenes]
     assert len({d['sha256'] for d in profiles}) == 8
-    assert len({json.dumps(d['geometries'], sort_keys=True) for d in profiles}) == 4
+    assert len({json.dumps(d['geometries'], sort_keys=True) for d in profiles}) == 5
     assert len({json.dumps(d['robot_route_m']) for d in profiles}) == 8
+    outdoor = load_scene('outdoor_campus', environment='fusion')
+    indoor = load_scene('indoor_building', environment='modeling')
+    assert json.dumps(outdoor['geometries']) != json.dumps(indoor['geometries'])
+    assert {a.get('style') for a in outdoor['actors']} == {'outdoor_visitor', 'outdoor_ugv'}
+    assert {a.get('style') for a in indoor['actors']} == {'indoor_staff', 'indoor_trolley'}
     for d in profiles:
         assert len(d['actors']) >= 5
         assert {a['kind'] for a in d['actors']} == {'person', 'cart'}
@@ -40,9 +48,9 @@ def test_six_profiles_have_distinct_geometry_routes_and_workloads():
         else:
             assert d['movable_obstacles'][0]['states'][1]['start_s'] == 25
             assert len(d['movable_obstacles'][0]['states']) == 3
-        if d['id'] == 'outdoor_campus':
+        if d['id'] in ('outdoor_campus', 'indoor_building'):
             assert len(d['scenario_profile']['scenario_zones']) == 3
-            assert len(d['actors']) >= 7
+            assert len(d['actors']) >= 6
 
 
 @pytest.mark.parametrize('env', ['fusion', 'modeling'])
@@ -168,8 +176,7 @@ def test_relocation_requires_sensor_evidence_and_counts_transition_once():
     assert e.relocation_detected_total==1 and not h.last_changes['events']
 
 
-@pytest.mark.parametrize('env', ['fusion','modeling'])
-@pytest.mark.parametrize('scene', SCENES)
+@pytest.mark.parametrize('env,scene', [(e, s) for e, scs in ENV_SCENES.items() for s in scs])
 def test_six_runtime_pipelines_record_evaluations(tmp_path, env, scene):
     profile=load_environment(env);sim=Simulation(scene,profile['module'],environment=profile);rec=None
     try:

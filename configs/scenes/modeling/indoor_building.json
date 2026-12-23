@@ -1,0 +1,997 @@
+{
+  "schema_version": 1,
+  "id": "indoor_building",
+  "name": "室内综合大楼（三场景联动）",
+  "provenance": {
+    "status": "example",
+    "site": null,
+    "evidence": [],
+    "note": "面向环境感知与建模构建的明亮室内综合大楼示例布局：串联室内大堂、办公走廊与多间功能房/仓储区。"
+  },
+  "bounds_m": [
+    -16.0,
+    16.0,
+    -10.5,
+    10.5
+  ],
+  "robot_route_m": [
+    [
+      -11.8,
+      -6.8
+    ],
+    [
+      11.8,
+      -6.8
+    ],
+    [
+      11.8,
+      6.8
+    ],
+    [
+      4.8,
+      6.8
+    ],
+    [
+      4.8,
+      2.2
+    ],
+    [
+      4.8,
+      6.8
+    ],
+    [
+      -0.4,
+      6.8
+    ],
+    [
+      -0.4,
+      2.2
+    ],
+    [
+      -0.4,
+      6.8
+    ],
+    [
+      -5.6,
+      6.8
+    ],
+    [
+      -5.6,
+      2.2
+    ],
+    [
+      -5.6,
+      6.8
+    ],
+    [
+      -11.8,
+      6.8
+    ]
+  ],
+  "geometries": [
+    {
+      "name": "floor",
+      "kind": "plane",
+      "position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        20.0,
+        14.0,
+        0.1
+      ],
+      "rgba": [
+        0.85,
+        0.87,
+        0.89,
+        1.0
+      ],
+      "role": "structure",
+      "material": "floor_mat"
+    },
+    {
+      "name": "floor_zone_lobby",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        -5.8,
+        0.008
+      ],
+      "size_m": [
+        15.0,
+        3.8,
+        0.004
+      ],
+      "rgba": [
+        0.93,
+        0.91,
+        0.86,
+        1.0
+      ],
+      "role": "structure",
+      "visual_only": true
+    },
+    {
+      "name": "floor_zone_corridor",
+      "kind": "box",
+      "position_m": [
+        11.5,
+        4.0,
+        0.008
+      ],
+      "size_m": [
+        3.6,
+        5.7,
+        0.004
+      ],
+      "rgba": [
+        0.81,
+        0.84,
+        0.87,
+        1.0
+      ],
+      "role": "structure",
+      "visual_only": true
+    },
+    {
+      "name": "floor_zone_rooms",
+      "kind": "box",
+      "position_m": [
+        -0.4,
+        1.8,
+        0.008
+      ],
+      "size_m": [
+        7.8,
+        2.6,
+        0.004
+      ],
+      "rgba": [
+        0.87,
+        0.82,
+        0.74,
+        1.0
+      ],
+      "role": "structure",
+      "visual_only": true
+    },
+    {
+      "name": "building_wall_south",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        -9.8,
+        1.15
+      ],
+      "size_m": [
+        15.2,
+        0.14,
+        1.15
+      ],
+      "rgba": [
+        0.95,
+        0.95,
+        0.94,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "building_wall_north",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        9.8,
+        1.15
+      ],
+      "size_m": [
+        15.2,
+        0.14,
+        1.15
+      ],
+      "rgba": [
+        0.95,
+        0.95,
+        0.94,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "building_wall_west",
+      "kind": "box",
+      "position_m": [
+        -15.2,
+        0.0,
+        1.15
+      ],
+      "size_m": [
+        0.14,
+        9.8,
+        1.15
+      ],
+      "rgba": [
+        0.95,
+        0.95,
+        0.94,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "building_wall_east",
+      "kind": "box",
+      "position_m": [
+        15.2,
+        0.0,
+        1.15
+      ],
+      "size_m": [
+        0.14,
+        9.8,
+        1.15
+      ],
+      "rgba": [
+        0.95,
+        0.95,
+        0.94,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "lobby_reception_desk",
+      "kind": "box",
+      "position_m": [
+        -1.5,
+        -8.9,
+        0.55
+      ],
+      "size_m": [
+        2.4,
+        0.45,
+        0.55
+      ],
+      "rgba": [
+        0.68,
+        0.56,
+        0.42,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "lobby_display_kiosk",
+      "kind": "box",
+      "position_m": [
+        6.2,
+        -9.0,
+        0.72
+      ],
+      "size_m": [
+        1.2,
+        0.4,
+        0.72
+      ],
+      "rgba": [
+        0.56,
+        0.62,
+        0.66,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "lobby_waiting_bench",
+      "kind": "box",
+      "position_m": [
+        -8.2,
+        -9.0,
+        0.24
+      ],
+      "size_m": [
+        1.6,
+        0.38,
+        0.24
+      ],
+      "rgba": [
+        0.76,
+        0.68,
+        0.56,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "lobby_column_west",
+      "kind": "box",
+      "position_m": [
+        -7.6,
+        -2.5,
+        1.15
+      ],
+      "size_m": [
+        0.34,
+        0.34,
+        1.15
+      ],
+      "rgba": [
+        0.7,
+        0.74,
+        0.78,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "lobby_column_mid",
+      "kind": "box",
+      "position_m": [
+        -0.4,
+        -2.5,
+        1.15
+      ],
+      "size_m": [
+        0.34,
+        0.34,
+        1.15
+      ],
+      "rgba": [
+        0.7,
+        0.74,
+        0.78,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "lobby_column_east",
+      "kind": "box",
+      "position_m": [
+        6.8,
+        -2.5,
+        1.15
+      ],
+      "size_m": [
+        0.34,
+        0.34,
+        1.15
+      ],
+      "rgba": [
+        0.7,
+        0.74,
+        0.78,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "corridor_partition_east",
+      "kind": "box",
+      "position_m": [
+        7.6,
+        1.8,
+        1.15
+      ],
+      "size_m": [
+        0.14,
+        2.6,
+        1.15
+      ],
+      "rgba": [
+        0.89,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "corridor_printer_cabinet",
+      "kind": "box",
+      "position_m": [
+        14.6,
+        -3.5,
+        0.62
+      ],
+      "size_m": [
+        0.38,
+        1.0,
+        0.62
+      ],
+      "rgba": [
+        0.56,
+        0.62,
+        0.66,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "corridor_hydrant_box",
+      "kind": "box",
+      "position_m": [
+        14.65,
+        6.2,
+        0.75
+      ],
+      "size_m": [
+        0.32,
+        0.48,
+        0.75
+      ],
+      "rgba": [
+        0.56,
+        0.62,
+        0.66,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "corridor_bench_east",
+      "kind": "box",
+      "position_m": [
+        14.6,
+        -0.4,
+        0.24
+      ],
+      "size_m": [
+        0.36,
+        1.1,
+        0.24
+      ],
+      "rgba": [
+        0.76,
+        0.68,
+        0.56,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "suite_south_wall",
+      "kind": "box",
+      "position_m": [
+        -0.4,
+        -0.8,
+        1.15
+      ],
+      "size_m": [
+        7.8,
+        0.14,
+        1.15
+      ],
+      "rgba": [
+        0.89,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "suite_partition_0",
+      "kind": "box",
+      "position_m": [
+        -8.2,
+        1.8,
+        1.15
+      ],
+      "size_m": [
+        0.14,
+        2.6,
+        1.15
+      ],
+      "rgba": [
+        0.89,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "suite_partition_1",
+      "kind": "box",
+      "position_m": [
+        -3.0,
+        1.8,
+        1.15
+      ],
+      "size_m": [
+        0.14,
+        2.6,
+        1.15
+      ],
+      "rgba": [
+        0.89,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "suite_partition_2",
+      "kind": "box",
+      "position_m": [
+        2.2,
+        1.8,
+        1.15
+      ],
+      "size_m": [
+        0.14,
+        2.6,
+        1.15
+      ],
+      "rgba": [
+        0.89,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "suite_partition_3",
+      "kind": "box",
+      "position_m": [
+        7.4,
+        1.8,
+        1.15
+      ],
+      "size_m": [
+        0.14,
+        2.6,
+        1.15
+      ],
+      "rgba": [
+        0.89,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "suite_front_0",
+      "kind": "box",
+      "position_m": [
+        -7.55,
+        4.4,
+        1.15
+      ],
+      "size_m": [
+        0.65,
+        0.14,
+        1.15
+      ],
+      "rgba": [
+        0.89,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "suite_front_1",
+      "kind": "box",
+      "position_m": [
+        -3.0,
+        4.4,
+        1.15
+      ],
+      "size_m": [
+        1.3,
+        0.14,
+        1.15
+      ],
+      "rgba": [
+        0.89,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "suite_front_2",
+      "kind": "box",
+      "position_m": [
+        2.2,
+        4.4,
+        1.15
+      ],
+      "size_m": [
+        1.3,
+        0.14,
+        1.15
+      ],
+      "rgba": [
+        0.89,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "suite_front_3",
+      "kind": "box",
+      "position_m": [
+        6.75,
+        4.4,
+        1.15
+      ],
+      "size_m": [
+        0.65,
+        0.14,
+        1.15
+      ],
+      "rgba": [
+        0.89,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "room1_server_rack",
+      "kind": "box",
+      "position_m": [
+        -6.6,
+        -0.1,
+        0.85
+      ],
+      "size_m": [
+        0.85,
+        0.42,
+        0.85
+      ],
+      "rgba": [
+        0.36,
+        0.42,
+        0.48,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "room2_lab_workbench",
+      "kind": "box",
+      "position_m": [
+        -0.4,
+        -0.1,
+        0.48
+      ],
+      "size_m": [
+        1.2,
+        0.45,
+        0.48
+      ],
+      "rgba": [
+        0.68,
+        0.56,
+        0.42,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "room3_storage_shelf",
+      "kind": "box",
+      "position_m": [
+        5.6,
+        -0.1,
+        0.8
+      ],
+      "size_m": [
+        0.95,
+        0.42,
+        0.8
+      ],
+      "rgba": [
+        0.56,
+        0.62,
+        0.66,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "west_storage_rack_1",
+      "kind": "box",
+      "position_m": [
+        -14.5,
+        -1.2,
+        0.82
+      ],
+      "size_m": [
+        0.42,
+        1.25,
+        0.82
+      ],
+      "rgba": [
+        0.56,
+        0.62,
+        0.66,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "west_storage_rack_2",
+      "kind": "box",
+      "position_m": [
+        -14.5,
+        3.8,
+        0.82
+      ],
+      "size_m": [
+        0.42,
+        1.25,
+        0.82
+      ],
+      "rgba": [
+        0.36,
+        0.42,
+        0.48,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    }
+  ],
+  "actors": [
+    {
+      "name": "staff_1",
+      "kind": "person",
+      "style": "indoor_staff",
+      "waypoints_m": [
+        [
+          -9.5,
+          -4.4
+        ],
+        [
+          -3.8,
+          -4.4
+        ]
+      ],
+      "speed_mps": 0.42,
+      "phase": 0.5
+    },
+    {
+      "name": "trolley_1",
+      "kind": "cart",
+      "style": "indoor_trolley",
+      "waypoints_m": [
+        [
+          1.0,
+          -4.4
+        ],
+        [
+          5.8,
+          -4.4
+        ]
+      ],
+      "speed_mps": 0.35,
+      "phase": 1.2
+    },
+    {
+      "name": "staff_2",
+      "kind": "person",
+      "style": "indoor_staff",
+      "waypoints_m": [
+        [
+          9.3,
+          -1.6
+        ],
+        [
+          9.3,
+          3.2
+        ]
+      ],
+      "speed_mps": 0.44,
+      "phase": 0.8
+    },
+    {
+      "name": "staff_3",
+      "kind": "person",
+      "style": "indoor_staff",
+      "waypoints_m": [
+        [
+          13.9,
+          0.5
+        ],
+        [
+          13.9,
+          5.0
+        ]
+      ],
+      "speed_mps": 0.38,
+      "phase": 1.9
+    },
+    {
+      "name": "trolley_2",
+      "kind": "cart",
+      "style": "indoor_trolley",
+      "waypoints_m": [
+        [
+          1.5,
+          8.9
+        ],
+        [
+          7.0,
+          8.9
+        ]
+      ],
+      "speed_mps": 0.34,
+      "phase": 0.6
+    },
+    {
+      "name": "staff_4",
+      "kind": "person",
+      "style": "indoor_staff",
+      "waypoints_m": [
+        [
+          -8.5,
+          8.9
+        ],
+        [
+          -2.8,
+          8.9
+        ]
+      ],
+      "speed_mps": 0.43,
+      "phase": 1.5
+    }
+  ],
+  "separation": {
+    "robot_radius_m": 0.8,
+    "actor_radius_m": {
+      "person": 0.35,
+      "cart": 0.6
+    },
+    "robot_tracking_allowance_m": 0.25,
+    "route_clearance_m": 0.3,
+    "actor_clearance_m": 0.35,
+    "stop_clearance_m": 0.2,
+    "description": "Separate indoor staff, trolleys, and movable storage crate from Go2 route across all three indoor building zones."
+  },
+  "scenario_profile": {
+    "environment": "modeling",
+    "title": "室内综合大楼 · 三场景全覆盖建图、动静分离与时序变化",
+    "focus": "明亮室内建筑单圈覆盖大堂、办公走廊与三间功能房，6 个室内工作人员/手推车动态滤除，西侧周转箱定时变位翻转",
+    "challenges": [
+      "室内大堂与多房间闭环静态建图",
+      "6 室内动态目标动静分离",
+      "西侧室内周转箱时序变位翻转"
+    ],
+    "scenario_zones": [
+      {
+        "id": "indoor_zone_1_lobby",
+        "index": 1,
+        "name": "场景1 · 室内大堂（接待区与立柱建图）",
+        "short_name": "1. 室内大堂",
+        "bounds_m": [
+          -16.0,
+          16.0,
+          -10.5,
+          -2.0
+        ],
+        "focus": "室内大厅接待台、展台、承重柱静态结构表征与大堂人员/手推车动态滤除"
+      },
+      {
+        "id": "indoor_zone_2_corridor",
+        "index": 2,
+        "name": "场景2 · 室内办公走廊（长墙与鬼影抑制）",
+        "short_name": "2. 办公走廊",
+        "bounds_m": [
+          7.6,
+          16.0,
+          -2.0,
+          10.5
+        ],
+        "focus": "室内隔断长墙、设备柜固定障碍建图及双向走廊行人鬼影抑制对照"
+      },
+      {
+        "id": "indoor_zone_3_rooms",
+        "index": 3,
+        "name": "场景3 · 室内多房间与仓储区（逐房建图与障碍变位）",
+        "short_name": "3. 室内房间/仓储",
+        "bounds_m": [
+          -16.0,
+          7.6,
+          -2.0,
+          10.5
+        ],
+        "focus": "逐房进入机房/实验间/仓储间建图，并监测西侧室内周转箱定时变位与占据翻转"
+      }
+    ],
+    "scheduled_events": [
+      "25 秒：西侧室内周转箱移位至通道临时区，原位置清空",
+      "55 秒：周转箱返回原存储位，新位置清空",
+      "80 秒周期重复；也可点击按钮立即触发"
+    ]
+  },
+  "movable_obstacles": [
+    {
+      "name": "indoor_storage_crate",
+      "label": "室内周转箱",
+      "size_m": [
+        0.3,
+        0.3,
+        0.46
+      ],
+      "rgba": [
+        0.36,
+        0.62,
+        0.44,
+        1.0
+      ],
+      "cycle_s": 80,
+      "states": [
+        {
+          "start_s": 0,
+          "position_m": [
+            -9.7,
+            0.2,
+            0.46
+          ],
+          "zone": "西侧仓储原位"
+        },
+        {
+          "start_s": 25,
+          "position_m": [
+            -9.7,
+            3.6,
+            0.46
+          ],
+          "zone": "西侧通道临时位"
+        },
+        {
+          "start_s": 55,
+          "position_m": [
+            -9.7,
+            0.2,
+            0.46
+          ],
+          "zone": "西侧仓储原位"
+        }
+      ]
+    }
+  ],
+  "overview_camera": {
+    "position_m": [
+      -18.0,
+      -16.5,
+      22.0
+    ],
+    "rpy_deg": [
+      0.0,
+      46.0,
+      42.0
+    ],
+    "hfov_deg": 76.0
+  },
+  "lighting": {
+    "gazebo_background": ".91 .92 .94 1",
+    "gazebo_ambient": ".78 .79 .80 1",
+    "gazebo_diffuse": ".96 .97 1.0 1",
+    "gazebo_direction": "-.25 .20 -1",
+    "sky": [
+      ".88 .90 .92",
+      ".94 .95 .96"
+    ],
+    "ambient": ".72 .73 .74",
+    "diffuse": ".96 .97 1.0",
+    "floor_checker": [
+      ".84 .86 .88",
+      ".88 .90 .92"
+    ]
+  }
+}

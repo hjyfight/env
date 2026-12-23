@@ -276,17 +276,54 @@ def generate_world(layout, cfg, output, control_socket, sensor_socket, plugin_pa
         p, yaw = actor_pose(spec, 0)
         pose(model, p, [0, 0, yaw])
         link = tag(model, 'link', name='body')
+        style = spec.get('style', '')
         if spec['kind'] == 'person':
-            geometry(link, 'torso', 'cylinder', [0, 0, 1.12], [.19, .3], [.04, .38, .94, 1])
-            geometry(link, 'head', 'sphere', [0, 0, 1.65], [.14], [.74, .60, .48, 1])
-            for side in [-1, 1]:
-                geometry(link, f'leg{side}', 'cylinder', [0, side * .12, .4], [.075, .4], [.12, .12, .14, 1])
+            if style == 'indoor_staff':
+                geometry(link, 'torso', 'cylinder', [0, 0, 1.12], [.18, .30], [.05, .24, .82, 1])
+                geometry(link, 'head', 'sphere', [0, 0, 1.64], [.13], [.76, .63, .52, 1])
+                geometry(link, 'hair', 'sphere', [0, 0, 1.70], [.12], [.16, .13, .11, 1])
+                geometry(link, 'clipboard', 'box', [.20, .06, 1.06], [.02, .11, .14], [.86, .88, .90, 1])
+                for side in [-1, 1]:
+                    geometry(link, f'leg{side}', 'cylinder', [0, side * .11, .40], [.072, .40], [.42, .45, .49, 1])
+                    geometry(link, f'arm{side}', 'cylinder', [0, side * .22, 1.06], [.06, .26], [.05, .24, .82, 1])
+            elif style == 'outdoor_visitor':
+                geometry(link, 'torso', 'cylinder', [0, 0, 1.12], [.20, .30], [.06, .50, .96, 1])
+                geometry(link, 'head', 'sphere', [0, 0, 1.65], [.14], [.74, .60, .48, 1])
+                geometry(link, 'hat_brim', 'cylinder', [0, 0, 1.76], [.22, .025], [.90, .86, .28, 1])
+                geometry(link, 'hat_top', 'sphere', [0, 0, 1.79], [.13], [.90, .86, .28, 1])
+                geometry(link, 'pack', 'box', [-.23, 0, 1.16], [.09, .15, .21], [.22, .27, .26, 1])
+                for side in [-1, 1]:
+                    geometry(link, f'leg{side}', 'cylinder', [0, side * .12, .40], [.075, .40], [.32, .30, .24, 1])
+                    geometry(link, f'arm{side}', 'cylinder', [0, side * .24, 1.06], [.065, .26], [.06, .50, .96, 1])
+            else:
+                geometry(link, 'torso', 'cylinder', [0, 0, 1.12], [.19, .3], [.04, .38, .94, 1])
+                geometry(link, 'head', 'sphere', [0, 0, 1.65], [.14], [.74, .60, .48, 1])
+                for side in [-1, 1]:
+                    geometry(link, f'leg{side}', 'cylinder', [0, side * .12, .4], [.075, .4], [.12, .12, .14, 1])
         else:
-            geometry(link, 'load', 'box', [0, 0, .58], [.38, .27, .3], [1, .25, .025, 1])
-            geometry(link, 'deck', 'box', [0, 0, .22], [.46, .33, .05], [.18, .2, .23, 1])
-            for x in [-.3, .3]:
-                for y in [-.26, .26]:
-                    geometry(link, f'wheel{x}{y}', 'cylinder', [x, y, .12], [.1, .04], [.06, .07, .08, 1], [math.pi / 2, 0, 0])
+            if style == 'indoor_trolley':
+                geometry(link, 'load', 'box', [.06, 0, .48], [.34, .24, .24], [.98, .44, .04, 1])
+                geometry(link, 'deck', 'box', [0, 0, .18], [.46, .31, .04], [.76, .79, .82, 1])
+                geometry(link, 'handle_l', 'cylinder', [-.42, -.26, .54], [.022, .36], [.68, .72, .75, 1])
+                geometry(link, 'handle_r', 'cylinder', [-.42, .26, .54], [.022, .36], [.68, .72, .75, 1])
+                geometry(link, 'handle_bar', 'box', [-.42, 0, .88], [.025, .28, .025], [.32, .36, .40, 1])
+                for x in [-.32, .32]:
+                    for y in [-.24, .24]:
+                        geometry(link, f'wheel{x}{y}', 'cylinder', [x, y, .08], [.07, .03], [.16, .18, .20, 1], [math.pi / 2, 0, 0])
+            elif style == 'outdoor_ugv':
+                geometry(link, 'load', 'box', [0, 0, .62], [.42, .30, .30], [1, .28, .03, 1])
+                geometry(link, 'deck', 'box', [0, 0, .24], [.50, .35, .07], [.20, .24, .26, 1])
+                geometry(link, 'bumper_f', 'box', [.51, 0, .24], [.04, .34, .05], [.36, .40, .42, 1])
+                geometry(link, 'beacon', 'cylinder', [.18, 0, .99], [.065, .07], [.92, .94, .92, 1])
+                for x in [-.34, .34]:
+                    for y in [-.32, .32]:
+                        geometry(link, f'wheel{x}{y}', 'cylinder', [x, y, .14], [.14, .05], [.08, .09, .10, 1], [math.pi / 2, 0, 0])
+            else:
+                geometry(link, 'load', 'box', [0, 0, .58], [.38, .27, .3], [1, .25, .025, 1])
+                geometry(link, 'deck', 'box', [0, 0, .22], [.46, .33, .05], [.18, .2, .23, 1])
+                for x in [-.3, .3]:
+                    for y in [-.26, .26]:
+                        geometry(link, f'wheel{x}{y}', 'cylinder', [x, y, .12], [.1, .04], [.06, .07, .08, 1], [math.pi / 2, 0, 0])
         actor = tag(controller, 'actor', name=spec['name'])
         for key in ['center', 'radius', 'period', 'phase', 'speed_mps']:
             if key in spec:

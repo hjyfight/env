@@ -53,7 +53,8 @@ def check_running():
     control('fusion','resume')
     for env in PORTS:
         profiles[env]={}
-        for scene in ['outdoor_campus','perimeter','building_corridor','building_rooms']:
+        env_scenes=json.loads((ROOT/'environments'/env/'environment.json').read_text())['scenes']
+        for scene in env_scenes:
             control(env,'scene',scene=scene)
             s=wait(env,lambda s:s.get('scene')==scene and s.get('time',0)>.3)
             assert s['scenario_profile']['environment']==env

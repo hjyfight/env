@@ -1344,6 +1344,7 @@
     {
       "name": "person_1",
       "kind": "person",
+      "style": "outdoor_visitor",
       "center": [
         -8.5,
         -4.1
@@ -1358,6 +1359,7 @@
     {
       "name": "cart_1",
       "kind": "cart",
+      "style": "outdoor_ugv",
       "center": [
         -1.5,
         -4.1
@@ -1372,6 +1374,7 @@
     {
       "name": "person_2",
       "kind": "person",
+      "style": "outdoor_visitor",
       "center": [
         5.8,
         -4.1
@@ -1386,6 +1389,7 @@
     {
       "name": "cart_2",
       "kind": "cart",
+      "style": "outdoor_ugv",
       "center": [
         10.7,
         -0.8
@@ -1400,6 +1404,7 @@
     {
       "name": "person_3",
       "kind": "person",
+      "style": "outdoor_visitor",
       "center": [
         16.1,
         2.4
@@ -1414,6 +1419,7 @@
     {
       "name": "person_4",
       "kind": "person",
+      "style": "outdoor_visitor",
       "center": [
         2.6,
         9.6
@@ -1428,6 +1434,7 @@
     {
       "name": "cart_3",
       "kind": "cart",
+      "style": "outdoor_ugv",
       "center": [
         -5.6,
         9.6

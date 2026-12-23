@@ -10,10 +10,10 @@ from go2sim.layouts import load_scene
 from go2sim.world import ROOT, settings
 
 
-@pytest.mark.parametrize('scene',['outdoor_campus','perimeter','building_corridor','building_rooms'])
-def test_native_world_preserves_robot_and_sensor_calibration(tmp_path,scene):
+@pytest.mark.parametrize('env,scene',[('fusion','outdoor_campus'),('modeling','indoor_building'),('fusion','perimeter'),('fusion','building_corridor'),('fusion','building_rooms')])
+def test_native_world_preserves_robot_and_sensor_calibration(tmp_path,env,scene):
     cfg=settings(ROOT/'configs/sensors_gazebo.yaml')
-    path=generate_world(load_scene(scene,environment='fusion'),cfg,tmp_path,'/tmp/control.sock','/tmp/sensors.sock',ROOT/'gazebo/build/libgo2_twin.so')
+    path=generate_world(load_scene(scene,environment=env),cfg,tmp_path,'/tmp/control.sock','/tmp/sensors.sock',ROOT/'gazebo/build/libgo2_twin.so')
     world=ET.parse(path).getroot().find('world')
     robot=world.find("model[@name='go2']")
     assert len(robot.findall('joint'))==12

@@ -71,14 +71,15 @@ def main():
     if args.duration<5:parser.error('Use at least 5 simulation seconds')
     stamp=datetime.now(ZoneInfo('Asia/Shanghai')).strftime('%Y%m%d_%H%M%S')
     results=[];destination=(args.resume or ROOT/'outputs/gazebo'/stamp).resolve();destination.mkdir(parents=True,exist_ok=bool(args.resume))
-    scenes=('outdoor_campus','perimeter','building_corridor','building_rooms')
+    env_scenes={name:json.loads((ROOT/'environments'/name/'environment.json').read_text())['scenes'] for name in ('fusion','modeling')}
+    total=sum(len(v) for v in env_scenes.values())
     for name in ('fusion','modeling'):
-        for scene in scenes:
+        for scene in env_scenes[name]:
             output=destination/name/scene
             if not (output/'summary.json').is_file():
                 subprocess.run(['bash','run_gazebo.sh','--environment',name,'--scene',scene,'--no-server','--record','--fast','--duration',str(args.duration),'--output',str(output)],cwd=ROOT,check=True,timeout=max(180,args.duration*5))
             result=validate(output,name,scene);results.append(result)
-            (destination/'validation.json').write_text(json.dumps(dict(status='passed' if len(results)==2*len(scenes) else 'in_progress',results=results),ensure_ascii=False,indent=2))
+            (destination/'validation.json').write_text(json.dumps(dict(status='passed' if len(results)==total else 'in_progress',results=results),ensure_ascii=False,indent=2))
             print(json.dumps(result,ensure_ascii=False),flush=True)
     args.report.parent.mkdir(parents=True,exist_ok=True)
     args.report.write_text(json.dumps(dict(status='passed',engine='Gazebo Fortress 6',results=results),ensure_ascii=False,indent=2))

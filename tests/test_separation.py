@@ -6,8 +6,10 @@ from go2sim.separation import SeparationMonitor, segment_box_distance, validate_
 from go2sim.world import actor_pose
 
 
-@pytest.mark.parametrize('env',['fusion','modeling'])
-@pytest.mark.parametrize('scene',['outdoor_campus','perimeter','building_corridor','building_rooms'])
+@pytest.mark.parametrize('env,scene',[
+    ('fusion','outdoor_campus'),('fusion','perimeter'),('fusion','building_corridor'),('fusion','building_rooms'),
+    ('modeling','indoor_building'),('modeling','perimeter'),('modeling','building_corridor'),('modeling','building_rooms'),
+])
 def test_actor_regions_stay_separated_for_all_route_phases(env,scene):
     layout=load_scene(scene,environment=env);proof=validate_separation(layout)
     assert proof['minimum_robot_route_clearance_m']>=.30-1e-9

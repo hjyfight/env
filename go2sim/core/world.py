@@ -11,6 +11,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 SCENES = {
     'outdoor_campus': '室外综合园区（三场景联动）',
+    'indoor_building': '室内综合大楼（三场景联动）',
     'perimeter': '周界巡逻',
     'building_corridor': '楼宇走廊',
     'building_rooms': '多房间探测',
@@ -137,19 +138,58 @@ def build_world(scene, cfg, layout=None):
     geom(base, 'lidar_case', 'cylinder', lid['position'], [.04, .035], [.2, .22, .23, 1], contype='0', conaffinity='0', group='2', mass='0')
     for spec in layout['actors']:
         body = ET.SubElement(world, 'body', name=spec['name'], mocap='true', pos='0 0 0')
+        style = spec.get('style', '')
         if spec['kind'] == 'person':
-            blue = [.04, .38, .94, 1]
-            geom(body, spec['name'] + '_torso', 'capsule', [0, 0, 1.12], [.19, .24], blue)
-            geom(body, spec['name'] + '_head', 'sphere', [0, 0, 1.65], [.14], [.74, .60, .48, 1])
-            for side in [-1, 1]:
-                geom(body, spec['name'] + f'_leg{side}', 'capsule', [0, side * .12, .40], [.075, .30], [.12, .12, .14, 1])
-                geom(body, spec['name'] + f'_arm{side}', 'capsule', [0, side * .23, 1.06], [.07, .24], blue)
+            if style == 'indoor_staff':
+                shirt = [.05, .24, .82, 1]
+                pants = [.42, .45, .49, 1]
+                geom(body, spec['name'] + '_torso', 'capsule', [0, 0, 1.12], [.18, .24], shirt)
+                geom(body, spec['name'] + '_head', 'sphere', [0, 0, 1.64], [.13], [.76, .63, .52, 1])
+                geom(body, spec['name'] + '_hair', 'sphere', [0, 0, 1.70], [.12], [.16, .13, .11, 1])
+                geom(body, spec['name'] + '_clipboard', 'box', [.20, .06, 1.06], [.02, .11, .14], [.86, .88, .90, 1])
+                for side in [-1, 1]:
+                    geom(body, spec['name'] + f'_leg{side}', 'capsule', [0, side * .11, .40], [.072, .30], pants)
+                    geom(body, spec['name'] + f'_arm{side}', 'capsule', [0, side * .22, 1.06], [.065, .23], shirt)
+            elif style == 'outdoor_visitor':
+                shirt = [.06, .50, .96, 1]
+                pants = [.32, .30, .24, 1]
+                geom(body, spec['name'] + '_torso', 'capsule', [0, 0, 1.12], [.20, .24], shirt)
+                geom(body, spec['name'] + '_head', 'sphere', [0, 0, 1.65], [.14], [.74, .60, .48, 1])
+                geom(body, spec['name'] + '_hat', 'cylinder', [0, 0, 1.77], [.20, .03], [.90, .86, .28, 1])
+                geom(body, spec['name'] + '_pack', 'box', [-.22, 0, 1.16], [.09, .15, .20], [.22, .27, .26, 1])
+                for side in [-1, 1]:
+                    geom(body, spec['name'] + f'_leg{side}', 'capsule', [0, side * .12, .40], [.075, .30], pants)
+                    geom(body, spec['name'] + f'_arm{side}', 'capsule', [0, side * .24, 1.06], [.07, .24], shirt)
+            else:
+                blue = [.04, .38, .94, 1]
+                geom(body, spec['name'] + '_torso', 'capsule', [0, 0, 1.12], [.19, .24], blue)
+                geom(body, spec['name'] + '_head', 'sphere', [0, 0, 1.65], [.14], [.74, .60, .48, 1])
+                for side in [-1, 1]:
+                    geom(body, spec['name'] + f'_leg{side}', 'capsule', [0, side * .12, .40], [.075, .30], [.12, .12, .14, 1])
+                    geom(body, spec['name'] + f'_arm{side}', 'capsule', [0, side * .23, 1.06], [.07, .24], blue)
         else:
-            geom(body, spec['name'] + '_load', 'box', [0, 0, .58], [.38, .27, .3], [1, .25, .025, 1])
-            geom(body, spec['name'] + '_deck', 'box', [0, 0, .22], [.46, .33, .05], [.18, .2, .23, 1])
-            for x in [-.30, .30]:
-                for y in [-.26, .26]:
-                    geom(body, spec['name'] + f'_wheel{x}_{y}', 'cylinder', [x, y, .12], [.10, .04], [.06, .07, .08, 1], quat='.70710678 .70710678 0 0')
+            if style == 'indoor_trolley':
+                geom(body, spec['name'] + '_load', 'box', [.06, 0, .48], [.34, .24, .24], [.98, .44, .04, 1])
+                geom(body, spec['name'] + '_deck', 'box', [0, 0, .18], [.46, .31, .04], [.76, .79, .82, 1])
+                geom(body, spec['name'] + '_handle_l', 'cylinder', [-.42, -.26, .54], [.022, .36], [.68, .72, .75, 1])
+                geom(body, spec['name'] + '_handle_r', 'cylinder', [-.42, .26, .54], [.022, .36], [.68, .72, .75, 1])
+                geom(body, spec['name'] + '_handle_bar', 'box', [-.42, 0, .88], [.025, .28, .025], [.32, .36, .40, 1])
+                for x in [-.32, .32]:
+                    for y in [-.24, .24]:
+                        geom(body, spec['name'] + f'_wheel{x}_{y}', 'cylinder', [x, y, .08], [.07, .03], [.16, .18, .20, 1], quat='.70710678 .70710678 0 0')
+            elif style == 'outdoor_ugv':
+                geom(body, spec['name'] + '_load', 'box', [0, 0, .62], [.42, .30, .30], [1, .28, .03, 1])
+                geom(body, spec['name'] + '_deck', 'box', [0, 0, .24], [.50, .35, .07], [.20, .24, .26, 1])
+                geom(body, spec['name'] + '_beacon', 'cylinder', [.18, 0, .98], [.06, .07], [.92, .94, .92, 1])
+                for x in [-.34, .34]:
+                    for y in [-.32, .32]:
+                        geom(body, spec['name'] + f'_wheel{x}_{y}', 'cylinder', [x, y, .14], [.14, .05], [.08, .09, .10, 1], quat='.70710678 .70710678 0 0')
+            else:
+                geom(body, spec['name'] + '_load', 'box', [0, 0, .58], [.38, .27, .3], [1, .25, .025, 1])
+                geom(body, spec['name'] + '_deck', 'box', [0, 0, .22], [.46, .33, .05], [.18, .2, .23, 1])
+                for x in [-.30, .30]:
+                    for y in [-.26, .26]:
+                        geom(body, spec['name'] + f'_wheel{x}_{y}', 'cylinder', [x, y, .12], [.10, .04], [.06, .07, .08, 1], quat='.70710678 .70710678 0 0')
     for obs in layout.get('movable_obstacles', []):
         body = ET.SubElement(world, 'body', name=obs['name'], mocap='true', pos='0 0 0')
         sx, sy, sz = obs['size_m']
