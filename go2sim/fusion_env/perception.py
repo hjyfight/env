@@ -3,7 +3,7 @@ import cv2
 import numpy as np
 from ..core.sensors import project, unproject
 from ..core.body_boxes import set_target_display_boxes
-from ..core.observations import (Detection, Track, Tracker, detect_rgb, fuse, merge_fragments,
+from ..core.observations import (Detection, detect_rgb, fuse, merge_fragments,
                                  detect_lidar_clusters, detect_depth_clusters, _estimate_rgb_mono)
 
 
@@ -32,12 +32,30 @@ def perceive_by_mode(frame, mode='fusion', degradations=None):
     rgb_dets = detect_rgb(frame.rgb)
     fused = fuse(frame, rgb_dets)
 
-    # Under low-light, depth degradation, or when RGB misses compact objects visible to LiDAR + Depth,
-    # cross-modal recovery leverages LiDAR 3-D clusters + aligned depth so fusion stays robust.
-    if degradations.get('low_light') or degradations.get('depth_noise') or len(fused) == 0:
+    # Cross-modal recovery:
+    # - In low-light (dark RGB), LiDAR + Depth recover targets without RGB color cues.
+    # - In bright daylight, require weak RGB target appearance inside the projected 3-D box so
+    #   distant/partially-occluded targets are still recovered while static tree trunks/pillars are rejected.
+    rgb_degraded = bool(degradations.get('low_light'))
+    hsv = None if rgb_degraded else cv2.cvtColor(frame.rgb, cv2.COLOR_RGB2HSV)
+
+    def _rgb_confirms(det):
+        if rgb_degraded:
+            return True
+        x, y, w, h = det.bbox
+        patch = hsv[max(0, y):y + h, max(0, x):x + w]
+        if patch.size == 0:
+            return False
+        if det.kind == 'person':
+            hits = cv2.inRange(patch, np.array((96, 90, 45)), np.array((127, 255, 255)))
+        else:
+            hits = cv2.inRange(patch, np.array((0, 135, 60)), np.array((22, 255, 255)))
+        return int(np.count_nonzero(hits)) >= 6
+
+    if rgb_degraded or degradations.get('depth_noise') or len(fused) == 0:
         lidar_dets = detect_lidar_clusters(frame)
         for ld in lidar_dets:
-            if ld.position is None:
+            if ld.position is None or not _rgb_confirms(ld):
                 continue
             already = any(
                 d.position is not None and np.linalg.norm(d.position[:2] - ld.position[:2]) < 0.85
@@ -67,6 +85,8 @@ def perceive_by_mode(frame, mode='fusion', degradations=None):
         fused = merge_fragments(fused)
         # Depth remains an independent recovery channel when sparse LiDAR misses a compact target.
         for dd in detect_depth_clusters(frame):
+            if not _rgb_confirms(dd):
+                continue
             near = [d for d in fused if d.position is not None
                     and np.linalg.norm(d.position[:2] - dd.position[:2]) < .75]
             if not near:
@@ -120,7 +140,8 @@ def annotate(frame, detections, mode='fusion', degradations=None):
             if d.position is not None:
                 label += f' {np.linalg.norm(d.position):.1f}m'
         else:
-            label = f'{d.kind} #{d.track_id or "?"} [{tag}] L:{d.lidar_count}{dist_txt}'
+            tid = f' #{d.track_id}' if d.track_id is not None else ''
+            label = f'{d.kind}{tid} [{tag}] L:{d.lidar_count}{dist_txt}'
         cv2.putText(rgb, label, (x, max(14, y - 5)), cv2.FONT_HERSHEY_SIMPLEX, .36, color, 1, cv2.LINE_AA)
     return rgb
 

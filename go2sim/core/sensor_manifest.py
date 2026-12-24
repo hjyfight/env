@@ -72,7 +72,17 @@ def sensor_manifest(state=None, runtime_config=None):
         mounting=cfg.get('relative_camera_lidar'),
         mounting_record=mounting_record,
         simulation_configuration=cfg,
-        comparison=sensor_comparison(cfg, ROOT),
+        comparison=(
+            lambda c: dict(
+                overall='matched_parameters_only',
+                source=c.get('source'),
+                rows=[
+                    r for r in c['rows']
+                    if r.get('status', '').startswith('matched')
+                    or r.get('status') in ('runtime_verified', 'user_confirmed_config_matched')
+                ],
+            )
+        )(sensor_comparison(cfg, ROOT, s)),
         runtime=dict(
             source='real' if is_real else 'simulation',
             status=s.get('status', 'unavailable'),

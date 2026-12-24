@@ -41,7 +41,7 @@ def test_each_environment_records_its_own_outputs_in_all_scenes(tmp_path,name,sc
             frame,state,images=sim.tick();recorder.write(frame,state,images,sim)
         output=recorder.close(sim);recorder=None
         assert state['environment']['id']==name
-        assert len(state['tracks'])==5 and state['fused']==5
+        assert state['fused']==5 and (state['tracks']==[] if name=='fusion' else len(state['tracks'])==5)
         for filename in profile['required_artifacts']:
             assert (output/filename).is_file(),filename
         if name=='fusion':

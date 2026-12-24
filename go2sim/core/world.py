@@ -10,11 +10,17 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 SCENES = {
-    'outdoor_campus': '室外综合园区（三场景联动）',
-    'indoor_building': '室内综合大楼（三场景联动）',
-    'perimeter': '周界巡逻',
-    'building_corridor': '楼宇走廊',
-    'building_rooms': '多房间探测',
+    'outdoor_perimeter': '室外周界巡逻',
+    'outdoor_corridor': '室外建筑连廊',
+    'outdoor_courtyard': '园区多房院落',
+    'indoor_lobby': '室内大堂巡检',
+    'indoor_corridor': '室内办公走廊',
+    'indoor_rooms': '室内多房仓储',
+    'outdoor_campus': '室外综合园区（旧）',
+    'indoor_building': '室内综合大楼（旧）',
+    'perimeter': '周界巡逻（旧）',
+    'building_corridor': '楼宇走廊（旧）',
+    'building_rooms': '多房间探测（旧）',
     'corridor': '走廊巡检（旧示例）',
     'warehouse': '仓储配送（旧示例）',
     'hall': '大厅通行（旧示例）',

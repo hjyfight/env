@@ -1,0 +1,772 @@
+{
+  "schema_version": 1,
+  "id": "outdoor_perimeter",
+  "name": "室外周界巡逻",
+  "provenance": {
+    "status": "example",
+    "site": null,
+    "evidence": [],
+    "note": "独立室外周界巡逻示例场景：明亮日光草坪、硬化巡逻道、围墙、值班岗亭、中央景观岛与防撞路桩。"
+  },
+  "bounds_m": [
+    -13.0,
+    13.0,
+    -8.0,
+    8.0
+  ],
+  "robot_route_m": [
+    [
+      -9.2,
+      -4.4
+    ],
+    [
+      9.2,
+      -4.4
+    ],
+    [
+      9.2,
+      4.4
+    ],
+    [
+      -9.2,
+      4.4
+    ]
+  ],
+  "geometries": [
+    {
+      "name": "floor",
+      "kind": "plane",
+      "position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        18.0,
+        12.0,
+        0.1
+      ],
+      "rgba": [
+        0.36,
+        0.58,
+        0.3,
+        1.0
+      ],
+      "role": "structure",
+      "material": "floor_mat"
+    },
+    {
+      "name": "paving_south",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        -4.4,
+        0.004
+      ],
+      "size_m": [
+        10.8,
+        1.7,
+        0.004
+      ],
+      "rgba": [
+        0.81,
+        0.8,
+        0.75,
+        1.0
+      ],
+      "role": "structure",
+      "visual_only": true
+    },
+    {
+      "name": "paving_north",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        4.4,
+        0.004
+      ],
+      "size_m": [
+        10.8,
+        1.7,
+        0.004
+      ],
+      "rgba": [
+        0.81,
+        0.8,
+        0.75,
+        1.0
+      ],
+      "role": "structure",
+      "visual_only": true
+    },
+    {
+      "name": "paving_west",
+      "kind": "box",
+      "position_m": [
+        -9.2,
+        0.0,
+        0.004
+      ],
+      "size_m": [
+        1.7,
+        6.0,
+        0.004
+      ],
+      "rgba": [
+        0.81,
+        0.8,
+        0.75,
+        1.0
+      ],
+      "role": "structure",
+      "visual_only": true
+    },
+    {
+      "name": "paving_east",
+      "kind": "box",
+      "position_m": [
+        9.2,
+        0.0,
+        0.004
+      ],
+      "size_m": [
+        1.7,
+        6.0,
+        0.004
+      ],
+      "rgba": [
+        0.81,
+        0.8,
+        0.75,
+        1.0
+      ],
+      "role": "structure",
+      "visual_only": true
+    },
+    {
+      "name": "paving_center_plaza",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        0.0,
+        0.003
+      ],
+      "size_m": [
+        6.8,
+        2.2,
+        0.003
+      ],
+      "rgba": [
+        0.87,
+        0.84,
+        0.76,
+        1.0
+      ],
+      "role": "structure",
+      "visual_only": true
+    },
+    {
+      "name": "wall_south",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        -7.5,
+        0.95
+      ],
+      "size_m": [
+        12.4,
+        0.14,
+        0.95
+      ],
+      "rgba": [
+        0.78,
+        0.77,
+        0.72,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "wall_north",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        7.5,
+        0.95
+      ],
+      "size_m": [
+        12.4,
+        0.14,
+        0.95
+      ],
+      "rgba": [
+        0.78,
+        0.77,
+        0.72,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "wall_west",
+      "kind": "box",
+      "position_m": [
+        -12.4,
+        0.0,
+        0.95
+      ],
+      "size_m": [
+        0.14,
+        7.5,
+        0.95
+      ],
+      "rgba": [
+        0.78,
+        0.77,
+        0.72,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "wall_east",
+      "kind": "box",
+      "position_m": [
+        12.4,
+        0.0,
+        0.95
+      ],
+      "size_m": [
+        0.14,
+        7.5,
+        0.95
+      ],
+      "rgba": [
+        0.78,
+        0.77,
+        0.72,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "guard_booth",
+      "kind": "box",
+      "position_m": [
+        -5.2,
+        0.0,
+        1.15
+      ],
+      "size_m": [
+        1.0,
+        0.9,
+        1.15
+      ],
+      "rgba": [
+        0.88,
+        0.85,
+        0.78,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "guard_booth_roof",
+      "kind": "box",
+      "position_m": [
+        -5.2,
+        0.0,
+        2.38
+      ],
+      "size_m": [
+        1.22,
+        1.1,
+        0.08
+      ],
+      "rgba": [
+        0.42,
+        0.5,
+        0.56,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "center_planter",
+      "kind": "box",
+      "position_m": [
+        1.2,
+        0.0,
+        0.34
+      ],
+      "size_m": [
+        2.2,
+        0.85,
+        0.34
+      ],
+      "rgba": [
+        0.74,
+        0.71,
+        0.65,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "east_kiosk",
+      "kind": "box",
+      "position_m": [
+        5.6,
+        0.0,
+        0.95
+      ],
+      "size_m": [
+        0.75,
+        0.75,
+        0.95
+      ],
+      "rgba": [
+        0.8,
+        0.83,
+        0.86,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "bollard_s1",
+      "kind": "cylinder",
+      "position_m": [
+        -6.0,
+        -6.5,
+        0.32
+      ],
+      "size_m": [
+        0.11,
+        0.32
+      ],
+      "rgba": [
+        0.88,
+        0.84,
+        0.24,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "bollard_s2",
+      "kind": "cylinder",
+      "position_m": [
+        0.0,
+        -6.5,
+        0.32
+      ],
+      "size_m": [
+        0.11,
+        0.32
+      ],
+      "rgba": [
+        0.88,
+        0.84,
+        0.24,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "bollard_s3",
+      "kind": "cylinder",
+      "position_m": [
+        6.0,
+        -6.5,
+        0.32
+      ],
+      "size_m": [
+        0.11,
+        0.32
+      ],
+      "rgba": [
+        0.88,
+        0.84,
+        0.24,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "bollard_n1",
+      "kind": "cylinder",
+      "position_m": [
+        -6.0,
+        6.5,
+        0.32
+      ],
+      "size_m": [
+        0.11,
+        0.32
+      ],
+      "rgba": [
+        0.88,
+        0.84,
+        0.24,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "bollard_n2",
+      "kind": "cylinder",
+      "position_m": [
+        6.0,
+        6.5,
+        0.32
+      ],
+      "size_m": [
+        0.11,
+        0.32
+      ],
+      "rgba": [
+        0.88,
+        0.84,
+        0.24,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "tree_sw_trunk",
+      "kind": "cylinder",
+      "position_m": [
+        -11.2,
+        -6.2,
+        1.05
+      ],
+      "size_m": [
+        0.16,
+        1.05
+      ],
+      "rgba": [
+        0.48,
+        0.39,
+        0.3,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "tree_sw_canopy",
+      "kind": "sphere",
+      "position_m": [
+        -11.2,
+        -6.2,
+        2.75
+      ],
+      "size_m": [
+        0.98
+      ],
+      "rgba": [
+        0.22,
+        0.62,
+        0.26,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "tree_se_trunk",
+      "kind": "cylinder",
+      "position_m": [
+        11.2,
+        -6.2,
+        1.05
+      ],
+      "size_m": [
+        0.16,
+        1.05
+      ],
+      "rgba": [
+        0.48,
+        0.39,
+        0.3,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "tree_se_canopy",
+      "kind": "sphere",
+      "position_m": [
+        11.2,
+        -6.2,
+        2.75
+      ],
+      "size_m": [
+        0.98
+      ],
+      "rgba": [
+        0.22,
+        0.62,
+        0.26,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "tree_nw_trunk",
+      "kind": "cylinder",
+      "position_m": [
+        -11.2,
+        6.2,
+        1.05
+      ],
+      "size_m": [
+        0.16,
+        1.05
+      ],
+      "rgba": [
+        0.48,
+        0.39,
+        0.3,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "tree_nw_canopy",
+      "kind": "sphere",
+      "position_m": [
+        -11.2,
+        6.2,
+        2.75
+      ],
+      "size_m": [
+        0.98
+      ],
+      "rgba": [
+        0.22,
+        0.62,
+        0.26,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "tree_ne_trunk",
+      "kind": "cylinder",
+      "position_m": [
+        11.2,
+        6.2,
+        1.05
+      ],
+      "size_m": [
+        0.16,
+        1.05
+      ],
+      "rgba": [
+        0.48,
+        0.39,
+        0.3,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "tree_ne_canopy",
+      "kind": "sphere",
+      "position_m": [
+        11.2,
+        6.2,
+        2.75
+      ],
+      "size_m": [
+        0.98
+      ],
+      "rgba": [
+        0.22,
+        0.62,
+        0.26,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "tree_mid_trunk",
+      "kind": "cylinder",
+      "position_m": [
+        1.2,
+        0.0,
+        1.05
+      ],
+      "size_m": [
+        0.16,
+        1.05
+      ],
+      "rgba": [
+        0.48,
+        0.39,
+        0.3,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "tree_mid_canopy",
+      "kind": "sphere",
+      "position_m": [
+        1.2,
+        0.0,
+        2.75
+      ],
+      "size_m": [
+        0.98
+      ],
+      "rgba": [
+        0.22,
+        0.62,
+        0.26,
+        1.0
+      ],
+      "role": "structure"
+    }
+  ],
+  "actors": [
+    {
+      "name": "visitor_1",
+      "kind": "person",
+      "style": "outdoor_visitor",
+      "waypoints_m": [
+        [
+          -6.5,
+          -2.1
+        ],
+        [
+          -1.0,
+          -2.1
+        ]
+      ],
+      "speed_mps": 0.42,
+      "phase": 0.0
+    },
+    {
+      "name": "ugv_1",
+      "kind": "cart",
+      "style": "outdoor_ugv",
+      "waypoints_m": [
+        [
+          1.8,
+          -2.1
+        ],
+        [
+          6.8,
+          -2.1
+        ]
+      ],
+      "speed_mps": 0.36,
+      "phase": 1.2
+    },
+    {
+      "name": "visitor_2",
+      "kind": "person",
+      "style": "outdoor_visitor",
+      "waypoints_m": [
+        [
+          -6.5,
+          2.1
+        ],
+        [
+          -1.0,
+          2.1
+        ]
+      ],
+      "speed_mps": 0.4,
+      "phase": 2.0
+    },
+    {
+      "name": "ugv_2",
+      "kind": "cart",
+      "style": "outdoor_ugv",
+      "waypoints_m": [
+        [
+          1.8,
+          2.1
+        ],
+        [
+          6.8,
+          2.1
+        ]
+      ],
+      "speed_mps": 0.34,
+      "phase": 0.6
+    },
+    {
+      "name": "visitor_3",
+      "kind": "person",
+      "style": "outdoor_visitor",
+      "waypoints_m": [
+        [
+          11.2,
+          -2.4
+        ],
+        [
+          11.2,
+          2.4
+        ]
+      ],
+      "speed_mps": 0.38,
+      "phase": 1.5
+    }
+  ],
+  "separation": {
+    "robot_radius_m": 0.8,
+    "actor_radius_m": {
+      "person": 0.35,
+      "cart": 0.6
+    },
+    "robot_tracking_allowance_m": 0.25,
+    "route_clearance_m": 0.3,
+    "actor_clearance_m": 0.35,
+    "stop_clearance_m": 0.2,
+    "description": "Separate outdoor visitors and UGVs from the Go2 perimeter patrol route."
+  },
+  "scenario_profile": {
+    "environment": "fusion",
+    "title": "室外周界巡逻 · 晴朗日光融合前后定位误差对比",
+    "focus": "开阔室外园区周界闭环巡检，对比融合前单目测距与融合后 RGB-D + LiDAR 目标平面定位误差",
+    "challenges": [
+      "开阔视距多目标定位",
+      "单目测距漂移抑制",
+      "户外行人/无人车跨模态关联"
+    ],
+    "light_zones": [],
+    "scenario_zones": []
+  },
+  "overview_camera": {
+    "position_m": [
+      -14.0,
+      -13.0,
+      17.5
+    ],
+    "rpy_deg": [
+      0.0,
+      46.0,
+      42.0
+    ],
+    "hfov_deg": 76.0
+  },
+  "lighting": {
+    "gazebo_background": ".88 .93 .94 1",
+    "gazebo_ambient": ".76 .78 .76 1",
+    "gazebo_diffuse": "1.0 .98 .92 1",
+    "gazebo_direction": "-.35 .25 -1",
+    "sky": [
+      ".84 .90 .92",
+      ".93 .96 .97"
+    ],
+    "ambient": ".68 .70 .68",
+    "diffuse": "1.0 .98 .92",
+    "floor_checker": [
+      ".34 .56 .28",
+      ".38 .60 .31"
+    ]
+  }
+}

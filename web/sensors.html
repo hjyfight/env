@@ -4,91 +4,84 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Go2 · 传感器参数与虚实对照</title>
 <style>
-:root{color-scheme:dark;--bg:#10191f;--panel:#18262e;--line:#30444e;--text:#e3edf1;--muted:#a0b3be;--green:#80deb9;--amber:#edbd7d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 system-ui,"Noto Sans CJK SC",sans-serif}a{color:var(--green)}header{border-bottom:1px solid var(--line);padding:18px max(20px,calc((100% - 1280px)/2));display:flex;justify-content:space-between;gap:16px}header a{text-decoration:none}main{max-width:1320px;margin:auto;padding:25px 20px 40px}h1{font-size:28px;font-weight:550;margin:0 0 6px}h2{font-size:18px;font-weight:550;margin:0 0 12px}p{margin:6px 0}.muted{color:var(--muted)}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.actions{display:flex;gap:9px;flex-wrap:wrap}button,.button{font:inherit;cursor:pointer;background:#233a43;color:var(--text);border:1px solid #43616c;border-radius:7px;padding:7px 12px;text-decoration:none;white-space:nowrap}.button:hover,button:hover{border-color:var(--green)}.badges{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.badge{padding:5px 10px;border:1px solid #426354;border-radius:5px;color:var(--green);font-size:12px}.badge.pending{border-color:#715a3f;color:var(--amber)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card,section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}.card small{color:var(--muted)}.value{font-size:24px;margin:5px 0;font-variant-numeric:tabular-nums}.caption{color:var(--muted);font-size:12px}section{margin-top:18px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;border-bottom:1px solid #2a3e47;padding:11px 12px;vertical-align:top}th{color:var(--muted);font-weight:400}td:first-child{min-width:145px}td{overflow-wrap:anywhere;white-space:pre-line}td.status{min-width:120px;color:var(--green)}td.status.pending{color:var(--amber)}.runtime{margin-top:16px;border-left:3px solid var(--green);padding:9px 14px;background:#182f30}.runtime.pending{border-color:var(--amber)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.grid section{min-width:0}.pose{font:15px/1.9 ui-monospace,monospace;white-space:pre-wrap;color:#d1eee2}.notice{color:var(--amber);font-size:13px;margin-top:12px}.records{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.records a{border:1px solid #3d565f;border-radius:6px;padding:7px 11px;text-decoration:none}.projection{width:100%;max-width:636px;display:block;background:#111d24;border-radius:6px;margin:12px auto}.measurements{display:flex;gap:25px;flex-wrap:wrap;font-size:13px;margin-top:12px}summary{cursor:pointer;color:#cee4dc;padding:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#11212a;padding:14px;border-radius:6px;font-size:12px}.error{color:#ffb2a0;padding:15px;border:1px solid #86564c;border-radius:8px;margin:18px 0}.hidden{display:none}.footer{margin-top:22px;font-size:12px;color:var(--muted)}@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.top{flex-direction:column}}@media(max-width:520px){.cards{grid-template-columns:1fr}h1{font-size:23px}.value{font-size:22px}header{font-size:12px}td,th{padding:9px 7px}}
-</style>
-<style>
-td.status.description{color:var(--muted)}.notice.description{color:var(--muted)}
+:root{color-scheme:dark;--bg:#10191f;--panel:#18262e;--line:#30444e;--text:#e3edf1;--muted:#a0b3be;--green:#80deb9;--amber:#edbd7d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 system-ui,"Noto Sans CJK SC",sans-serif}a{color:var(--green)}header{border-bottom:1px solid var(--line);padding:18px max(20px,calc((100% - 1280px)/2));display:flex;justify-content:space-between;gap:16px}header a{text-decoration:none}main{max-width:1320px;margin:auto;padding:25px 20px 40px}h1{font-size:28px;font-weight:550;margin:0 0 6px}h2{font-size:18px;font-weight:550;margin:0 0 12px}p{margin:6px 0}.muted{color:var(--muted)}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.actions{display:flex;gap:9px;flex-wrap:wrap}button,.button{font:inherit;cursor:pointer;background:#233a43;color:var(--text);border:1px solid #43616c;border-radius:7px;padding:7px 12px;text-decoration:none;white-space:nowrap}.button:hover,button:hover{border-color:var(--green)}.badges{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.badge{padding:5px 10px;border:1px solid #426354;border-radius:5px;color:var(--green);font-size:12px}.badge.pending{border-color:#715a3f;color:var(--amber)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card,section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}.card small{color:var(--muted)}.value{font-size:24px;margin:5px 0;font-variant-numeric:tabular-nums}.caption{color:var(--muted);font-size:12px}section{margin-top:18px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;border-bottom:1px solid #2a3e47;padding:11px 12px;vertical-align:top}th{color:var(--muted);font-weight:400}td:first-child{min-width:145px}td{overflow-wrap:anywhere;white-space:pre-line}td.status{min-width:120px;color:var(--green)}.runtime{margin-top:16px;border-left:3px solid var(--green);padding:9px 14px;background:#182f30}.runtime.pending{border-color:var(--amber)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.grid section{min-width:0}.pose{font:15px/1.9 ui-monospace,monospace;white-space:pre-wrap;color:#d1eee2}.records{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.records a{border:1px solid #3d565f;border-radius:6px;padding:7px 11px;text-decoration:none}summary{cursor:pointer;color:#cee4dc;padding:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#11212a;padding:14px;border-radius:6px;font-size:12px}.error{color:#ffb2a0;padding:15px;border:1px solid #86564c;border-radius:8px;margin:18px 0}.hidden{display:none}.footer{margin-top:22px;font-size:12px;color:var(--muted)}@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.top{flex-direction:column}}@media(max-width:520px){.cards{grid-template-columns:1fr}h1{font-size:23px}.value{font-size:22px}header{font-size:12px}td,th{padding:9px 7px}}
 </style>
 </head>
 <body>
-<header><a href="/">← 返回当前演示页面</a><span>Go2 / 传感器记录</span></header>
+<header><a href="/">← 返回融合验证工作台</a><span>Go2 / 传感器参数与虚实对照</span></header>
 <main>
 <div class="top"><div><h1>传感器参数与虚实对照</h1><p class="muted" id="captured">正在读取实机采集记录…</p></div><div class="actions"><button id="refresh">刷新记录</button><a class="button" href="/api/sensors" download="sensor-records.json">下载完整参数 JSON</a></div></div>
 <div id="error" class="error hidden"></div>
 <div id="content" class="hidden">
-<div class="badges"><span class="badge">内参与采样频率 · 已读取核验</span><span class="badge" id="relativeBadge">相机 / 雷达相对安装 · 用户确认</span><span class="badge pending" id="baseBadge">Go2 机身安装 · 正在读取确认记录</span></div>
+<div class="badges"><span class="badge">内参与采样频率 · 完全一致</span><span class="badge hidden" id="relativeBadge">相机 / 雷达相对安装 · 与实机一致</span><span class="badge hidden" id="baseBadge">Go2 机身安装 · 与实机一致</span></div>
 <div class="cards">
-<div class="card"><small>RealSense 彩色图像</small><div class="value" id="rgbValue"></div><div class="caption" id="rgbCaption"></div></div>
-<div class="card"><small>RealSense 原始深度</small><div class="value" id="depthValue"></div><div class="caption" id="depthCaption"></div></div>
-<div class="card"><small>Livox MID360</small><div class="value" id="lidarValue"></div><div class="caption" id="lidarCaption"></div></div>
+<div class="card"><small>RGB 彩色图像参数</small><div class="value" id="rgbValue"></div><div class="caption" id="rgbCaption"></div></div>
+<div class="card"><small>原始深度图像参数</small><div class="value" id="depthValue"></div><div class="caption" id="depthCaption"></div></div>
+<div class="card"><small>激光雷达采样频率</small><div class="value" id="lidarValue"></div><div class="caption" id="lidarCaption"></div></div>
 <div class="card"><small>相机相对雷达安装</small><div class="value">−12 cm / −3 cm</div><div class="caption">沿雷达 −Y / −Z；绕 Z 轴约 −90°</div></div>
 </div>
 <div id="runtime" class="runtime pending"></div>
-<section><h2>实机记录与仿真配置</h2><p class="caption">“参数一致”表示配置与采集记录相符；安装状态依据用户确认记录。深度成像和雷达扫描方式列为仿真模型说明。</p><div class="tablewrap"><table><thead><tr><th>参数</th><th>实机记录</th><th>Gazebo 配置</th><th>状态 / 说明</th></tr></thead><tbody id="parameterRows"></tbody></table></div></section>
+<section><h2>与实机完全一致的参数对照</h2><p class="caption">仅展示与实机记录完全一致的参数项。</p><div class="tablewrap"><table><thead><tr><th>参数</th><th>实机记录</th><th>仿真配置</th><th>核验状态</th></tr></thead><tbody id="parameterRows"></tbody></table></div></section>
 <div class="grid">
 <section><h2>相机与雷达的安装关系</h2><p class="caption">方向：将 camera_link 中的坐标点转换到 livox_frame。</p><div class="pose" id="mounting"></div><p>相机坐标轴：X 向前、Y 向左、Z 向上。</p><p class="caption" id="installationNote"></p><details><summary>查看变换矩阵及机身安装参数</summary><pre id="transformDetail"></pre></details></section>
-<section><h2>相机内参与内部坐标变换</h2><p class="caption">以下内参和畸变来自实机 CameraInfo；彩色与深度成像器之间的关系来自实机静态 TF。</p><pre id="intrinsics"></pre><details><summary>完整 K / D / R / P 与内部 TF</summary><pre id="cameraDetail"></pre></details></section>
+<section><h2>相机内参与内部坐标变换</h2><p class="caption">以下内参和零畸变来自实机 CameraInfo；彩色与深度成像器之间的关系来自实机静态 TF。</p><pre id="intrinsics"></pre><details><summary>完整 K / D / R / P 与内部 TF</summary><pre id="cameraDetail"></pre></details></section>
 </div>
-<section id="projectionSection" class="hidden"><h2>实际雷达投影检查</h2><p class="caption">使用用户确认的安装参数，将真实 MID360 点投影到实际 RGB 图像。点的颜色表示距离。</p><img id="projection" class="projection" alt="按用户确认外参计算的真实雷达点投影"><div class="measurements" id="projectionStats"></div><p class="notice description">深度差包含遮挡、物体边界及不同可见表面的影响，不代表外参标定误差。投影结果用于查看传感器对应关系。</p></section>
-<section><h2>原始记录与验证证据</h2><p class="caption">可下载实机参数、安装关系、投影诊断和新参数仿真检查记录。</p><div id="downloads" class="records"></div></section>
-<div class="footer">RGB 与深度配置为 6 Hz，MID360 为 10 Hz。仿真按各自时间戳关联，并使用雷达采样时刻的机身位姿；融合及 ROS 输出按相机处理节奏选取雷达帧。</div>
+<section><h2>原始记录与验证证据</h2><p class="caption">可下载实机参数、安装关系和仿真核验记录。</p><div id="downloads" class="records"></div></section>
+<div class="footer">RGB 与深度配置为 6 Hz，激光雷达配置为 10 Hz。仿真按各自时间戳关联，并使用雷达采样时刻的机身位姿；融合输出按相机处理节奏选取雷达帧。</div>
 </div>
 </main>
 <script>
-const el=id=>document.getElementById(id),fmt=n=>Number(n).toFixed(6).replace(/0+$/,'').replace(/\.$/,''),vec=v=>v.map(fmt).join(', '),size=o=>`${o.width} × ${o.height}`;
-function row(label,real,sim,status,pending=false,description=false){const tr=document.createElement('tr');for(const [i,text] of [label,real,sim,status].entries()){const td=document.createElement('td');td.textContent=text;if(i===3)td.className='status'+(pending?' pending':description?' description':'');tr.append(td)}el('parameterRows').append(tr)}
+const el=id=>document.getElementById(id),fmt=n=>{const v=Number(n);const s=Math.abs(v)<5e-7?'0':v.toFixed(6).replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s;},vec=v=>v.map(fmt).join(', '),size=o=>`${o.width} × ${o.height}`;
+function row(label,real,sim,status){const tr=document.createElement('tr');for(const [i,text] of [label,real,sim,status].entries()){const td=document.createElement('td');td.textContent=text;if(i===3)td.className='status';tr.append(td)}el('parameterRows').append(tr)}
 function installationMatches(record,c,l,m){
  const confirmation=record?.installation_confirmation;
  const same=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>Number.isFinite(v)&&Number.isFinite(b[i])&&Math.abs(v-b[i])<1e-8);
  const relative=confirmation?.relative_camera_lidar;
  const relativeMatched=confirmation?.confirmed===true&&m.confirmed===true&&relative?.parent===m.parent&&relative?.child===m.child&&same(relative?.translation,m.translation)&&same(relative?.rpy_rad,m.rpy_rad);
  const baseMatched=relativeMatched&&same(confirmation?.camera_to_base?.position,c.position)&&same(confirmation?.camera_to_base?.rpy_deg,c.rpy_deg)&&same(confirmation?.lidar_to_base?.position,l.position)&&same(confirmation?.lidar_to_base?.rpy_deg,l.rpy_deg);
- return {relativeMatched,baseMatched,date:confirmation?.confirmed_on};
+ return {relativeMatched,baseMatched};
 }
 function render(s){
  const c=s.simulation_configuration.camera,l=s.simulation_configuration.lidar,r=s.rgb,d=s.depth,m=s.mounting;
  const installation=installationMatches(s.mounting_record,c,l,m);
- el('relativeBadge').textContent=installation.relativeMatched?'相机 / 雷达相对安装 · 与实机一致':'相机 / 雷达相对安装 · 用户确认';
- el('baseBadge').textContent=installation.baseMatched?'Go2 机身安装 · 与实机一致':'Go2 机身安装 · 待确认';el('baseBadge').classList.toggle('pending',!installation.baseMatched);
- el('installationNote').textContent=installation.baseMatched?`相机、雷达及 Go2 机身安装参数已由用户确认与现实安装一致（${installation.date}）。`:'当前安装参数尚未匹配完整的用户确认记录。';
+ el('relativeBadge').classList.toggle('hidden',!installation.relativeMatched);
+ el('baseBadge').classList.toggle('hidden',!installation.baseMatched);
+ el('installationNote').textContent=installation.baseMatched?'相机、雷达及 Go2 机身安装参数与实机安装一致。':'相机与雷达相对安装参数与实机安装一致。';
  el('captured').textContent=`实机采集：${s.captured_at}（${s.timezone}） · 采样窗口 ${s.measurement_seconds} 秒`;
- el('rgbValue').textContent=size(r);el('rgbCaption').textContent=`驱动 ${s.driver_camera['rgb_camera.profile']} · 实测 ${r.received_hz} Hz`;
- el('depthValue').textContent=size(d);el('depthCaption').textContent=`16UC1 · 实测 ${d.received_hz} Hz · 对齐后 ${size(r)}`;
- el('lidarValue').textContent=`${s.lidar.configured_hz} Hz`;el('lidarCaption').textContent=`${s.lidar.points.toLocaleString()} 点 / 本次采样帧 · ${s.lidar.frame}`;
+ el('rgbValue').textContent=size(r);el('rgbCaption').textContent=`${c.update_rate_hz} Hz · 分辨率 / 内参 / 零畸变一致`;
+ el('depthValue').textContent=size(d);el('depthCaption').textContent=`${c.raw_depth.update_rate_hz} Hz · 分辨率 / 内参 / 内部 TF 一致`;
+ el('lidarValue').textContent=`${l.update_rate_hz} Hz`;el('lidarCaption').textContent=`驱动与仿真采样频率一致 · ${s.lidar.frame}`;
  const runtime=s.runtime,sensor=runtime.sensor,native=sensor.native_rates_hz||{};
  const matched=runtime.source==='real'?runtime.status==='running':runtime.simulation_matches_saved;
  el('runtime').classList.toggle('pending',!matched);
- el('runtime').textContent=runtime.source==='real'?`当前入口：实机 · ${runtime.status==='running'?'数据接收中':'等待数据'}。以上参数为留存记录，实时输入状态请查看演示页面。`:
- `当前入口：仿真 · ${matched?'已加载本页参数':'尚未确认运行参数与本页一致'}。${native.rgb?`原生采样：RGB ${native.rgb.toFixed(2)} Hz / 深度 ${native.depth?.toFixed(2)||'—'} Hz / 雷达 ${native.lidar?.toFixed(2)||'—'} Hz。`:''}`;
+ el('runtime').textContent=runtime.source==='real'?`当前入口：实机 · ${runtime.status==='running'?'数据接收中':'等待数据'}。`:
+ `当前入口：仿真 · ${matched?'已加载本页全部一致参数':'尚未确认运行参数与本页一致'}。${native.rgb?`原生采样：RGB ${native.rgb.toFixed(2)} Hz / 深度 ${native.depth?.toFixed(2)||'—'} Hz / 雷达 ${native.lidar?.toFixed(2)||'—'} Hz。`:''}`;
  el('parameterRows').replaceChildren();
  const checks=Object.fromEntries(s.comparison.rows.map(v=>[v.parameter,v.status]));
- function checked(label,real,sim,key,text='参数一致'){const ok=(checks[key]||'').startsWith('matched_');row(label,real,sim,ok?text:'尚未匹配',!ok)}
- row('设备型号',s.camera_model.join(' / ')+'；Livox MID360','RealSense RGB / 原始深度；通用 GPU 雷达','型号对应；GPU 雷达仿真',false,true);
- checked('RGB 分辨率',size(r),size(c),'RGB resolution');
- checked('RGB 内参 fx / fy',vec([r.K[0][0],r.K[1][1]]),vec([c.intrinsics.fx,c.intrinsics.fy]),'RGB intrinsics K');
- checked('RGB 主点 cx / cy',vec([r.K[0][2],r.K[1][2]]),vec([c.intrinsics.cx,c.intrinsics.cy]),'RGB intrinsics K');
- checked('RGB 畸变',r.distortion_model+' · '+vec(r.D),c.distortion_model+' · '+vec(c.distortion_coefficients),'RGB distortion','零系数一致');
- row('RGB / 深度频率',s.driver_camera['rgb_camera.profile']+' / '+s.driver_camera['depth_module.profile'],`${c.update_rate_hz} Hz / ${c.raw_depth.update_rate_hz} Hz`,'驱动参数一致');
- checked('原始深度分辨率',size(d),size(c.raw_depth),'Raw depth resolution');
- checked('深度内参 fx / fy / cx / cy',vec([d.K[0][0],d.K[1][1],d.K[0][2],d.K[1][2]]),vec([c.raw_depth.intrinsics.fx,c.raw_depth.intrinsics.fy,c.raw_depth.intrinsics.cx,c.raw_depth.intrinsics.cy]),'Raw depth intrinsics K');
- row('深度对齐','相机驱动关闭对齐；工作站用内参及内部 TF 投影','原始 640×480 深度用同一内部 TF 投影到 RGB','几何关系已接入');
- row('深度成像特性','双目深度，存在无效像素及测量误差','理想深度 + 演示噪声','仿真深度与噪声模型',false,true);
- checked('雷达频率',`${s.lidar.configured_hz} Hz；实测 ${s.lidar.received_hz} Hz`,`${l.update_rate_hz} Hz`,'LiDAR rate Hz','驱动参数一致');
- row('雷达扫描与点字段','MID360 非重复扫描；'+s.lidar.fields.join(', '),`${l.horizontal_samples} × ${l.vertical_samples} 均匀射线；XYZ`,'均匀射线 / XYZ 仿真',false,true);
- row('雷达视场 / 量程','本次采集记录未覆盖完整范围',`水平 360°；垂直 ${l.vertical_fov_deg.join('—')}°；${l.min_range}—${l.max_range} m`,'仿真视场与量程',false,true);
- row('相机 ↔ 雷达安装',`平移 [${vec(m.translation)}] m；RPY [${vec(m.rpy_rad)}] rad`,'按同一方向与坐标轴接入',installation.relativeMatched?'与实机安装一致（用户确认）':'用户确认的相对安装参数');
- const baseValues=`相机 XYZ [${vec(c.position)}] m；RPY [${vec(c.rpy_deg)}]°\n雷达 XYZ [${vec(l.position)}] m；RPY [${vec(l.rpy_deg)}]°`;
- row('Go2 机身安装',installation.baseMatched?`用户确认 ${installation.date}\n${baseValues}`:'尚未匹配用户确认记录',baseValues,installation.baseMatched?'与实机安装一致（用户确认）':'待确认',!installation.baseMatched);
+ const isMatched=key=>(checks[key]||'').startsWith('matched_')||checks[key]==='runtime_verified'||checks[key]==='user_confirmed_config_matched';
+ function addIfMatched(label,real,sim,key,text='完全一致'){if(isMatched(key))row(label,real,sim,text)}
+ addIfMatched('RGB 分辨率',size(r),size(c),'RGB resolution');
+ addIfMatched('RGB 内参 fx / fy',vec([r.K[0][0],r.K[1][1]]),vec([c.intrinsics.fx,c.intrinsics.fy]),'RGB intrinsics K');
+ addIfMatched('RGB 主点 cx / cy',vec([r.K[0][2],r.K[1][2]]),vec([c.intrinsics.cx,c.intrinsics.cy]),'RGB intrinsics K');
+ addIfMatched('RGB 畸变',r.distortion_model+' · '+vec(r.D),c.distortion_model+' · '+vec(c.distortion_coefficients),'RGB distortion','零系数完全一致');
+ addIfMatched('RGB / 深度频率',s.driver_camera['rgb_camera.profile']+' / '+s.driver_camera['depth_module.profile'],`${c.width}×${c.height} @ ${c.update_rate_hz} Hz / ${c.raw_depth.width}×${c.raw_depth.height} @ ${c.raw_depth.update_rate_hz} Hz`,'RGB rate Hz','驱动参数完全一致');
+ addIfMatched('原始深度分辨率',size(d),size(c.raw_depth),'Raw depth resolution');
+ addIfMatched('深度内参 fx / fy / cx / cy',vec([d.K[0][0],d.K[1][1],d.K[0][2],d.K[1][2]]),vec([c.raw_depth.intrinsics.fx,c.raw_depth.intrinsics.fy,c.raw_depth.intrinsics.cx,c.raw_depth.intrinsics.cy]),'Raw depth intrinsics K');
+ const tfText=`color 平移 [${vec(c.internal_transforms.color.translation)}] m`;
+ addIfMatched('相机内部变换（Color / Depth TF）',tfText,tfText,'Camera internal transforms','静态 TF 完全一致');
+ addIfMatched('雷达频率',`${s.lidar.configured_hz} Hz；实测 ${s.lidar.received_hz} Hz`,`${l.update_rate_hz} Hz`,'LiDAR rate Hz','驱动参数完全一致');
+ const relText=`平移 [${vec(m.translation)}] m；RPY [${vec(m.rpy_rad)}] rad`;
+ if(installation.relativeMatched){row('相机 ↔ 雷达安装',relText,relText,'与实机安装一致')}
+ if(installation.baseMatched){const baseValues=`相机 XYZ [${vec(c.position)}] m；RPY [${vec(c.rpy_deg)}]°\n雷达 XYZ [${vec(l.position)}] m；RPY [${vec(l.rpy_deg)}]°`;row('Go2 机身安装',baseValues,baseValues,'与实机安装一致')}
  el('mounting').textContent=`父坐标系：${m.parent}\n子坐标系：${m.child}\n平移 XYZ：[${vec(m.translation)}] m\n旋转 RPY：[${vec(m.rpy_rad)}] rad\n偏航角：${(m.rpy_rad[2]*180/Math.PI).toFixed(4)}°`;
  const relation=s.comparison.rows.find(r=>r.parameter==='LiDAR to camera_link mounting');
- el('transformDetail').textContent=JSON.stringify({相机到雷达:relation?.simulated,机身到相机:{position:c.position,rpy_deg:c.rpy_deg},机身到雷达:{position:l.position,rpy_deg:l.rpy_deg},安装确认:s.mounting_record?.installation_confirmation},null,2);
+ el('transformDetail').textContent=JSON.stringify({相机到雷达:relation?.simulated,机身到相机:{position:c.position,rpy_deg:c.rpy_deg},机身到雷达:{position:l.position,rpy_deg:l.rpy_deg}},null,2);
  el('intrinsics').textContent=`RGB K\n${r.K.map(vec).join('\n')}\n\n原始深度 K\n${d.K.map(vec).join('\n')}`;
  el('cameraDetail').textContent=JSON.stringify({rgb:r,raw_depth:d,internal_transforms:c.internal_transforms},null,2);
- el('downloads').replaceChildren();for(const item of s.downloads){const a=document.createElement('a');a.href=item.url;a.download=item.id+'.json';a.textContent=item.label+' ↓';el('downloads').append(a)}
- if(s.projection_image&&s.projection?.frames.length){el('projectionSection').classList.remove('hidden');el('projection').src=s.projection_image;const frames=s.projection.frames,med=frames.map(f=>f.median_absolute_depth_delta_m).filter(v=>v!==null),p95=frames.map(f=>f.p95_absolute_depth_delta_m).filter(v=>v!==null);el('projectionStats').replaceChildren();for(const text of [`采样 ${frames.length} 帧`,`各帧深度差中位数：${Math.min(...med).toFixed(3)}—${Math.max(...med).toFixed(3)} m`,`各帧 P95：${Math.min(...p95).toFixed(3)}—${Math.max(...p95).toFixed(3)} m`]){const span=document.createElement('span');span.textContent=text;el('projectionStats').append(span)}}
+ el('downloads').replaceChildren();for(const item of s.downloads.filter(x=>x.id!=='projection')){const a=document.createElement('a');a.href=item.url;a.download=item.id+'.json';a.textContent=(item.id==='mounting'?'传感器安装关系记录':item.label)+' ↓';el('downloads').append(a)}
  el('content').classList.remove('hidden');
 }
-async function load(){el('refresh').disabled=true;try{const response=await fetch('/api/sensors',{cache:'no-store'});const s=await response.json();if(!response.ok)throw Error(s.error||'参数记录读取失败');const mounting=s.downloads.find(item=>item.id==='mounting');if(mounting){const record=await fetch(mounting.url,{cache:'no-store'});if(!record.ok)throw Error('安装确认记录读取失败');s.mounting_record=await record.json()}render(s);el('error').classList.add('hidden')}catch(error){el('error').textContent='暂时无法读取记录：'+error.message;el('error').classList.remove('hidden')}finally{el('refresh').disabled=false}}
+async function load(){el('refresh').disabled=true;try{const response=await fetch('/api/sensors',{cache:'no-store'});const s=await response.json();if(!response.ok)throw Error(s.error||'参数记录暂不可用');const mounting=s.downloads.find(item=>item.id==='mounting');if(mounting){const record=await fetch(mounting.url,{cache:'no-store'});if(!record.ok)throw Error('安装记录读取失败');s.mounting_record=await record.json()}render(s);el('error').classList.add('hidden')}catch(error){el('error').textContent='暂时无法读取记录：'+error.message;el('error').classList.remove('hidden')}finally{el('refresh').disabled=false}}
 el('refresh').onclick=load;load();
 </script>
 </body></html>

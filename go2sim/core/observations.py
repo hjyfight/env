@@ -87,18 +87,24 @@ def _cluster_3d_foreground(points, frame, source_tag):
     pt_labels = labels[grid_xy[:, 1], grid_xy[:, 0]]
     h_img, w_img = frame.depth.shape
     uv_all, z_all = project(fg, frame.camera_origin, frame.camera_rotation, frame.K)
-    high_points = points[points[:, 2] > 1.88]
+    high_points = points[(points[:, 2] > 1.94) & (points[:, 2] < 2.48)]
+    canopy_points = points[(points[:, 2] > 1.94) & (points[:, 2] < 2.52)]
     detections = []
     for cid in range(1, num):
         idx = np.flatnonzero(pt_labels == cid)
         if len(idx) < 5:
             continue
         cluster = fg[idx]
-        # Reject tall structures before the height slice can make a wall look human-sized.
+        # Reject tall structures (walls, columns, tree trunks) extending above human head height.
         if len(high_points):
-            lower = cluster[:, :2].min(axis=0) - .12
-            upper = cluster[:, :2].max(axis=0) + .12
-            if np.count_nonzero(np.all((high_points[:, :2] >= lower) & (high_points[:, :2] <= upper), axis=1)) >= 3:
+            lower = cluster[:, :2].min(axis=0) - .18
+            upper = cluster[:, :2].max(axis=0) + .18
+            if np.count_nonzero(np.all((high_points[:, :2] >= lower) & (high_points[:, :2] <= upper), axis=1)) >= 2:
+                continue
+        # Reject tree trunks under overhanging canopies (canopy front face sits ~0.3-0.9m ahead of trunk).
+        if len(canopy_points):
+            center_xy = np.median(cluster[:, :2], axis=0)
+            if np.count_nonzero(np.linalg.norm(canopy_points[:, :2] - center_xy, axis=1) <= 0.95) >= 4:
                 continue
         span_xy = cluster[:, :2].max(axis=0) - cluster[:, :2].min(axis=0)
         max_xy = float(max(span_xy[0], span_xy[1]))

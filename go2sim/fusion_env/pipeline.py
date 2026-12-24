@@ -1,22 +1,20 @@
 """Dedicated processing pipeline for Environment 1 (Multi-Source Perception Fusion)."""
 from .degradation import DegradationInjector
-from .perception import Tracker, perceive_by_mode, annotate, render_projection_view, render_fusion_comparison
+from .perception import perceive_by_mode, annotate, render_projection_view, render_fusion_comparison
 from .evaluator import FusionEvaluator
 
 
 class FusionPipeline:
-    """Owns degradation injection, multi-modal perception, tracking, and fusion evaluation."""
+    """Owns degradation injection, single-frame multi-modal perception, and fusion evaluation."""
 
     def __init__(self, initial_config=None, scenario_profile=None):
         self.injector = DegradationInjector(initial_config, scenario_profile)
-        self.tracker = Tracker()
         self.evaluator = FusionEvaluator()
 
     def configure(self, payload):
         return self.injector.update(payload)
 
     def reset_state(self):
-        self.tracker = Tracker()
         self.evaluator = FusionEvaluator()
 
     def process(self, frame, overview, truth):
@@ -27,8 +25,7 @@ class FusionPipeline:
         modes = {m: perceive_by_mode(active_frame, mode=m, degradations=degs)
                  for m in ('fusion', 'rgb_only', 'depth_only', 'lidar_only')}
         detections = modes[mode]
-        tracks = self.tracker.update(detections, active_frame.time)
-        eval_summary = self.evaluator.evaluate(active_frame, detections, tracks, truth, cfg_dict, modes)
+        eval_summary = self.evaluator.evaluate(active_frame, detections, [], truth, cfg_dict, modes)
         baseline_mode = mode if mode != 'fusion' else 'rgb_only'
         images = {
             'overview': overview,
@@ -39,7 +36,7 @@ class FusionPipeline:
                 active_frame, modes[baseline_mode], modes['fusion'], pre_mode=baseline_mode, eval_summary=eval_summary
             ),
         }
-        return active_frame, detections, tracks, eval_summary, images
+        return active_frame, detections, [], eval_summary, images
 
     def export_evaluation(self, scene, cfg):
         return self.evaluator.export_report(scene, cfg)

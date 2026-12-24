@@ -1,0 +1,813 @@
+{
+  "schema_version": 1,
+  "id": "outdoor_courtyard",
+  "name": "园区多房院落",
+  "provenance": {
+    "status": "example",
+    "site": null,
+    "evidence": [],
+    "note": "独立园区半开放多房院落示例场景：明亮室外院落衔接北排 3 间带门洞园区功能房，验证门洞转角融合定位。"
+  },
+  "bounds_m": [
+    -13.0,
+    13.0,
+    -8.0,
+    8.0
+  ],
+  "robot_route_m": [
+    [
+      -8.8,
+      -4.1
+    ],
+    [
+      8.8,
+      -4.1
+    ],
+    [
+      8.8,
+      -0.3
+    ],
+    [
+      6.2,
+      -0.3
+    ],
+    [
+      6.2,
+      3.0
+    ],
+    [
+      6.2,
+      -0.3
+    ],
+    [
+      0.0,
+      -0.3
+    ],
+    [
+      0.0,
+      3.0
+    ],
+    [
+      0.0,
+      -0.3
+    ],
+    [
+      -6.2,
+      -0.3
+    ],
+    [
+      -6.2,
+      3.0
+    ],
+    [
+      -6.2,
+      -0.3
+    ],
+    [
+      -8.8,
+      -0.3
+    ]
+  ],
+  "geometries": [
+    {
+      "name": "floor",
+      "kind": "plane",
+      "position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        18.0,
+        12.0,
+        0.1
+      ],
+      "rgba": [
+        0.36,
+        0.58,
+        0.3,
+        1.0
+      ],
+      "role": "structure",
+      "material": "floor_mat"
+    },
+    {
+      "name": "paving_yard",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        -2.4,
+        0.004
+      ],
+      "size_m": [
+        10.6,
+        3.0,
+        0.004
+      ],
+      "rgba": [
+        0.87,
+        0.84,
+        0.76,
+        1.0
+      ],
+      "role": "structure",
+      "visual_only": true
+    },
+    {
+      "name": "paving_rooms_slab",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        3.6,
+        0.005
+      ],
+      "size_m": [
+        9.6,
+        2.7,
+        0.005
+      ],
+      "rgba": [
+        0.91,
+        0.89,
+        0.84,
+        1.0
+      ],
+      "role": "structure",
+      "visual_only": true
+    },
+    {
+      "name": "yard_wall_south",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        -7.5,
+        0.95
+      ],
+      "size_m": [
+        12.4,
+        0.14,
+        0.95
+      ],
+      "rgba": [
+        0.78,
+        0.77,
+        0.72,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "yard_wall_north",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        7.5,
+        1.25
+      ],
+      "size_m": [
+        12.4,
+        0.14,
+        1.25
+      ],
+      "rgba": [
+        0.89,
+        0.87,
+        0.82,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "yard_wall_west",
+      "kind": "box",
+      "position_m": [
+        -12.4,
+        0.0,
+        1.05
+      ],
+      "size_m": [
+        0.14,
+        7.5,
+        1.05
+      ],
+      "rgba": [
+        0.78,
+        0.77,
+        0.72,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "yard_wall_east",
+      "kind": "box",
+      "position_m": [
+        12.4,
+        0.0,
+        1.05
+      ],
+      "size_m": [
+        0.14,
+        7.5,
+        1.05
+      ],
+      "rgba": [
+        0.78,
+        0.77,
+        0.72,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "rooms_back_wall",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        6.2,
+        1.25
+      ],
+      "size_m": [
+        9.4,
+        0.12,
+        1.25
+      ],
+      "rgba": [
+        0.89,
+        0.87,
+        0.82,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "room_sep_w",
+      "kind": "box",
+      "position_m": [
+        -9.3,
+        3.65,
+        1.25
+      ],
+      "size_m": [
+        0.12,
+        2.55,
+        1.25
+      ],
+      "rgba": [
+        0.89,
+        0.87,
+        0.82,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "room_sep_1",
+      "kind": "box",
+      "position_m": [
+        -3.1,
+        3.65,
+        1.25
+      ],
+      "size_m": [
+        0.12,
+        2.55,
+        1.25
+      ],
+      "rgba": [
+        0.89,
+        0.87,
+        0.82,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "room_sep_2",
+      "kind": "box",
+      "position_m": [
+        3.1,
+        3.65,
+        1.25
+      ],
+      "size_m": [
+        0.12,
+        2.55,
+        1.25
+      ],
+      "rgba": [
+        0.89,
+        0.87,
+        0.82,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "room_sep_e",
+      "kind": "box",
+      "position_m": [
+        9.3,
+        3.65,
+        1.25
+      ],
+      "size_m": [
+        0.12,
+        2.55,
+        1.25
+      ],
+      "rgba": [
+        0.89,
+        0.87,
+        0.82,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "rf_1l",
+      "kind": "box",
+      "position_m": [
+        -8.3,
+        1.1,
+        1.25
+      ],
+      "size_m": [
+        1.0,
+        0.12,
+        1.25
+      ],
+      "rgba": [
+        0.89,
+        0.87,
+        0.82,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "rf_1r",
+      "kind": "box",
+      "position_m": [
+        -4.1,
+        1.1,
+        1.25
+      ],
+      "size_m": [
+        1.0,
+        0.12,
+        1.25
+      ],
+      "rgba": [
+        0.89,
+        0.87,
+        0.82,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "rf_2l",
+      "kind": "box",
+      "position_m": [
+        -2.1,
+        1.1,
+        1.25
+      ],
+      "size_m": [
+        1.0,
+        0.12,
+        1.25
+      ],
+      "rgba": [
+        0.89,
+        0.87,
+        0.82,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "rf_2r",
+      "kind": "box",
+      "position_m": [
+        2.1,
+        1.1,
+        1.25
+      ],
+      "size_m": [
+        1.0,
+        0.12,
+        1.25
+      ],
+      "rgba": [
+        0.89,
+        0.87,
+        0.82,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "rf_3l",
+      "kind": "box",
+      "position_m": [
+        4.1,
+        1.1,
+        1.25
+      ],
+      "size_m": [
+        1.0,
+        0.12,
+        1.25
+      ],
+      "rgba": [
+        0.89,
+        0.87,
+        0.82,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "rf_3r",
+      "kind": "box",
+      "position_m": [
+        8.3,
+        1.1,
+        1.25
+      ],
+      "size_m": [
+        1.0,
+        0.12,
+        1.25
+      ],
+      "rgba": [
+        0.89,
+        0.87,
+        0.82,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "room1_bench",
+      "kind": "box",
+      "position_m": [
+        -6.2,
+        5.4,
+        0.5
+      ],
+      "size_m": [
+        1.1,
+        0.42,
+        0.5
+      ],
+      "rgba": [
+        0.68,
+        0.58,
+        0.46,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "room2_bench",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        5.4,
+        0.5
+      ],
+      "size_m": [
+        1.1,
+        0.42,
+        0.5
+      ],
+      "rgba": [
+        0.62,
+        0.68,
+        0.72,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "room3_bench",
+      "kind": "box",
+      "position_m": [
+        6.2,
+        5.4,
+        0.5
+      ],
+      "size_m": [
+        1.1,
+        0.42,
+        0.5
+      ],
+      "rgba": [
+        0.7,
+        0.64,
+        0.52,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "tree_yard_sw_trunk",
+      "kind": "cylinder",
+      "position_m": [
+        -11.0,
+        -6.2,
+        1.05
+      ],
+      "size_m": [
+        0.16,
+        1.05
+      ],
+      "rgba": [
+        0.48,
+        0.39,
+        0.3,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "tree_yard_sw_canopy",
+      "kind": "sphere",
+      "position_m": [
+        -11.0,
+        -6.2,
+        2.75
+      ],
+      "size_m": [
+        0.98
+      ],
+      "rgba": [
+        0.22,
+        0.62,
+        0.26,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "tree_yard_se_trunk",
+      "kind": "cylinder",
+      "position_m": [
+        11.0,
+        -6.2,
+        1.05
+      ],
+      "size_m": [
+        0.16,
+        1.05
+      ],
+      "rgba": [
+        0.48,
+        0.39,
+        0.3,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "tree_yard_se_canopy",
+      "kind": "sphere",
+      "position_m": [
+        11.0,
+        -6.2,
+        2.75
+      ],
+      "size_m": [
+        0.98
+      ],
+      "rgba": [
+        0.22,
+        0.62,
+        0.26,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "tree_yard_w_trunk",
+      "kind": "cylinder",
+      "position_m": [
+        -11.0,
+        3.8,
+        1.05
+      ],
+      "size_m": [
+        0.16,
+        1.05
+      ],
+      "rgba": [
+        0.48,
+        0.39,
+        0.3,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "tree_yard_w_canopy",
+      "kind": "sphere",
+      "position_m": [
+        -11.0,
+        3.8,
+        2.75
+      ],
+      "size_m": [
+        0.98
+      ],
+      "rgba": [
+        0.22,
+        0.62,
+        0.26,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "tree_yard_e_trunk",
+      "kind": "cylinder",
+      "position_m": [
+        11.0,
+        3.8,
+        1.05
+      ],
+      "size_m": [
+        0.16,
+        1.05
+      ],
+      "rgba": [
+        0.48,
+        0.39,
+        0.3,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "tree_yard_e_canopy",
+      "kind": "sphere",
+      "position_m": [
+        11.0,
+        3.8,
+        2.75
+      ],
+      "size_m": [
+        0.98
+      ],
+      "rgba": [
+        0.22,
+        0.62,
+        0.26,
+        1.0
+      ],
+      "role": "structure"
+    }
+  ],
+  "actors": [
+    {
+      "name": "yard_visitor_1",
+      "kind": "person",
+      "style": "outdoor_visitor",
+      "waypoints_m": [
+        [
+          -7.0,
+          -6.1
+        ],
+        [
+          -1.8,
+          -6.1
+        ]
+      ],
+      "speed_mps": 0.42,
+      "phase": 0.0
+    },
+    {
+      "name": "yard_ugv_1",
+      "kind": "cart",
+      "style": "outdoor_ugv",
+      "waypoints_m": [
+        [
+          1.8,
+          -6.3
+        ],
+        [
+          7.0,
+          -6.3
+        ]
+      ],
+      "speed_mps": 0.35,
+      "phase": 1.1
+    },
+    {
+      "name": "yard_visitor_2",
+      "kind": "person",
+      "style": "outdoor_visitor",
+      "waypoints_m": [
+        [
+          -4.4,
+          -2.2
+        ],
+        [
+          4.4,
+          -2.2
+        ]
+      ],
+      "speed_mps": 0.38,
+      "phase": 0.8
+    },
+    {
+      "name": "yard_ugv_2",
+      "kind": "cart",
+      "style": "outdoor_ugv",
+      "waypoints_m": [
+        [
+          -11.0,
+          -3.6
+        ],
+        [
+          -11.0,
+          0.2
+        ]
+      ],
+      "speed_mps": 0.32,
+      "phase": 2.0
+    },
+    {
+      "name": "yard_visitor_3",
+      "kind": "person",
+      "style": "outdoor_visitor",
+      "waypoints_m": [
+        [
+          11.0,
+          -2.6
+        ],
+        [
+          11.0,
+          1.2
+        ]
+      ],
+      "speed_mps": 0.38,
+      "phase": 1.5
+    }
+  ],
+  "separation": {
+    "robot_radius_m": 0.8,
+    "actor_radius_m": {
+      "person": 0.35,
+      "cart": 0.6
+    },
+    "robot_tracking_allowance_m": 0.25,
+    "route_clearance_m": 0.3,
+    "actor_clearance_m": 0.35,
+    "stop_clearance_m": 0.2,
+    "description": "Separate courtyard visitors and UGVs from the Go2 multi-room inspection path."
+  },
+  "scenario_profile": {
+    "environment": "fusion",
+    "title": "园区多房院落 · 门洞转角视场衔接与融合定位对比",
+    "focus": "室外院落逐一探入 3 间半开放功能房门洞，对比门洞转角遮挡下的融合前后定位误差",
+    "challenges": [
+      "门洞进出转角遮挡",
+      "室外院落与房间衔接",
+      "多目标融合定位精度"
+    ],
+    "light_zones": [],
+    "scenario_zones": []
+  },
+  "overview_camera": {
+    "position_m": [
+      -14.0,
+      -13.0,
+      18.0
+    ],
+    "rpy_deg": [
+      0.0,
+      46.0,
+      42.0
+    ],
+    "hfov_deg": 76.0
+  },
+  "lighting": {
+    "gazebo_background": ".88 .93 .94 1",
+    "gazebo_ambient": ".76 .78 .76 1",
+    "gazebo_diffuse": "1.0 .98 .92 1",
+    "gazebo_direction": "-.35 .25 -1",
+    "sky": [
+      ".84 .90 .92",
+      ".93 .96 .97"
+    ],
+    "ambient": ".68 .70 .68",
+    "diffuse": "1.0 .98 .92",
+    "floor_checker": [
+      ".34 .56 .28",
+      ".38 .60 .31"
+    ]
+  }
+}

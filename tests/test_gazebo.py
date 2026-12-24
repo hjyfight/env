@@ -10,7 +10,7 @@ from go2sim.layouts import load_scene
 from go2sim.world import ROOT, settings
 
 
-@pytest.mark.parametrize('env,scene',[('fusion','outdoor_campus'),('modeling','indoor_building'),('fusion','perimeter'),('fusion','building_corridor'),('fusion','building_rooms')])
+@pytest.mark.parametrize('env,scene',[('fusion','outdoor_perimeter'),('fusion','outdoor_corridor'),('fusion','outdoor_courtyard'),('modeling','indoor_lobby'),('modeling','indoor_corridor'),('modeling','indoor_rooms')])
 def test_native_world_preserves_robot_and_sensor_calibration(tmp_path,env,scene):
     cfg=settings(ROOT/'configs/sensors_gazebo.yaml')
     path=generate_world(load_scene(scene,environment=env),cfg,tmp_path,'/tmp/control.sock','/tmp/sensors.sock',ROOT/'gazebo/build/libgo2_twin.so')
@@ -55,7 +55,7 @@ def test_measurement_evidence_required_and_unknown_values_stay_pending(tmp_path)
 
 def test_default_engine_and_explicit_legacy_config():
     args=parse_args(['--environment','fusion'])
-    assert args.engine=='gazebo' and args.scene=='outdoor_campus'
+    assert args.engine=='gazebo' and args.scene=='outdoor_perimeter'
     assert args.config.name=='sensors_gazebo.yaml'
     args=parse_args(['--environment','fusion','--engine','mujoco'])
     assert args.engine=='mujoco' and args.config.name=='sensors.yaml'

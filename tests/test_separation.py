@@ -7,8 +7,8 @@ from go2sim.world import actor_pose
 
 
 @pytest.mark.parametrize('env,scene',[
-    ('fusion','outdoor_campus'),('fusion','perimeter'),('fusion','building_corridor'),('fusion','building_rooms'),
-    ('modeling','indoor_building'),('modeling','perimeter'),('modeling','building_corridor'),('modeling','building_rooms'),
+    ('fusion','outdoor_perimeter'),('fusion','outdoor_corridor'),('fusion','outdoor_courtyard'),
+    ('modeling','indoor_lobby'),('modeling','indoor_corridor'),('modeling','indoor_rooms'),
 ])
 def test_actor_regions_stay_separated_for_all_route_phases(env,scene):
     layout=load_scene(scene,environment=env);proof=validate_separation(layout)

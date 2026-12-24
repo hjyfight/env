@@ -76,7 +76,7 @@ class Simulation:
         if self.module == 'fusion':
             self.fusion_pipeline = FusionPipeline(scenario_profile=self.layout.get('scenario_profile'))
             self.modeling_pipeline = None
-            self.tracker = self.fusion_pipeline.tracker
+            self.tracker = None
             # Inert zero-state placeholders for uniform telemetry schema (never updated in fusion env).
             self.mapping = OccupancyMap(self.cfg['mapping'])
             self.history = SceneHistory(self.mapping.grid.shape, bounds=self.mapping.bounds, resolution=self.mapping.resolution)
@@ -89,7 +89,7 @@ class Simulation:
         else:
             self.fusion_pipeline = FusionPipeline(scenario_profile=self.layout.get('scenario_profile'))
             self.modeling_pipeline = ModelingPipeline(self.layout, self.cfg['mapping'])
-            self.tracker = self.fusion_pipeline.tracker
+            self.tracker = self.modeling_pipeline.tracker
             self.mapping = self.modeling_pipeline.mapping
             self.history = self.modeling_pipeline.history
 
@@ -181,7 +181,8 @@ class Simulation:
                 frame, overview, self.data.qpos[:2], dt, movable_runtime=movable_runtime
             )
         else:
-            active_frame, detections, tracks, fusion_eval, f_imgs = self.fusion_pipeline.process(frame, overview, truth)
+            active_frame, detections, _, fusion_eval, f_imgs = self.fusion_pipeline.process(frame, overview, truth)
+            tracks = self.modeling_pipeline.tracker.update(detections, active_frame.time)
             self.modeling_pipeline.dual_mapper.update(active_frame.points, active_frame.lidar_origin, tracks, dt)
             modeling_eval, ghost_mask = self.modeling_pipeline.evaluator.evaluate(
                 self.modeling_pipeline.dual_mapper, tracks, movable_runtime, None

@@ -108,7 +108,7 @@ class Recorder:
                 f"Assoc rate: {fe.get('cross_modal_association_rate_pct', 0):.1f}%",
                 f"Mean error: {err_txt}",
                 f"FOV LiDAR pts: {fe.get('fov_lidar_points', 0)}",
-                f"Tracks / Fused: {len(state['tracks'])} / {state['fused']}",
+                f"Detections / Fused: {state['detections']} / {state['fused']}",
                 'RGB + DEPTH + LIDAR',
                 state.get('engine', 'MuJoCo'),
             ]
@@ -190,7 +190,19 @@ class Recorder:
             if getattr(sim, 'modeling_pipeline', None) is not None:
                 modeling_eval_report = sim.modeling_pipeline.export_evaluation(sim.scene)
                 (self.directory / 'modeling_evaluation.json').write_text(json.dumps(modeling_eval_report, ensure_ascii=False, indent=2), encoding='utf-8')
-        comparison = sensor_comparison(sim.cfg, ROOT, self.last)
+        comparison = None
+        if sim.module != 'mapping':
+            raw_comp = sensor_comparison(sim.cfg, ROOT, self.last)
+            matched_rows = [
+                r for r in raw_comp['rows']
+                if r.get('status', '').startswith('matched')
+                or r.get('status') in ('runtime_verified', 'user_confirmed_config_matched')
+            ]
+            comparison = dict(
+                overall='matched_parameters_only',
+                source=raw_comp.get('source'),
+                rows=matched_rows,
+            )
         summary = dict(
             environment=sim.environment['id'] if sim.environment else 'combined',
             scene=sim.scene,
@@ -204,8 +216,9 @@ class Recorder:
             error=error,
             map_bounds=sim.mapping.bounds,
             map_resolution=sim.mapping.resolution,
-            physical_sensor_calibration=comparison.get('overall', 'not_verified'),
         )
+        if comparison is not None:
+            summary['physical_sensor_calibration'] = comparison.get('overall', 'matched_parameters_only')
         if fusion_eval_report is not None:
             summary['fusion_evaluation'] = dict(
                 cross_modal_association_rate_pct=fusion_eval_report['cross_modal_association_rate_pct'],
@@ -221,7 +234,8 @@ class Recorder:
             )
         summary.update(engine=sim.engine, scene_provenance=sim.layout['provenance'], scene_sha256=sim.layout['sha256'])
         summary['separation'] = sim.separation.status()
-        (self.directory / 'sensor_comparison.json').write_text(json.dumps(comparison, ensure_ascii=False, indent=2), encoding='utf-8')
+        if comparison is not None:
+            (self.directory / 'sensor_comparison.json').write_text(json.dumps(comparison, ensure_ascii=False, indent=2), encoding='utf-8')
         if hasattr(sim, 'log_path'):
             shutil.copyfile(sim.log_path, self.directory / 'gazebo.log')
         (self.directory / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -246,7 +260,10 @@ class Recorder:
             report += f'最大同时观测跟踪数：{sim.max_tracks}；累计融合观测：{sim.fused_total}；地图观测格数：{sim.mapping.observed.sum()}；时序事件：{sim.history.total_events}。\n\n'
             report += '[演示录像](demo.mp4) · [预览图](preview.jpg) · [运行指标](summary.json)\n\n'
         report += f'仿真引擎：{summary["engine"]}。场地来源：{sim.layout["provenance"]["status"]}。\n\n'
-        report += '[虚实传感器参数对照](sensor_comparison.json) · [场地配置及资料来源](scene_layout.json)\n\n'
+        if comparison is not None:
+            report += '[虚实传感器一致参数对照](sensor_comparison.json) · [场地配置及资料来源](scene_layout.json)\n\n'
+        else:
+            report += '[场地配置及资料来源](scene_layout.json)\n\n'
         if error:
             report += f'\n运行错误：{error}\n'
         (self.directory / 'run_report.md').write_text(report, encoding='utf-8')

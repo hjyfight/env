@@ -72,6 +72,9 @@ def make_handler(shared):
                 return self.reply(200, html.encode(), 'text/html; charset=utf-8')
             if path == '/api/environment':
                 return self.reply(200, json.dumps(shared.environment, ensure_ascii=False).encode(), 'application/json; charset=utf-8')
+            if path in ('/sensors', '/api/sensors') or path.startswith('/sensor-records/'):
+                if shared.environment and shared.environment.get('id') == 'modeling':
+                    return self.reply(404, b'Sensor comparison is not enabled for the modeling environment', 'text/plain')
             if path == '/sensors':
                 return self.reply(200, (ROOT / 'web/sensors.html').read_bytes(), 'text/html; charset=utf-8')
             if path in ('/workbench.css', '/workbench.js', '/fusion.js', '/modeling.js'):

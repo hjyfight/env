@@ -66,8 +66,8 @@ class DualOccupancyMapper:
     """Maintains both a dynamic-filtered static map and an unfiltered baseline map for ghost-suppression comparison."""
 
     def __init__(self, cfg):
-        self.static_map = OccupancyMap(cfg, mask_dynamic=True, decay_tau=20.0)
-        self.unfiltered_map = OccupancyMap(cfg, mask_dynamic=False, decay_tau=20.0)
+        self.static_map = OccupancyMap(cfg, mask_dynamic=True, decay_tau=None)
+        self.unfiltered_map = OccupancyMap(cfg, mask_dynamic=False, decay_tau=None)
 
     def update(self, points, origin, tracks, dt):
         self.static_map.update(points, origin, tracks, dt)

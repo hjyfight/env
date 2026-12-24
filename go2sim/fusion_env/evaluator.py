@@ -95,7 +95,7 @@ class FusionEvaluator:
                 paired_rgb.append(errs['rgb_only'])
             active = ds.get(mode)
             rows.append(dict(
-                target_name=gt.get('name', str(j)), track_id=active.track_id if active else None,
+                target_name=gt.get('name', str(j)),
                 kind=gt['kind'], source=fd.source if fd else 'missed',
                 lidar_points=fd.lidar_count if fd else 0,
                 distance_m=round(float(np.linalg.norm(fp - frame.camera_origin)), 2) if fp is not None else None,
@@ -186,10 +186,10 @@ class FusionEvaluator:
                                      missed_in_fov=len(visible_indices - set(matches[m])), mean_error_m=mean(frame_errors[m]))
                               for m, ds in modes.items()},
             camera_frustum_world=self.camera_frustum_world(frame),
-            fused_targets_3d=[dict(id=d.track_id, kind=d.kind, source=d.source, position=d.position.round(3).tolist()) for d in localized],
-            pre_fusion_targets_3d=[dict(id=d.track_id, kind=d.kind, source=d.source, position=d.position.round(3).tolist())
+            fused_targets_3d=[dict(kind=d.kind, source=d.source, position=d.position.round(3).tolist()) for d in localized],
+            pre_fusion_targets_3d=[dict(kind=d.kind, source=d.source, position=d.position.round(3).tolist())
                                    for d in baseline_dets if d.position is not None],
-            active_targets_3d=[dict(id=d.track_id, kind=d.kind, source=d.source, position=d.position.round(3).tolist())
+            active_targets_3d=[dict(kind=d.kind, source=d.source, position=d.position.round(3).tolist())
                                for d in detections if d.position is not None],
             sensor_sync=dict(rgb_ready=bool(frame.rgb.size), depth_ready=bool((frame.depth > .15).any()),
                              lidar_ready=bool(len(frame.points)), timestamps=stamps,
@@ -212,7 +212,7 @@ class FusionEvaluator:
 
     def export_report(self, scene, cfg):
         return dict(environment='fusion', scene=scene, coordinate_frame='world', error_dimensions='XY Euclidean metres',
-                    truth_usage='Evaluation and matching only; never passed to perception or tracking',
+                    truth_usage='Evaluation and matching only; never passed to perception',
                     comparison_basis=self.last_summary.get('comparison_basis'),
                     sensors=dict(camera_model=cfg['camera'].get('model'), lidar_model=cfg['lidar'].get('model'),
                                  rgb_resolution=[cfg['camera']['width'], cfg['camera']['height']],

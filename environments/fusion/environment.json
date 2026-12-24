@@ -6,12 +6,11 @@
   "module": "fusion",
   "port": 8891,
   "ros_domain_id": 43,
-  "default_scene": "outdoor_campus",
+  "default_scene": "outdoor_perimeter",
   "scenes": [
-    "outdoor_campus",
-    "perimeter",
-    "building_corridor",
-    "building_rooms"
+    "outdoor_perimeter",
+    "outdoor_corridor",
+    "outdoor_courtyard"
   ],
   "sensor_config": "configs/sensors_gazebo.yaml",
   "output_root": "outputs/fusion",

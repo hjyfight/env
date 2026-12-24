@@ -27,27 +27,26 @@
   cloud.onpointerup=cloud.onpointercancel=()=>{pointer=null;};
   cloud.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(5,Math.min(70,zoom*Math.exp(e.deltaY*.001)));draw();},{passive:false});
   function render(s){
-    const e=s.fusion_eval;if(!e)return;const cfg=e.config||{},sync=e.sensor_sync||{};
-    $('sync').replaceChildren();for(const [label,key] of [['RGB','rgb_ready'],['Depth','depth_ready'],['LiDAR','lidar_ready']]){const item=document.createElement('span');item.className=sync[key]?'good':'bad';item.textContent=`${label} ${sync[key]?'✓':'缺失'}`;$('sync').append(item);}
-    $('syncDetail').textContent=`最大时差 ${n(sync.max_skew_ms,2)} ms · 深度有效 ${n(sync.depth_valid_ratio_pct)}%`;
-    $('association').textContent=`${n(e.cross_modal_association_rate_frame_pct)} %`;
-    $('associationDetail').textContent=`同帧 ${e.frame_multi_modal} / ${e.frame_localized} 个关联 · 累计 ${n(e.cross_modal_association_rate_pct)}%`;
-    $('fusionError').textContent=`${n(e.frame_fusion_error_m,3)} m`;
-    $('errorDetail').textContent=`融合均值 ${n(e.mean_fusion_error_m,3)} m · 当前模式 ${n(e.active_mode_error_m,3)} m`;
-    $('fovPoints').textContent=(e.fov_lidar_points||0).toLocaleString();
-    $('projectionDetail').textContent=`总雷达点 ${e.total_lidar_points} · 深度一致偏差 ${n(e.depth_lidar_median_delta_m,3)} m`;
+    const e=s.fusion_eval;if(!e)return;const cfg=e.config||{};
+    const preMode=e.baseline_mode||'rgb_only',preSt=e.frame_mode_stats?.[preMode]||{},fusSt=e.frame_mode_stats?.fusion||{};
+    $('preError').textContent=`${n(e.mean_rgb_mono_error_m,3)} m`;
+    $('preErrorDetail').textContent=`当帧 ${n(preSt.mean_error_m,3)} m · 世界坐标 XY 欧氏误差`;
+    $('fusionError').textContent=`${n(e.mean_fusion_error_m,3)} m`;
+    $('errorDetail').textContent=`当帧 ${n(e.frame_fusion_error_m,3)} m · 世界坐标 XY 欧氏误差`;
+    $('errorReduction').textContent=e.error_reduction_vs_single_pct===null?'—':`-${n(e.error_reduction_vs_single_pct,1)} %`;
+    $('reductionDetail').textContent=`同帧同目标配对 ${e.paired_comparison_samples??0} 个样本`;
     $('activeMode').textContent=cfg.perception_mode_label||source(cfg.perception_mode);
     $('inputCondition').textContent=cfg.active_zone?.name || '正常光照';
-    zones('zoneBar',e.zone_progress,z=>z.visited&&z.fusion_mean_error_m!==null?`融合 ${n(z.fusion_mean_error_m,2)}m`:'');
-    const preMode=e.baseline_mode||'rgb_only',preSt=e.frame_mode_stats?.[preMode]||{},fusSt=e.frame_mode_stats?.fusion||{};
-    $('preFusionLabel').textContent=`融合前：${source(preMode)}（定位 ${preSt.localized??0} · 漏检 ${preSt.missed_in_fov??0} · 误差 ${n(preSt.mean_error_m,2)} m）`;
-    $('compareSummary').textContent=`${cfg.active_zone?.short_name||'当前场景'} · 融合后定位 ${fusSt.localized??0} / 漏检 ${fusSt.missed_in_fov??0} / 误差 ${n(fusSt.mean_error_m,2)} m`;
-    $('detectionDetail').textContent=`当前模式检测 ${s.detections} 个 · 确认跟踪 ${s.tracks.length} 个 · 融合参考定位 ${e.frame_localized} 个`;
-    $('reduction').textContent=e.error_reduction_vs_single_pct===null?'配对样本不足，结合漏检数比较':`同工况误差下降 ${n(e.error_reduction_vs_single_pct)}% · ${e.paired_comparison_samples} 个配对样本`;
+    zones('zoneBar',e.zone_progress,z=>z.visited&&z.fusion_mean_error_m!==null?`融合前 ${n(z.pre_mean_error_m,2)}m → 融合后 ${n(z.fusion_mean_error_m,2)}m`:'');
+    $('preFusionLabel').textContent=`融合前：${source(preMode)}（当帧误差 ${n(preSt.mean_error_m,2)} m）`;
+    $('postFusionLabel').textContent=`融合后：RGB-D + LiDAR（当帧误差 ${n(fusSt.mean_error_m,2)} m）`;
+    $('compareSummary').textContent=`${cfg.active_zone?.short_name||'当前场景'} · 融合前 ${n(preSt.mean_error_m,2)} m → 融合后 ${n(fusSt.mean_error_m,2)} m`;
+    $('detectionDetail').textContent=`当帧定位目标 ${e.frame_localized} 个 · 融合定位误差 ${n(e.frame_fusion_error_m,3)} m`;
+    $('reduction').textContent=e.error_reduction_vs_single_pct===null?'等待同帧配对样本':`融合定位误差下降 ${n(e.error_reduction_vs_single_pct,1)}% · ${e.paired_comparison_samples} 个配对样本`;
     $('modeStats').replaceChildren();
     for(const [mode,label] of [['rgb_only','仅可见光'],['depth_only','仅深度'],['lidar_only','仅雷达'],['fusion','多源融合']]){
       const item=document.createElement('div'),title=document.createElement('small'),value=document.createElement('strong'),detail=document.createElement('small'),st=e.frame_mode_stats?.[mode]||{};
-      title.textContent=label;value.textContent=`${n(st.mean_error_m,3)} m`;detail.textContent=`定位 ${st.localized??0} · 视场内漏检 ${st.missed_in_fov??0}`;item.append(title,value,detail);$('modeStats').append(item);
+      title.textContent=label;value.textContent=`${n(st.mean_error_m,3)} m`;detail.textContent=`当帧定位 ${st.localized??0} 个`;item.append(title,value,detail);$('modeStats').append(item);
     }
     const estimate=(p,err)=>`${xy(p)}${p?' m / '+n(err,3)+' m':''}`;
     table('comparisonRows',e.comparison_rows,[r=>`${r.target_name} / ${kind(r.kind)}`,r=>estimate(r.rgb_mono_xy,r.rgb_mono_err_m),r=>estimate(r.camera_xy,r.camera_err_m),r=>estimate(r.lidar_xy,r.lidar_err_m),r=>estimate(r.fused_xy,r.fused_err_m),r=>xy(r.truth_xy)+' m',r=>`${source(r.source)} / ${n(r.distance_m,2)} m`],'当前视场尚无真值匹配目标，继续探索或切换工况');
@@ -58,8 +57,14 @@
   async function sensors(){
     try{
       const r=await fetch('/api/sensors');if(!r.ok)throw Error('参数记录暂不可用');const s=await r.json();
-      const rows=s.comparison?.rows||[],matched=rows.filter(r=>r.status?.startsWith('matched')||r.status==='runtime_verified').length;
-      const entries=[['实机配置基线','Intel RealSense D435i + Livox MID360'],['RGB / 原始深度分辨率',`${s.rgb?.width}×${s.rgb?.height} / ${s.depth?.width}×${s.depth?.height}`],['相机与雷达安装外参',JSON.stringify(s.runtime?.active_mounting||s.mounting||{})],['已匹配参数项',`${matched} / ${rows.length}；物理标定状态以原始证据为准`]];
+      const c=s.simulation_configuration?.camera||{},l=s.simulation_configuration?.lidar||{},m=s.runtime?.active_mounting||s.mounting||{};
+      const checks=Object.fromEntries((s.comparison?.rows||[]).map(v=>[v.parameter,v.status]));
+      const ok=k=>(checks[k]||'').startsWith('matched_')||checks[k]==='runtime_verified'||checks[k]==='user_confirmed_config_matched';
+      const entries=[];
+      if(ok('RGB resolution')&&ok('Raw depth resolution'))entries.push(['RGB / 原始深度分辨率',`${s.rgb?.width}×${s.rgb?.height} / ${s.depth?.width}×${s.depth?.height}（完全一致）`]);
+      if(ok('RGB rate Hz')&&ok('LiDAR rate Hz'))entries.push(['采样频率',`RGB ${c.update_rate_hz} Hz · 深度 ${c.raw_depth?.update_rate_hz} Hz · 雷达 ${l.update_rate_hz} Hz（驱动一致）`]);
+      if(ok('RGB intrinsics K')&&ok('Raw depth intrinsics K')&&ok('RGB distortion')&&ok('Camera internal transforms'))entries.push(['相机内参 / 畸变 / 内部 TF','RGB K、深度 K、零畸变与 Color-Depth 内部 TF 完全一致']);
+      if(ok('LiDAR to camera_link mounting'))entries.push(['相机 ↔ 雷达安装外参',`平移 [${(m.translation||[]).join(', ')}] m · RPY [${(m.rpy_rad||[]).join(', ')}] rad（与实机安装一致）`]);
       $('sensorSummary').replaceChildren();for(const [label,value] of entries){const p=document.createElement('p'),title=document.createElement('small'),strong=document.createElement('strong');title.textContent=label;strong.textContent=value;p.append(title,strong);$('sensorSummary').append(p);}
     }catch(e){$('sensorSummary').textContent=e.message+'，可打开 /sensors 查看记录';}
   }

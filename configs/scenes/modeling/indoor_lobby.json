@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "id": "indoor_lobby",
+  "name": "室内大堂巡检",
+  "provenance": {
+    "status": "example",
+    "site": null,
+    "evidence": [],
+    "note": "独立明亮现代室内大堂建模场景：接待前台、展台、四根结构承重柱、等候长椅、消防柜与东侧大堂临时展箱变位。"
+  },
+  "bounds_m": [
+    -12.0,
+    12.0,
+    -7.5,
+    7.5
+  ],
+  "robot_route_m": [
+    [
+      -8.2,
+      -3.6
+    ],
+    [
+      8.2,
+      -3.6
+    ],
+    [
+      8.2,
+      3.6
+    ],
+    [
+      -8.2,
+      3.6
+    ]
+  ],
+  "geometries": [
+    {
+      "name": "floor",
+      "kind": "plane",
+      "position_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        16.0,
+        11.0,
+        0.1
+      ],
+      "rgba": [
+        0.86,
+        0.88,
+        0.9,
+        1.0
+      ],
+      "role": "structure",
+      "material": "floor_mat"
+    },
+    {
+      "name": "lobby_stone_floor",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        0.0,
+        0.006
+      ],
+      "size_m": [
+        11.2,
+        6.7,
+        0.004
+      ],
+      "rgba": [
+        0.93,
+        0.91,
+        0.86,
+        1.0
+      ],
+      "role": "structure",
+      "visual_only": true
+    },
+    {
+      "name": "lobby_wall_south",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        -7.0,
+        1.25
+      ],
+      "size_m": [
+        11.5,
+        0.14,
+        1.25
+      ],
+      "rgba": [
+        0.95,
+        0.95,
+        0.94,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "lobby_wall_north",
+      "kind": "box",
+      "position_m": [
+        0.0,
+        7.0,
+        1.25
+      ],
+      "size_m": [
+        11.5,
+        0.14,
+        1.25
+      ],
+      "rgba": [
+        0.95,
+        0.95,
+        0.94,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "lobby_wall_west",
+      "kind": "box",
+      "position_m": [
+        -11.5,
+        0.0,
+        1.25
+      ],
+      "size_m": [
+        0.14,
+        7.0,
+        1.25
+      ],
+      "rgba": [
+        0.95,
+        0.95,
+        0.94,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "lobby_wall_east",
+      "kind": "box",
+      "position_m": [
+        11.5,
+        0.0,
+        1.25
+      ],
+      "size_m": [
+        0.14,
+        7.0,
+        1.25
+      ],
+      "rgba": [
+        0.95,
+        0.95,
+        0.94,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "lobby_pillar_sw",
+      "kind": "box",
+      "position_m": [
+        -4.6,
+        -1.3,
+        1.25
+      ],
+      "size_m": [
+        0.34,
+        0.34,
+        1.25
+      ],
+      "rgba": [
+        0.87,
+        0.88,
+        0.9,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "lobby_pillar_nw",
+      "kind": "box",
+      "position_m": [
+        -4.6,
+        1.3,
+        1.25
+      ],
+      "size_m": [
+        0.34,
+        0.34,
+        1.25
+      ],
+      "rgba": [
+        0.87,
+        0.88,
+        0.9,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "lobby_pillar_se",
+      "kind": "box",
+      "position_m": [
+        2.2,
+        -1.3,
+        1.25
+      ],
+      "size_m": [
+        0.34,
+        0.34,
+        1.25
+      ],
+      "rgba": [
+        0.87,
+        0.88,
+        0.9,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "lobby_pillar_ne",
+      "kind": "box",
+      "position_m": [
+        2.2,
+        1.3,
+        1.25
+      ],
+      "size_m": [
+        0.34,
+        0.34,
+        1.25
+      ],
+      "rgba": [
+        0.87,
+        0.88,
+        0.9,
+        1.0
+      ],
+      "role": "structure"
+    },
+    {
+      "name": "lobby_reception_desk",
+      "kind": "box",
+      "position_m": [
+        -1.2,
+        0.0,
+        0.56
+      ],
+      "size_m": [
+        1.6,
+        0.55,
+        0.56
+      ],
+      "rgba": [
+        0.64,
+        0.52,
+        0.4,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "lobby_display_counter",
+      "kind": "box",
+      "position_m": [
+        -10.5,
+        0.0,
+        0.58
+      ],
+      "size_m": [
+        0.5,
+        1.45,
+        0.58
+      ],
+      "rgba": [
+        0.52,
+        0.66,
+        0.74,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "lobby_waiting_bench_s",
+      "kind": "box",
+      "position_m": [
+        -4.5,
+        -6.2,
+        0.28
+      ],
+      "size_m": [
+        1.4,
+        0.34,
+        0.28
+      ],
+      "rgba": [
+        0.56,
+        0.62,
+        0.68,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "lobby_waiting_bench_n",
+      "kind": "box",
+      "position_m": [
+        4.5,
+        6.2,
+        0.28
+      ],
+      "size_m": [
+        1.4,
+        0.34,
+        0.28
+      ],
+      "rgba": [
+        0.56,
+        0.62,
+        0.68,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "lobby_info_kiosk",
+      "kind": "box",
+      "position_m": [
+        10.6,
+        0.0,
+        0.85
+      ],
+      "size_m": [
+        0.42,
+        0.9,
+        0.85
+      ],
+      "rgba": [
+        0.76,
+        0.8,
+        0.84,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "lobby_hydrant_nw",
+      "kind": "box",
+      "position_m": [
+        -10.9,
+        5.4,
+        0.72
+      ],
+      "size_m": [
+        0.25,
+        0.42,
+        0.72
+      ],
+      "rgba": [
+        0.8,
+        0.26,
+        0.24,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    },
+    {
+      "name": "lobby_hydrant_se",
+      "kind": "box",
+      "position_m": [
+        10.9,
+        -5.4,
+        0.72
+      ],
+      "size_m": [
+        0.25,
+        0.42,
+        0.72
+      ],
+      "rgba": [
+        0.8,
+        0.26,
+        0.24,
+        1.0
+      ],
+      "role": "fixed_obstacle"
+    }
+  ],
+  "actors": [
+    {
+      "name": "lobby_staff_1",
+      "kind": "person",
+      "style": "indoor_staff",
+      "waypoints_m": [
+        [
+          -6.2,
+          -5.8
+        ],
+        [
+          -0.8,
+          -5.8
+        ]
+      ],
+      "speed_mps": 0.42,
+      "phase": 0.0
+    },
+    {
+      "name": "lobby_trolley_1",
+      "kind": "cart",
+      "style": "indoor_trolley",
+      "waypoints_m": [
+        [
+          1.5,
+          -5.8
+        ],
+        [
+          6.8,
+          -5.8
+        ]
+      ],
+      "speed_mps": 0.35,
+      "phase": 1.0
+    },
+    {
+      "name": "lobby_staff_2",
+      "kind": "person",
+      "style": "indoor_staff",
+      "waypoints_m": [
+        [
+          -6.8,
+          5.8
+        ],
+        [
+          -1.2,
+          5.8
+        ]
+      ],
+      "speed_mps": 0.4,
+      "phase": 1.8
+    },
+    {
+      "name": "lobby_trolley_2",
+      "kind": "cart",
+      "style": "indoor_trolley",
+      "waypoints_m": [
+        [
+          -10.2,
+          -4.6
+        ],
+        [
+          -10.2,
+          -2.0
+        ]
+      ],
+      "speed_mps": 0.3,
+      "phase": 0.5
+    },
+    {
+      "name": "lobby_staff_3",
+      "kind": "person",
+      "style": "indoor_staff",
+      "waypoints_m": [
+        [
+          10.2,
+          2.0
+        ],
+        [
+          10.2,
+          4.8
+        ]
+      ],
+      "speed_mps": 0.38,
+      "phase": 1.2
+    }
+  ],
+  "movable_obstacles": [
+    {
+      "name": "lobby_exhibit_crate",
+      "label": "大堂临时展箱",
+      "size_m": [
+        0.28,
+        0.28,
+        0.46
+      ],
+      "rgba": [
+        0.36,
+        0.62,
+        0.44,
+        1.0
+      ],
+      "cycle_s": 80,
+      "states": [
+        {
+          "start_s": 0,
+          "position_m": [
+            5.4,
+            -1.4,
+            0.46
+          ],
+          "zone": "东侧大堂南位"
+        },
+        {
+          "start_s": 25,
+          "position_m": [
+            5.4,
+            1.6,
+            0.46
+          ],
+          "zone": "东侧大堂北位"
+        },
+        {
+          "start_s": 55,
+          "position_m": [
+            5.4,
+            -1.4,
+            0.46
+          ],
+          "zone": "东侧大堂南位"
+        }
+      ]
+    }
+  ],
+  "separation": {
+    "robot_radius_m": 0.8,
+    "actor_radius_m": {
+      "person": 0.35,
+      "cart": 0.6
+    },
+    "robot_tracking_allowance_m": 0.25,
+    "route_clearance_m": 0.3,
+    "actor_clearance_m": 0.35,
+    "stop_clearance_m": 0.2,
+    "description": "Separate indoor lobby staff, trolleys, and exhibit crate from Go2 patrol loop."
+  },
+  "scenario_profile": {
+    "environment": "modeling",
+    "title": "室内大堂巡检 · 开放空间结构建图、动态滤除与展箱变位",
+    "focus": "明亮室内大堂闭环建图，表征承重柱/接待台/展台固定障碍，滤除 5 个大堂人员与手推车鬼影，并监测东侧展箱变位翻转",
+    "challenges": [
+      "室内大堂结构与立柱建图",
+      "人员与手推车动态鬼影抑制",
+      "东侧大堂展箱时序变位翻转"
+    ],
+    "scenario_zones": [],
+    "scheduled_events": [
+      "25 秒：东侧大堂临时展箱由南位移至北位，原位置清空",
+      "55 秒：展箱返回南侧原位，北侧清空",
+      "80 秒周期重复；也可手动立即触发"
+    ]
+  },
+  "overview_camera": {
+    "position_m": [
+      -13.5,
+      -12.0,
+      16.5
+    ],
+    "rpy_deg": [
+      0.0,
+      46.0,
+      42.0
+    ],
+    "hfov_deg": 76.0
+  },
+  "lighting": {
+    "gazebo_background": ".91 .92 .94 1",
+    "gazebo_ambient": ".78 .79 .80 1",
+    "gazebo_diffuse": ".96 .97 1.0 1",
+    "gazebo_direction": "-.25 .20 -1",
+    "sky": [
+      ".88 .90 .92",
+      ".94 .95 .96"
+    ],
+    "ambient": ".72 .73 .74",
+    "diffuse": ".96 .97 1.0",
+    "floor_checker": [
+      ".84 .86 .88",
+      ".88 .90 .92"
+    ]
+  }
+}

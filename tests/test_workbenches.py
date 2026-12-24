@@ -22,35 +22,29 @@ from go2sim.modeling_env.mapping import DualOccupancyMapper
 from go2sim.modeling_env.modeling import SceneHistory
 
 ENV_SCENES = {
-    'fusion': ['outdoor_campus', 'perimeter', 'building_corridor', 'building_rooms'],
-    'modeling': ['indoor_building', 'perimeter', 'building_corridor', 'building_rooms'],
+    'fusion': ['outdoor_perimeter', 'outdoor_corridor', 'outdoor_courtyard'],
+    'modeling': ['indoor_lobby', 'indoor_corridor', 'indoor_rooms'],
 }
 
 
 def test_six_profiles_have_distinct_geometry_routes_and_workloads():
     profiles = [load_scene(scene, environment=env) for env, scenes in ENV_SCENES.items() for scene in scenes]
-    assert len({d['sha256'] for d in profiles}) == 8
+    assert len({d['id'] for d in profiles}) == 6
+    assert len({d['name'] for d in profiles}) == 6
+    assert len({d['sha256'] for d in profiles}) == 6
     assert len({json.dumps(d['geometries'], sort_keys=True) for d in profiles}) == 6
-    assert len({json.dumps(d['robot_route_m']) for d in profiles}) == 8
-    outdoor = load_scene('outdoor_campus', environment='fusion')
-    indoor = load_scene('indoor_building', environment='modeling')
-    assert json.dumps(outdoor['geometries']) != json.dumps(indoor['geometries'])
-    assert {a.get('style') for a in outdoor['actors']} == {'outdoor_visitor', 'outdoor_ugv'}
-    assert {a.get('style') for a in indoor['actors']} == {'indoor_staff', 'indoor_trolley'}
+    assert len({json.dumps(d['robot_route_m']) for d in profiles}) == 6
     for d in profiles:
         assert len(d['actors']) >= 5
         assert {a['kind'] for a in d['actors']} == {'person', 'cart'}
         assert d['separation_check']['minimum_robot_route_clearance_m'] >= .2999
         if d['scenario_profile']['environment'] == 'fusion':
             assert not d.get('movable_obstacles')
-            if d['id'] != 'outdoor_campus':
-                assert d['scenario_profile']['light_zones']
+            assert {a.get('style') for a in d['actors']} == {'outdoor_visitor', 'outdoor_ugv'}
         else:
+            assert {a.get('style') for a in d['actors']} == {'indoor_staff', 'indoor_trolley'}
             assert d['movable_obstacles'][0]['states'][1]['start_s'] == 25
             assert len(d['movable_obstacles'][0]['states']) == 3
-        if d['id'] in ('outdoor_campus', 'indoor_building'):
-            assert len(d['scenario_profile']['scenario_zones']) == 3
-            assert len(d['actors']) >= 6
 
 
 @pytest.mark.parametrize('env', ['fusion', 'modeling'])
@@ -69,7 +63,17 @@ def test_exclusive_http_pages_controls_and_assets(env):
         assert ('id="layerMap"' in html) == (env == 'modeling')
         assert ('id="fusion_compare"' in html) == (env == 'fusion')
         assert ('id="overview"' in html)
-        assert 'id="zoneBar"' in html and 'href="/sensors"' in html
+        assert 'id="zoneBar"' in html
+        assert ('href="/sensors"' in html) == (env == 'fusion')
+        if env == 'fusion':
+            assert urllib.request.urlopen(url + '/sensors').status == 200
+            sensors_html = urllib.request.urlopen(url + '/sensors').read().decode()
+            assert '设备型号' not in sensors_html and '雷达扫描与点字段' not in sensors_html
+            assert '确认跟踪' not in urllib.request.urlopen(url + '/fusion.js').read().decode()
+        else:
+            with pytest.raises(urllib.error.HTTPError) as failure:
+                urllib.request.urlopen(url + '/sensors')
+            assert failure.value.code == 404
         for asset in ['/workbench.js','/workbench.css',f'/{env}.js']:
             assert urllib.request.urlopen(url+asset).status == 200
         own = {'action':'fusion_config','perception_mode':'rgb_only','degradations':{'low_light':True}} if env == 'fusion' else {'action':'relocate_obstacle'}
@@ -190,12 +194,20 @@ def test_six_runtime_pipelines_record_evaluations(tmp_path, env, scene):
         assert report['environment']==env
         if env=='fusion':
             assert s['modeling_eval'] is None and s['map']['observed_cells']==0
+            assert s['tracks'] == []
+            assert (output / 'sensor_comparison.json').is_file()
+            comp = json.loads((output / 'sensor_comparison.json').read_text())
+            assert comp['rows'] and all(
+                r['status'].startswith('matched') or r['status'] in ('runtime_verified', 'user_confirmed_config_matched')
+                for r in comp['rows']
+            )
             assert set(report['by_mode'])=={'fusion','rgb_only','depth_only','lidar_only'}
             sim.configure_fusion({'perception_mode':'rgb_only','degradations':{'low_light':True}})
             _,dark,_=sim.tick();st=dark['fusion_eval']['frame_mode_stats']
             assert st['fusion']['matched_in_fov']>st['rgb_only']['matched_in_fov']
         else:
             assert s['fusion_eval'] is None and s['map']['observed_cells']>0
+            assert not (output / 'sensor_comparison.json').exists()
             assert report['layers']['occupancy_runs']
             assert report['movable_obstacles'] and 'rgb' not in images
             sim.trigger_movable_shift();_,shifted,_=sim.tick()
@@ -204,3 +216,28 @@ def test_six_runtime_pipelines_record_evaluations(tmp_path, env, scene):
     finally:
         if rec:rec.close(sim,error='test interrupted')
         sim.close()
+
+
+def test_fusion_rejects_tree_trunk_under_canopy_in_daylight_and_dark():
+    from go2sim.fusion_env.perception import perceive_by_mode
+    # Synthetic tree: trunk cylinder at x=0, y=4.0, z=0.3..1.8 + canopy overhang at y=3.3..4.0, z=2.0..2.5
+    rng = np.random.default_rng(7)
+    trunk_z = np.linspace(0.3, 1.8, 25)
+    trunk = np.column_stack([rng.uniform(-0.14, 0.14, 25), np.full(25, 4.0) + rng.uniform(-0.12, 0.12, 25), trunk_z])
+    canopy = np.column_stack([rng.uniform(-0.5, 0.5, 20), np.full(20, 3.35) + rng.uniform(-0.1, 0.1, 20), rng.uniform(2.0, 2.45, 20)])
+    pts = np.vstack([trunk, canopy])
+    # Bright brown trunk on gray wall (no blue/orange actor pixels)
+    rgb = np.full((240, 424, 3), 185, np.uint8)
+    rgb[40:200, 190:230] = [122, 99, 76]
+    rgb[0:60, 140:280] = [56, 158, 66]
+    depth = np.full((240, 424), 8.0, np.float32)
+    depth[40:200, 190:230] = 4.0
+    depth[0:60, 140:280] = 3.35
+    K = np.array([[305.0, 0.0, 212.0], [0.0, 305.0, 120.0], [0.0, 0.0, 1.0]])
+    R = np.array([[0., -1., 0.], [1., 0., 0.], [0., 0., 1.]])  # camera looking along +Y
+    f = SensorFrame(time=1.0, rgb=rgb, depth=depth, points=pts, K=K,
+                    camera_origin=np.array([0., 0., 0.5]), camera_rotation=R,
+                    lidar_origin=np.array([0., 0., 0.5]), lidar_rotation=R)
+    assert perceive_by_mode(f, mode='fusion', degradations={}) == []
+    assert perceive_by_mode(f, mode='fusion', degradations={'low_light': True}) == []
+    assert perceive_by_mode(f, mode='lidar_only', degradations={}) == []

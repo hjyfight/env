@@ -6,12 +6,11 @@
   "module": "mapping",
   "port": 8892,
   "ros_domain_id": 44,
-  "default_scene": "indoor_building",
+  "default_scene": "indoor_lobby",
   "scenes": [
-    "indoor_building",
-    "perimeter",
-    "building_corridor",
-    "building_rooms"
+    "indoor_lobby",
+    "indoor_corridor",
+    "indoor_rooms"
   ],
   "sensor_config": "configs/sensors_gazebo.yaml",
   "output_root": "outputs/modeling",
